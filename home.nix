@@ -8,6 +8,9 @@
 
   home.packages = with pkgs; [
 
+    git
+    git-credential-manager
+
     # neofetch
     nnn # terminal file manager
 
@@ -76,6 +79,9 @@
     enable = true;
     userName = "mystic-neutron";
     userEmail = "rishi_subra@proton.me";
+    extraConfig = {
+      init.defaultBranch = "main";
+    };
   };
 
 # starship - an customizable prompt for any shell

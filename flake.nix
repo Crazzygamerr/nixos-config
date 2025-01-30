@@ -25,6 +25,13 @@
         # so the old configuration file still takes effect
         ./configuration.nix
 
+	{
+	  users.users.rishi = {
+	    isNormalUser = true;
+	    extraGroups = [ "wheel" "networkmanager" ];
+  	  };
+        }
+
 	  # make home-manager as a module of nixos
           # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
           home-manager.nixosModules.home-manager
@@ -33,7 +40,7 @@
             home-manager.useUserPackages = true;
 
             # TODO replace ryan with your own username
-            home-manager.users.ryan = import ./home.nix;
+            home-manager.users.rishi = import ./home.nix;
 
             # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
           }
