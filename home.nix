@@ -8,15 +8,10 @@
 
   home.packages = with pkgs; [
 
-    git
     git-credential-manager
 
     # neofetch
     nnn # terminal file manager
-
-    tmux
-    zoxide
-    
 
     # archives
     zip
@@ -169,6 +164,14 @@
     '';
   };
 
+  programs.neovim = {
+    enable = true;
+    extraConfig = ''
+      set number relativenumber
+    '';
+    viAlias = true;
+    vimAlias = true;
+  };
 
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
