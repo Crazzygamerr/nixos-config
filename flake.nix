@@ -14,9 +14,14 @@
       # to avoid problems caused by different versions of nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-24.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, nixvim, ... }@inputs: {
     # Please replace my-nixos with your hostname
     nixosConfigurations.arcane-nebula = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -39,7 +44,10 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
-            # TODO replace ryan with your own username
+	    home-manager.sharedModules = [
+              nixvim.homeManagerModules.nixvim
+            ];
+
             home-manager.users.rishi = import ./home.nix;
 
             # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix

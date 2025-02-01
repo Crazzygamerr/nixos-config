@@ -164,13 +164,135 @@
     '';
   };
 
-  programs.neovim = {
+#  programs.neovim = {
+#    enable = true;
+#    extraConfig = ''
+#      set number relativenumber
+#    '';
+#    viAlias = true;
+#    vimAlias = true;
+#  };
+
+  programs.nixvim = {
     enable = true;
-    extraConfig = ''
-      set number relativenumber
-    '';
+    defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+
+    # Performance
+    performance = {
+      byteCompileLua.enable = true;
+      combinePlugins.enable = true;
+    };
+
+    globals.mapleader = " ";
+
+    opts = {
+      tabstop = 4;
+      softtabstop = 4;
+      shiftwidth = 4;
+      showbreak = "󰘍 ";
+    };
+
+    # Disables the mouse from messing with cursor
+    extraConfigLua = ''
+      vim.opt.mouse=""
+    '';
+
+    colorschemes.catppuccin = {
+      enable = true;
+      settings.flavour = "mocha";
+    };
+
+    plugins = {
+      fugitive.enable = true;
+
+      lualine = {
+        enable = true;
+        settings = {
+          optionstheme = "horizon";
+          settings.options.disabled_filetypes =
+            let
+              disabled = [
+                "NvimTree"
+                "NVimTree"
+                "NvimTree_1 "
+                "toggleterm"
+              ];
+            in
+            {
+              statusline = disabled;
+              winbar = disabled;
+            };
+        };
+      };
+
+      which-key = {
+        enable = true;
+      };
+
+      bufferline = {
+        enable = true;
+        settings.options = {
+          buffer_close_icon = null;
+          close_icon = null;
+          always_show_bufferline = false;
+          separator_style = "slant";
+          diagnostics = "nvim_lsp";
+          offsets = [
+            { filetype = "NvimTree"; }
+            { text = "File Explorer"; }
+            { highlight = "Directory"; }
+            { separator = true; }
+          ];
+        };
+      };
+
+      toggleterm = {
+        enable = true;
+        settings.float_opts.border = "curved";
+      };
+
+      nvim-tree = {
+        enable = true;
+        git = {
+          enable = true;
+          ignore = false;
+        };
+        renderer = {
+          highlightGit = true;
+          rootFolderLabel = false;
+          indentMarkers = {
+            enable = true;
+            icons = {
+              bottom = "─";
+              edge = "│";
+              corner = "╰";
+            };
+          };
+          icons = {
+            glyphs = {
+              default = "󰈚 ";
+              folder = {
+                default = " ";
+                empty = " ";
+                emptyOpen = " ";
+                open = " ";
+                symlink = " ";
+              };
+              git = {
+                unmerged = "";
+              };
+            };
+          };
+        };
+        view.side = "right";
+        hijackCursor = true;
+      };
+
+      bufdelete.enable = true; # Replacement for bdelete that keeps windows intact
+
+    };
   };
 
   # This value determines the Home Manager release that your
