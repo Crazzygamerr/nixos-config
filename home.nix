@@ -92,6 +92,7 @@
     userEmail = "rishi_subra@proton.me";
     extraConfig = {
       init.defaultBranch = "main";
+	  push.autoSetupRemote = true;
     };
   };
 
