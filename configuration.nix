@@ -52,15 +52,21 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  virtualisation.docker.enable = true;
+  # virtualisation.docker.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
-    pkgs.jq
-    pkgs.git
+    jq
+    git
+    jellyfin
+    jellyfin-web
+    jellyfin-ffmpeg
+    komga
+    homepage-dashboard
+    glances
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -72,6 +78,146 @@
   # };
 
   # List services that you want to enable:
+
+  services.jellyfin.enable = true;
+
+  services.komga.enable = true;
+
+  services.glances = {
+    enable = true;
+    extraArgs = [
+      "--webserver"
+      # "--disable-webui"
+    ];     
+  };
+
+  services.homepage-dashboard = {
+    enable = true;
+
+    widgets = [
+      {
+        greeting = {
+          text_size = "md";
+	  text = "Welcome back, Rishi"
+        };
+      }
+      {
+        search = {
+          provider = "duckduckgo";
+          target = "_blank";
+        };
+      }
+      # Use a secrets file to enter the latitude and longitude
+      #{
+        #openmeteo = {
+	  #latitude = "";
+	  #longitude = "";
+	  #units = "metric";
+	  #cache = 1;
+	#};               
+      #}
+      {
+        datetime = {
+	  text_size = "md";
+	  format = {
+	    timeStyle = "short";
+	    dateStyle = "short";
+	  };
+	};
+      }
+    ];
+
+    settings = {
+      layout = {
+        "arcane-nebula" = {
+	  style = "row";
+	  columns = 3;
+	};
+      };
+    };
+
+    services = [
+      {
+        "arcane-nebula" = let
+          glancesUrl = "http://arcane-nebula:61208";
+        in [
+	  {
+# 	    System = {
+# 	      icon = "mdi-server";
+# 	      ping = "https://100.85.67.109";
+# 	      statusStyle = "dot";
+#               widget = {
+#                 type = "glances";
+#                 url = glancesUrl;
+#                 metric = "info";
+# 		version = "4";
+#               };
+# 	    };
+# 	  }
+          {
+            "CPU" = {
+              widget = {
+                type = "glances";
+                url = glancesUrl;
+                metric = "cpu";
+		version = "4";
+              };
+            };
+          }
+          {
+            "RAM" = {
+              widget = {
+                type = "glances";
+                url = glancesUrl;
+                metric = "memory";
+		version = "4";
+              };
+            };
+          }
+          {
+            "Processes" = {
+              widget = {
+                type = "glances";
+                url = glancesUrl;
+                metric = "process";
+		version = "4";
+              };
+            };
+          }
+	  {
+            "Network" = {
+              widget = {
+                type = "glances";
+                url = glancesUrl;
+                metric = "network:wlp9s0b1";
+	        version = "4";
+              };
+            };
+          }
+          {
+            "Hard Disk" = {
+              widget = {
+                type = "glances";
+                url = glancesUrl;
+                metric = "fs:/";
+ 	        version = "4";
+              };
+            };
+          }
+          {
+            "CPU Temp" = {
+              widget = {
+                type = "glances";
+                url = glancesUrl;
+                metric = "sensor:CPU";
+ 	        version = "4";
+              };
+            };
+          }
+        ];
+      }
+    ];
+  };
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;

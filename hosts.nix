@@ -36,7 +36,7 @@
     trustedInterfaces = [ "tailscale0" ];
     
     allowedUDPPorts = [ config.services.tailscale.port ];
-    
+
   };
 
   networking.nameservers = [ "194.242.2.4#base.dns.mullvad.net" ];
