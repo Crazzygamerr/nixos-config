@@ -26,6 +26,27 @@
         ./configuration.nix
 
 	{
+	  security.sudo.execWheelOnly = true;
+	  nix.allowedUsers = [ "@wheel" ];
+
+	  # Restrict core dump files
+	  security.pam.loginLimits = [
+	    {
+	      domain = "*";
+	      item = "core";
+	      type = "hard";
+	      value = "0";
+	    }
+	  ];
+
+	  boot.kernel.sysctl = { 
+	    # Only allow root to access core dumps 
+	    "fs.suid_dumpable" = 0; 
+
+	    # Limit overflow exploits
+	    "kernel.randomize_va_space" = 2;
+	  };
+
 	  users.users.rishi = {
 	    isNormalUser = true;
 	    extraGroups = [ "wheel" "networkmanager" ];
