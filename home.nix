@@ -170,6 +170,7 @@
     enable = true;
     extraConfig = ''
       set number relativenumber
+      set tabstop=2
     '';
     viAlias = true;
     vimAlias = true;

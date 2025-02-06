@@ -1,7 +1,3 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 { config, lib, pkgs, ... }:
 
 {
@@ -9,6 +5,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./hosts.nix
+      ./systemd.nix
     ];
 
   # Use the GRUB 2 boot loader.
@@ -36,12 +33,6 @@
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
 
-  systemd.sleep.extraConfig = ''
-    AllowSuspend=no
-    AllowHibernation=no
-    AllowHybridSleep=no
-    AllowSuspendThenHibernate=no
-  '';
 
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
@@ -98,7 +89,7 @@
       {
         greeting = {
           text_size = "md";
-	  text = "Welcome back, Rishi"
+	  text = "Welcome back, Rishi";
         };
       }
       {
@@ -141,7 +132,7 @@
         "arcane-nebula" = let
           glancesUrl = "http://arcane-nebula:61208";
         in [
-	  {
+#	  {
 # 	    System = {
 # 	      icon = "mdi-server";
 # 	      ping = "https://100.85.67.109";
