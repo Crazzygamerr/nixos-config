@@ -27,7 +27,7 @@
 
 	{
 	  security.sudo.execWheelOnly = true;
-	  nix.allowedUsers = [ "@wheel" ];
+	  nix.settings.allowed-users = [ "@wheel" ];
 
 	  # Restrict core dump files
 	  security.pam.loginLimits = [

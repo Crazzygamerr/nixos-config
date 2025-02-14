@@ -67,6 +67,7 @@
     lsof # list open files
 
     # system tools
+		lynis
     # sysstat
     # lm_sensors # for `sensors` command
     # ethtool
@@ -84,6 +85,15 @@
           exec tmux -S "''$PRJ".tmux attach
       '';
     })
+
+    # Self-hosted services
+    jellyfin
+    jellyfin-web
+    jellyfin-ffmpeg
+    # komga
+    homepage-dashboard
+    glances
+		
   ];
 
   programs.git = {

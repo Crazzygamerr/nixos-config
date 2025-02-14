@@ -5,6 +5,7 @@
   environment.systemPackages = [ pkgs.tailscale ];
 
   services.tailscale.enable = true;
+	systemd.services.tailscaled.after = [ "systemd-networkd-wait-online.service" ];
 
   systemd.services.tailscale-autoconnect = {
     description = "Automatic connection to Tailscale";
