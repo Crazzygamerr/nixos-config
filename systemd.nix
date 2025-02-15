@@ -1,5 +1,7 @@
 { config, pkgs, ... }:
 {
+  systemd.services.NetworkManager-wait-online.enable = false;
+
   systemd.sleep.extraConfig = ''
     AllowSuspend=no
     AllowHibernation=no

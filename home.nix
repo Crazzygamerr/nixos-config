@@ -91,9 +91,11 @@
     jellyfin-web
     jellyfin-ffmpeg
     # komga
+
     homepage-dashboard
     glances
-		
+
+    nextcloud30
   ];
 
   programs.git = {

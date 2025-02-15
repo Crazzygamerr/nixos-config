@@ -14,6 +14,8 @@
       # to avoid problems caused by different versions of nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+		# sops-nix.url = "github:Mic92/sops-nix";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
@@ -65,6 +67,10 @@
 
             # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
           }
+
+#					home-manager.sharedModules = [
+#    inputs.sops-nix.homeManagerModules.sops
+#  ];
       ];
     };
   };
