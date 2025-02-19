@@ -5,6 +5,11 @@
 	  ./dashy.nix
   ];
 
+  services.immich = {
+	  enable = false;
+		host = "arcane-nebula";
+  };
+
   # TODO: Remove secret
   environment.etc."nextcloud-admin-pass".text = "This7-Must5-Be1-Changed9";
   services.nextcloud = {
@@ -16,6 +21,7 @@
 		#nginx.enable = true;
 		#https = true;
 
+    maxUploadSize = "5G";
 		database.createLocally = true;
     config.adminpassFile = "/etc/nextcloud-admin-pass";
     config.dbtype = "sqlite";
@@ -136,11 +142,11 @@
   services.homepage-dashboard = {
     enable = true;
 
-    widgets = [
+		widgets = [
       {
         greeting = {
           text_size = "md";
-	  text = "Welcome back, Rishi";
+	        text = "Welcome back, Rishi";
         };
       }
       {
@@ -149,38 +155,111 @@
           target = "_blank";
         };
       }
-      # Use a secrets file to enter the latitude and longitude
-      #{
-        #openmeteo = {
-	  #latitude = "";
-	  #longitude = "";
-	  #units = "metric";
-	  #cache = 1;
-	#};               
-      #}
+      {
+        openmeteo = {
+	        latitude = "40";
+	        longitude = "-74";
+	        units = "metric";
+	        cache = 1;
+	      };               
+      }
       {
         datetime = {
-	  text_size = "md";
-	  format = {
-	    timeStyle = "short";
-	    dateStyle = "short";
-	  };
-	};
+	        text_size = "md";
+	        format = {
+	          timeStyle = "short";
+	          dateStyle = "short";
+	        };
+	      };
       }
     ];
 
     settings = {
-      layout = {
-        "arcane-nebula" = {
-	  style = "row";
-	  columns = 3;
-	};
-      };
+      headerStyle = "clean";
+      layout = [
+			  {
+        Services = {
+				  header = true;
+	        style = "row";
+	        columns = 2;
+	      };
+				}
+				{
+        Network = {
+				  header = true;
+	        style = "row";
+	        columns = 2;
+	      };
+        }
+				{
+				arcane-nebula = {
+				  header = true;
+	        style = "row";
+	        columns = 3;
+	      };
+				}
+      ];
     };
 
     services = [
+			{
+		    Services = [
+				  {
+			      Jellyfin = {
+						  icon = "jellyfin.svg";
+						  href = "http://arcane-nebula:8096";
+				      widget = {
+					      type = "jellyfin";
+						    url = "https://arcane-nebula:8920";
+						    key = "389cb340db0f441e9cea0c7a4e453885";
+								enableBlocks = true;
+								enableNowPlaying = false;
+					    };
+						};
+					}
+				  {
+					  Nextcloud = {
+						  icon = "nextcloud.svg";
+							href = "http://arcane-nebula:80";
+						  widget = {
+							  type = "nextcloud";
+								url = "http://arcane-nebula:80";
+								key = "840AC990D0418D260ABEE3F18C54EA6F";
+							};
+						};
+				  }
+			  ];
+			}
+
+			{
+		    Network = [
+				  {
+			      "arcane-nebula" = {
+						  icon = "tailscale.svg";
+						  href = "https://login.tailscale.com/admin/machines/100.85.67.109";
+				      widget = {
+					      type = "tailscale";
+							  deviceid = "nGcxVFSPHZ11CNTRL";
+								key = "tskey-api-kJffm9V7ma11CNTRL-qVNFLfyYJMGFDyQ7TiHAPGwLj3tBA64z";
+					    };
+						};
+				  }
+				  {
+			      "Laptop-k04tso0f" = {
+						  icon = "tailscale.svg";
+						  href = "https://login.tailscale.com/admin/machines/100.101.115.11";
+				      widget = {
+					      type = "tailscale";
+							  deviceid = "njBsgaBMqk11CNTRL";
+								key = "tskey-api-kJffm9V7ma11CNTRL-qVNFLfyYJMGFDyQ7TiHAPGwLj3tBA64z";
+					    };
+						};
+				  }
+			  ];
+			}
+
       {
-        "arcane-nebula" = let
+        arcane-nebula = let
           glancesUrl = "http://arcane-nebula:61208";
         in [
 #	  {
@@ -198,6 +277,7 @@
 # 	  }
           {
             "CPU" = {
+						  href = "http://arcane-nebula:61208/";
               widget = {
                 type = "glances";
                 url = glancesUrl;
@@ -208,6 +288,7 @@
           }
           {
             "RAM" = {
+						  href = "http://arcane-nebula:61208/";
               widget = {
                 type = "glances";
                 url = glancesUrl;
@@ -218,6 +299,7 @@
           }
           {
             "Processes" = {
+						  href = "http://arcane-nebula:61208/";
               widget = {
                 type = "glances";
                 url = glancesUrl;
@@ -228,16 +310,18 @@
           }
 	  {
             "Network" = {
+						  href = "http://arcane-nebula:61208/";
               widget = {
                 type = "glances";
                 url = glancesUrl;
-                metric = "network:wlp9s0b1";
+                metric = "network:enp5s0";
 	        version = "4";
               };
             };
           }
           {
             "Hard Disk" = {
+						  href = "http://arcane-nebula:61208/";
               widget = {
                 type = "glances";
                 url = glancesUrl;
@@ -248,6 +332,7 @@
           }
           {
             "CPU Temp" = {
+						  href = "http://arcane-nebula:61208/";
               widget = {
                 type = "glances";
                 url = glancesUrl;
@@ -259,5 +344,25 @@
         ];
       }
     ];
+
+    bookmarks = [
+		  {
+			  Developer = [
+            { nixos-config = [{ href = "https://codeberg.org/mystic-neutron/nixos-config"; icon = "codeberg.svg"; }]; }
+            { Github = [{ href = "https://github.com/"; icon = "github.svg"; }]; }
+        ];
+      }
+      {
+				Quick = [
+				  { "Proton Mail" = [{ href = "https://mail.proton.me"; icon = "proton-mail.svg"; }]; }
+				  { Gmail = [{ href = "https://mail.google.com"; icon = "gmail.svg"; }]; }
+				];	
+			}
+			{
+			  Admin = [
+				  { Tailscale = [{ href = "https://login.tailscale.com"; icon = "tailscale.svg"; }]; }
+			  ];
+			}
+		];
   };
 }
