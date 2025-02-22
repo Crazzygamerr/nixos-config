@@ -28,9 +28,46 @@
           {
             system.stateVersion = "24.11";
             wsl.enable = true;
+						wsl.defaultUser = "rishi";
           }
+					
+					./nixos_wsl/configuration.nix
+					./nixos_wsl/hosts.nix
+					./nixos_wsl/system.nix
+					
+					home-manager.nixosModules.home-manager
+					{
+						home-manager.useGlobalPkgs = true;
+						home-manager.useUserPackages = true;
+
+						home-manager.users.rishi = import ./home.nix;
+
+						# Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+					}
         ];
       };
+			
+			radiant-yantra = nixpkgs.lib.nixosSystem {
+				system = "x86_64-linux";
+				modules = [
+					./radiant-yantra/configuration.nix
+					
+					{
+						users.users.rishi = {
+							isNormalUser = true;
+							extraGroups = [ "wheel" "networkmanager" ];
+						};
+					}
+					
+					home-manager.nixosModules.home-manager
+					{
+						home-manager.useGlobalPkgs = true;
+						home-manager.useUserPackages = true;
+
+						home-manager.users.rishi = import ./raniant-yantra/home.nix;
+					}
+				];					
+			};
 			
 			arcane-nebula = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
