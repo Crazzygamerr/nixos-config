@@ -1,5 +1,4 @@
 { config, lib, pkgs, ... }:
-
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -20,6 +19,14 @@
   networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
 
   time.timeZone = "America/New_York";
+
+	#sops = {
+	  #defaultSopsFile = ./secrets/arcane_nebula_secrets.yaml;
+		#age.sshKeyPaths = [ "/root/.ssh/id_ed25519" ];
+	  #secrets = {
+		  #"tailscale"
+    #};
+	#};	
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 

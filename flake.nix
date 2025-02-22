@@ -16,10 +16,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-		# sops-nix.url = "github:Mic92/sops-nix";
+		sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  outputs = { self, nixpkgs, nixos-wsl, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, nixos-wsl, home-manager, sops-nix, ... }@inputs: {
     nixosConfigurations = {
 			nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -114,11 +114,11 @@
 						home-manager.users.rishi = import ./home.nix;
 
 						# Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+					  home-manager.sharedModules = [
+	            sops-nix.homeManagerModules.sops
+	          ];
 					}
 
-	#					home-manager.sharedModules = [
-	#    inputs.sops-nix.homeManagerModules.sops
-	#  ];
 				];
 			};
 		};
