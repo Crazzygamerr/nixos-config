@@ -100,8 +100,12 @@
 
 						users.users.rishi = {
 							isNormalUser = true;
-							extraGroups = [ "wheel" "networkmanager" ];
+							extraGroups = [ "wheel" "networkmanager" "media" ];
 						};
+						users.groups.podman = {
+              name = "podman";
+            };
+						users.groups.media.members = [ "jellyfin" "pinchflat" ];
 					}
 
 					# make home-manager as a module of nixos

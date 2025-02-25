@@ -7,6 +7,7 @@
       ./hosts.nix
       ./systemd.nix
 			./services.nix
+			./containers.nix
     ];
 
   # Use the GRUB 2 boot loader.
@@ -32,6 +33,7 @@
     wget
     jq
     git
+		podman
   ];
 
   # Copy the NixOS configuration file and link it from the resulting system
