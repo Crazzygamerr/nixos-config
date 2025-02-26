@@ -13,7 +13,7 @@
 		  pinchflat = {
 			  image = "ghcr.io/kieraneglin/pinchflat:v2025.2.20";
 				autoStart = true;
-				# user = "pinchflat:media";
+				user = "994:992";
 			  environment = {
 				  TZ = "America/New_York";
 				};

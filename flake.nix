@@ -98,14 +98,19 @@
 							"kernel.randomize_va_space" = 2;
 						};
 
-						users.users.rishi = {
-							isNormalUser = true;
-							extraGroups = [ "wheel" "networkmanager" "media" ];
-						};
-						users.groups.podman = {
-              name = "podman";
-            };
+						users.groups.podman = { };
 						users.groups.media.members = [ "jellyfin" "pinchflat" ];
+						users.groups.pinchflat = { }; 
+						users.users = {
+						  rishi = {
+							  isNormalUser = true;
+							  extraGroups = [ "wheel" "networkmanager" "media" ];
+						  };
+              pinchflat = {
+							  group = "pinchflat";
+                isSystemUser = true;
+              };
+            };
 					}
 
 					# make home-manager as a module of nixos
