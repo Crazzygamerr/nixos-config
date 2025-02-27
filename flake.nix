@@ -98,9 +98,12 @@
 							"kernel.randomize_va_space" = 2;
 						};
 
-						users.groups.podman = { };
-						users.groups.media.members = [ "jellyfin" "pinchflat" ];
-						users.groups.pinchflat = { }; 
+						users.groups = {
+						  podman = { };
+						  media.members = [ "jellyfin" "pinchflat" ];
+						  pinchflat = { }; 
+							silverbullet = { };
+				    };
 						users.users = {
 						  rishi = {
 							  isNormalUser = true;
@@ -108,6 +111,10 @@
 						  };
               pinchflat = {
 							  group = "pinchflat";
+                isSystemUser = true;
+              };
+							silverbullet = {
+							  group = "silverbullet";
                 isSystemUser = true;
               };
             };

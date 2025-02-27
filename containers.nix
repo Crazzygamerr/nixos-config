@@ -28,6 +28,18 @@
 				 #"--umask=007"
 				#];
 			};
+
+			silverbullet = {
+			  image = "ghcr.io/silverbulletmd/silverbullet:0.10.4";
+				autoStart = true;
+				user = "990:986";
+				volumes = [
+				  "/space:/space"
+				];
+				ports = [
+				 "3000:3000"
+				]; 
+			};	
 		};
 	};
 }
