@@ -31,18 +31,15 @@
 						wsl.defaultUser = "rishi";
           }
 					
-					./nixos_wsl/configuration.nix
-					./nixos_wsl/hosts.nix
-					./nixos_wsl/system.nix
+					./nixos/nixos_wsl
+					./nixos/nixos_wsl/hosts.nix
 					
 					home-manager.nixosModules.home-manager
 					{
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./home.nix;
-
-						# Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+						home-manager.users.rishi = import ./home-manager;
 					}
         ];
       };
@@ -50,21 +47,35 @@
 			akasha-nidhi = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
 				modules = [
-					./akasha-nidhi/configuration.nix
+					./nixos/akasha-nidhi
 					
-					{
-						users.users.rishi = {
+					users.groups = {
+						podman = { };
+						media.members = [ "jellyfin" "pinchflat" ];
+						pinchflat = { }; 
+						silverbullet = { };
+					};
+					users.users = {
+						rishi = {
 							isNormalUser = true;
-							extraGroups = [ "wheel" "networkmanager" ];
+							extraGroups = [ "wheel" "networkmanager" "media" ];
 						};
-					}
+						pinchflat = {
+							group = "pinchflat";
+							isSystemUser = true;
+						};
+						silverbullet = {
+							group = "silverbullet";
+							isSystemUser = true;
+						};
+					};
 					
 					home-manager.nixosModules.home-manager
 					{
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./akasha-nidhi/home.nix;
+						home-manager.users.rishi = import ./home-manager;
 					}
 				];					
 			};
@@ -74,7 +85,7 @@
 				modules = [
 					# Import the previous configuration.nix we used,
 					# so the old configuration file still takes effect
-					./configuration.nix
+					./nixos/arcane-nebula
 
 					{
 						security.sudo.execWheelOnly = true;
@@ -127,9 +138,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./home.nix;
-
-						# Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+						home-manager.users.rishi = import ./nixos/home-manager;
 					}
 
 	#					home-manager.sharedModules = [
