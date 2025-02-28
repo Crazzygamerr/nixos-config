@@ -47,10 +47,10 @@
         ];
       };
 			
-			radiant-yantra = nixpkgs.lib.nixosSystem {
+			akasha-nidhi = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
 				modules = [
-					./radiant-yantra/configuration.nix
+					./akasha-nidhi/configuration.nix
 					
 					{
 						users.users.rishi = {
@@ -64,7 +64,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./raniant-yantra/home.nix;
+						home-manager.users.rishi = import ./akasha-nidhi/home.nix;
 					}
 				];					
 			};

@@ -2,7 +2,7 @@
 
 {
 	
-	networking.hostName = "radiant-yantra"; # Define your hostname.
+	networking.hostName = "akasha-nidhi"; # Define your hostname.
 
   networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
 
