@@ -2,7 +2,7 @@
 { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
-	  ./dashy.nix
+	  /home/rishi/nixos-config/containers/dashy.nix
   ];
 
   services.immich = {

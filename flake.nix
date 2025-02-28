@@ -49,26 +49,28 @@
 				modules = [
 					./nixos/akasha-nidhi
 					
-					users.groups = {
-						podman = { };
-						media.members = [ "jellyfin" "pinchflat" ];
-						pinchflat = { }; 
-						silverbullet = { };
-					};
-					users.users = {
-						rishi = {
-							isNormalUser = true;
-							extraGroups = [ "wheel" "networkmanager" "media" ];
-						};
-						pinchflat = {
-							group = "pinchflat";
-							isSystemUser = true;
-						};
-						silverbullet = {
-							group = "silverbullet";
-							isSystemUser = true;
-						};
-					};
+					{
+					  users.groups = {
+						  podman = { };
+						  media.members = [ "jellyfin" "pinchflat" ];
+						  pinchflat = { }; 
+						  silverbullet = { };
+					  };
+					  users.users = {
+						  rishi = {
+							  isNormalUser = true;
+							  extraGroups = [ "wheel" "networkmanager" "media" ];
+						  };
+						  pinchflat = {
+							  group = "pinchflat";
+							  isSystemUser = true;
+						  };
+						  silverbullet = {
+							  group = "silverbullet";
+							  isSystemUser = true;
+						  };
+					  };
+					}
 					
 					home-manager.nixosModules.home-manager
 					{
