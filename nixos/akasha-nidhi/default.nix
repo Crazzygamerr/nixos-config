@@ -8,6 +8,7 @@
       # ./systemd.nix
 			/home/rishi/nixos-config/services
 			/home/rishi/nixos-config/containers
+			# /home/rishi/nixos-config/hardening
     ];
 
   boot.loader.systemd-boot.enable = true;

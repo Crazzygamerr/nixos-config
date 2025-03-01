@@ -6,8 +6,8 @@
   ];
 
   services.immich = {
-	  enable = false;
-		host = "arcane-nebula";
+	  enable = true;
+		host = "akasha-nidhi.rove-adhara.ts.net";
   };
 
   # TODO: Remove secret
@@ -15,7 +15,7 @@
   services.nextcloud = {
     enable = true;
     package = pkgs.nextcloud30;
-    hostName = "arcane-nebula";
+    hostName = "akasha-nidhi";
 
     #services.nextcloud.home = "/nextcloud";
 		#nginx.enable = true;
