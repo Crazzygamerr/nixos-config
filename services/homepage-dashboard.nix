@@ -56,13 +56,6 @@ in {
 	        columns = 2;
 	      };
         }
-				{
-				akasha-nidhi = {
-				  header = true;
-	        style = "row";
-	        columns = 3;
-	      };
-				}
       ];
     };
 
@@ -100,7 +93,7 @@ in {
 							widget = {
 								type = "immich";
 								url = "${baseUrl}:2283";
-								key = "immich-key";
+								key = "f2yS645ZNCyWJ4ffrmL4dC1TBSYr6dGf1MgHKv1O1Q";
 								version = 2;
 							};
 						};
@@ -135,76 +128,6 @@ in {
 			  ];
 			}
 
-      {
-        akasha-nidhi = [
-          {
-            "CPU" = {
-						  href = glancesUrl;
-              widget = {
-                type = "glances";
-                url = glancesUrl;
-                metric = "cpu";
-		version = "4";
-              };
-            };
-          }
-          {
-            "RAM" = {
-						  href = glancesUrl;
-              widget = {
-                type = "glances";
-                url = glancesUrl;
-                metric = "memory";
-		version = "4";
-              };
-            };
-          }
-          {
-            "Processes" = {
-						  href = glancesUrl;
-              widget = {
-                type = "glances";
-                url = glancesUrl;
-                metric = "process";
-		version = "4";
-              };
-            };
-          }
-	  {
-            "Network" = {
-						  href = glancesUrl;
-              widget = {
-                type = "glances";
-                url = glancesUrl;
-                metric = "network:enp5s0";
-	        version = "4";
-              };
-            };
-          }
-          {
-            "Hard Disk" = {
-						  href = glancesUrl;
-              widget = {
-                type = "glances";
-                url = glancesUrl;
-                metric = "fs:/";
- 	        version = "4";
-              };
-            };
-          }
-          {
-            "CPU Temp" = {
-						  href = glancesUrl;
-              widget = {
-                type = "glances";
-                url = glancesUrl;
-                metric = "sensor:CPU";
- 	        version = "4";
-              };
-            };
-          }
-        ];
-      }
     ];
 
     bookmarks = [
@@ -223,6 +146,8 @@ in {
 			{
 			  Admin = [
 				  { Tailscale = [{ href = "https://login.tailscale.com"; icon = "tailscale.svg"; }]; }
+					{ Pinchflat = [{ href = "${baseUrl}:8945"; icon = "pinchflat.svg"; }]; }
+					{ SilverBullet = [{ href = "${baseUrl}:3000" }]; }
 			  ];
 			}
 		];
