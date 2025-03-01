@@ -4,10 +4,10 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      /home/rishi/nixos-config/network
+      ../../network
       # ./systemd.nix
-			/home/rishi/nixos-config/services
-			/home/rishi/nixos-config/containers
+			../../services
+			../../containers
     ];
 
   boot.loader.systemd-boot.enable = true;

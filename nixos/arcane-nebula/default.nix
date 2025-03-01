@@ -4,8 +4,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      /home/rishi/nixos-config/hosts.nix
-      /home/rishi/nixos-config/hardening
+      ../network
+      ../hardening
     ];
 
   # Use the GRUB 2 boot loader.
