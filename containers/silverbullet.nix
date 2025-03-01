@@ -23,7 +23,7 @@ in {
 		autoStart = true;
 		# user = "990:986";
 		volumes = [
-			"/space:/space"
+			"${configDir}:/space"
 		];
 		ports = [
 			"3000:3000"

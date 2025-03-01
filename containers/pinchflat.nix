@@ -5,6 +5,7 @@
 }: let
   user = "pinchflat";
   configDir = "/var/lib/pinchflat";
+	mediaDir = "srv/media";
 in {
   users.groups.${user} = {};
   users.users.${user} = {
@@ -29,7 +30,7 @@ in {
 		};
 		volumes = [
 			"/var/lib/pinchflat:/config"
-			"/media:/downloads"
+			"${mediaDir}:/downloads"
 		];
 		ports = [
 			"8945:8945"

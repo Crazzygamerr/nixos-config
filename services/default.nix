@@ -1,14 +1,13 @@
-{ config, pkgs, ... }:
-{ 
+{ config, pkgs, ... }: let
+  mediaDir = "/srv/media";
+in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
 		./homepage-dashboard.nix
 		./nextcloud.nix
   ];
 
-	users.groups = {
-		media.members = [ "jellyfin" "pinchflat" ];
-	};
+	users.groups.media.members = [ "jellyfin" "pinchflat" ];
 	
   services.immich = {
 	  enable = true;
@@ -17,14 +16,14 @@
 
   users.groups.jellyfin = {};
   users.users.jellyfin = {
-    group = user;
-    home = configDir;
+    group = "jellyfin";
+    home = "/var/lib/jellyfin";
     isSystemUser = true;
   };
 
-  system.activationScript.setJellyfinDir = ''
-    mkdir -p ${configDir}
-    chown -R jellyfin:jellyfin ${configDir}
+  system.activationScripts.setJellyfinDir = ''
+    mkdir -p /var/lib/jellyfin 
+    chown -R jellyfin:jellyfin /var/lib/jellyfin
   '';
   services.jellyfin.enable = true;
 

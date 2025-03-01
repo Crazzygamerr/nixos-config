@@ -1,8 +1,8 @@
 { config, pkgs, ... }: let
-	baseUrl = "http://akasha-nidhi.rove-adhara.ts.net"
-	glancesUrl = "${baseUrl}:61208/"
+	baseUrl = "http://akasha-nidhi.rove-adhara.ts.net";
+	glancesUrl = "${baseUrl}:61208/";
 	
-	tskey = "tskey-api-kJffm9V7ma11CNTRL-qVNFLfyYJMGFDyQ7TiHAPGwLj3tBA64z"
+	tskey = "tskey-api-kJffm9V7ma11CNTRL-qVNFLfyYJMGFDyQ7TiHAPGwLj3tBA64z";
 in {
 	services.homepage-dashboard = {
     enable = true;
@@ -103,7 +103,7 @@ in {
 								key = "immich-key";
 								version = 2;
 							};
-						}
+						};
 					}
 			  ];
 			}
