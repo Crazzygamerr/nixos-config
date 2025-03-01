@@ -21,19 +21,17 @@
 		"kernel.randomize_va_space" = 2;
 	};
 	
-	boot.kernelPackages = mkDefault pkgs.linuxPackages_hardened;
+	boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_hardened;
 
-	nix.settings.allowed-users = mkDefault [ "@users" ];
+	environment.memoryAllocator.provider = lib.mkDefault "scudo";
+	environment.variables.SCUDO_OPTIONS = lib.mkDefault "ZeroContents=1";
 
-	environment.memoryAllocator.provider = mkDefault "scudo";
-	environment.variables.SCUDO_OPTIONS = mkDefault "ZeroContents=1";
+	security.lockKernelModules = lib.mkDefault true;
 
-	security.lockKernelModules = mkDefault true;
+	security.protectKernelImage = lib.mkDefault true;
 
-	security.protectKernelImage = mkDefault true;
+	security.allowSimultaneousMultithreading = lib.mkDefault false;
 
-	security.allowSimultaneousMultithreading = mkDefault false;
-
-	security.forcePageTableIsolation = mkDefault true;
+	security.forcePageTableIsolation = lib.mkDefault true;
 	
 }

@@ -11,8 +11,8 @@
 	};
 	
   services.immich = {
-	  enable = false;
-		host = "arcane-nebula";
+	  enable = true;
+		host = "akasha-nidhi.rove-adhara.ts.net";
   };
 
   users.groups.jellyfin = {};
