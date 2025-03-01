@@ -22,7 +22,7 @@ in {
   services.nextcloud = {
     enable = true;
     package = pkgs.nextcloud30;
-    hostName = "arcane-nebula";
+    hostName = "akasha-nidhi.rove-adhara.ts.net";
 
     #services.nextcloud.home = "/nextcloud";
 		#nginx.enable = true;
