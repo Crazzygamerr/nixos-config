@@ -2,9 +2,9 @@
 	baseUrl = "http://akasha-nidhi.rove-adhara.ts.net";
 	glancesUrl = "${baseUrl}:61208/";
 	
-	secretsPath = "/run/user/1000/secrets";
-	tskey = builtins.readFile "${secretsPath}/tailscale-api-key";
-	jellyfinKey = builtins.readFile "${secretsPath}/jellyfin-api-key";
+	secrets = config.home-manager.users.rishi.sops.secrets;
+	tskey = builtins.readFile secrets.tailscale-api-key.path;
+	jellyfinKey = builtins.readFile secrets.jellyfin-api-key.path;
 	in {
 	services.homepage-dashboard = {
     enable = true;

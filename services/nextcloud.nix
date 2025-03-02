@@ -20,7 +20,7 @@ in {
 	environment.etc."nextcloud-admin-pass".text = builtins.readFile "/run/user/1000/secrets/nextcloud-admin-pass";
 	
   services.nextcloud = {
-    enable = true;
+    enable = false;
     package = pkgs.nextcloud30;
     hostName = "akasha-nidhi.rove-adhara.ts.net";
 

@@ -4,6 +4,7 @@
 		./dashy.nix
 		./pinchflat.nix
 		./silverbullet.nix
+		./nextcloud.nix
 	];
 
 	users.groups.podman = {};	

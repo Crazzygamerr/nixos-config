@@ -17,6 +17,10 @@
       nextcloud-admin-pass = {};
       jellyfin-api-key = {};
 			tailscale-api-key = {};
+
+			postgres_db = {};
+			postgres_user = {};
+      postgres_password = {};
     };
   };
 
