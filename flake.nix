@@ -16,7 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-		# sops-nix.url = "github:Mic92/sops-nix";
+		sops-nix.url = "github:Mic92/sops-nix";
   };
 
   outputs = { self, nixpkgs, nixos-wsl, home-manager, ... }@inputs: {
@@ -62,7 +62,27 @@
 						home-manager.useUserPackages = true;
 
 						home-manager.users.rishi = import ./home-manager;
+
+					  home-manager.sharedModules = [
+	            inputs.sops-nix.homeManagerModules.sops
+	          ];
 					}
+					#inputs.sops-nix.nixosModules.sops
+					#{
+	          #sops = {
+	            #age.keyFile = "/home/rishi/.config/sops/age/keys.txt";
+	            #age.sshKeyPaths = [ "/home/rishi/.ssh/id_ed25519" ];
+		          ## defaultSymlinkPath = "/run/user/1000/secrets";
+              ## defaultSecretsMountPoint = "/run/user/1000/secrets.d";
+          #
+		          #defaultSopsFile = ./secrets/test.yaml;
+		          #secrets = {
+			          #nextcloud_admin_pass = {};
+		            ##nextcloud_admin_pass = "%r/nextcloud_admin_pass.txt";
+			          ##jellyfin_api_key = "%r/jellyfin_api_key.txt";
+		          #};
+            #};
+					#}
 				];					
 			};
 			

@@ -1,0 +1,7 @@
+keys:
+  - &rishi age12s0dx00n6tqeswd2sykl5drf4svnhf9szp6m0x76l6thsecxwuvq0tgpm4
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+    - age:
+      - *rishi

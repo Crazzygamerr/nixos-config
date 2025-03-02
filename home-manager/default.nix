@@ -6,6 +6,20 @@
   home.username = "rishi";
   home.homeDirectory = "/home/rishi";
 
+  sops = {
+    age.keyFile = "/home/rishi/.config/sops/age/keys.txt";
+    age.sshKeyPaths = [ "/home/rishi/.ssh/id_ed25519" ];
+    defaultSymlinkPath = "/run/user/1000/secrets";
+    defaultSecretsMountPoint = "/run/user/1000/secrets.d";
+    
+    defaultSopsFile = ../secrets/secrets.yaml;
+    secrets = {
+      nextcloud-admin-pass = {};
+      jellyfin-api-key = {};
+			tailscale-api-key = {};
+    };
+  };
+
   home.packages = with pkgs; [
 
     git-credential-manager
@@ -86,16 +100,7 @@
       '';
     })
 
-    # Self-hosted services
-    # jellyfin
-    # jellyfin-web
-    # jellyfin-ffmpeg
-    # komga
-
-    # homepage-dashboard
-    # glances
-
-    # nextcloud30
+	  sops
   ];
 
   programs.git = {

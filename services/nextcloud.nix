@@ -17,7 +17,7 @@ in {
     mkdir -p ${configDir}
     chown -R ${user}:${user} ${configDir}
   '';
-	environment.etc."nextcloud-admin-pass".text = "This7-Must5-Be1-Changed9";
+	environment.etc."nextcloud-admin-pass".text = builtins.readFile "/run/user/1000/secrets/nextcloud-admin-pass";
 	
   services.nextcloud = {
     enable = true;

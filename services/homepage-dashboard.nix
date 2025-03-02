@@ -2,8 +2,10 @@
 	baseUrl = "http://akasha-nidhi.rove-adhara.ts.net";
 	glancesUrl = "${baseUrl}:61208/";
 	
-	tskey = "tskey-api-kJffm9V7ma11CNTRL-qVNFLfyYJMGFDyQ7TiHAPGwLj3tBA64z";
-in {
+	secretsPath = "/run/user/1000/secrets";
+	tskey = builtins.readFile "${secretsPath}/tailscale-api-key";
+	jellyfinKey = builtins.readFile "${secretsPath}/jellyfin-api-key";
+	in {
 	services.homepage-dashboard = {
     enable = true;
 
@@ -69,7 +71,7 @@ in {
 				      widget = {
 					      type = "jellyfin";
 						    url = "${baseUrl}:8096";
-						    key = "389cb340db0f441e9cea0c7a4e453885";
+						    key = jellyfinKey;
 								enableBlocks = true;
 								enableNowPlaying = false;
 					    };
@@ -90,12 +92,6 @@ in {
 						Immich = {
 							icon = "immich.svg";
 							href = "${baseUrl}:2283";
-							widget = {
-								type = "immich";
-								url = "${baseUrl}:2283";
-								key = "f2yS645ZNCyWJ4ffrmL4dC1TBSYr6dGf1MgHKv1O1Q";
-								version = 2;
-							};
 						};
 					}
 			  ];
