@@ -1,9 +1,6 @@
 { config, pkgs, ... }:
 
 {
-	
-	networking.hostName = "akasha-nidhi"; # Define your hostname.
-
   networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
 
   environment.systemPackages = [ pkgs.tailscale ];

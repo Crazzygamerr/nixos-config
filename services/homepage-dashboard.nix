@@ -68,7 +68,7 @@ in {
 						  href = "${baseUrl}:8096";
 				      widget = {
 					      type = "jellyfin";
-						    url = "${baseUrl}:8920";
+						    url = "${baseUrl}:8096";
 						    key = "389cb340db0f441e9cea0c7a4e453885";
 								enableBlocks = true;
 								enableNowPlaying = false;
@@ -147,7 +147,7 @@ in {
 			  Admin = [
 				  { Tailscale = [{ href = "https://login.tailscale.com"; icon = "tailscale.svg"; }]; }
 					{ Pinchflat = [{ href = "${baseUrl}:8945"; icon = "pinchflat.svg"; }]; }
-					{ SilverBullet = [{ href = "${baseUrl}:3000" }]; }
+					{ SilverBullet = [{ href = "${baseUrl}:3000"; }]; }
 			  ];
 			}
 		];
