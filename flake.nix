@@ -21,7 +21,7 @@
 
   outputs = { self, nixpkgs, nixos-wsl, home-manager, ... }@inputs: {
     nixosConfigurations = {
-			nixos = nixpkgs.lib.nixosSystem {
+			nixos-wsl = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           nixos-wsl.nixosModules.default
@@ -32,7 +32,7 @@
           }
 					
 					./nixos/nixos_wsl
-					./nixos/nixos_wsl/hosts.nix
+					
 					
 					home-manager.nixosModules.home-manager
 					{
