@@ -8,6 +8,12 @@ in {
   ];
 
 	users.groups.media.members = [ "jellyfin" "pinchflat" ];
+  system.activationScripts.setSrvDir = ''
+    mkdir -p /srv/media 
+    chown -R jellyfin:media /srv/media
+		setfacl -m g:media:rwx u:jellyfin:rwx u:pinchflat:rwx /srv/media
+  '';
+
 	
   services.immich = {
 	  enable = true;
