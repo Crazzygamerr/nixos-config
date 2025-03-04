@@ -33,7 +33,7 @@ in {
 			"${mediaDir}:/downloads"
 		];
 		ports = [
-			"8945:8945"
+			"100.112.12.55:8945:8945"
 		];
 		#extraOptions = [
 			#"--umask=007"
