@@ -23,6 +23,18 @@
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
+  fileSystems."/mnt/hard-disk" = 
+	 {
+      device = "/dev/disk/by-uuid/5735ec2d-3348-44ad-8434-fdac6d82091b";
+			fsType = "ext4";
+   };
+	fileSystems."/srv/media" = 
+	 { 
+	    device = "/mnt/hard-disk/media";
+			fsType = "none";
+			options = [ "bind" ];
+			depends = [ "/mnt/hard-disk" ];
+	 };		
 
   swapDevices =
     [ { device = "/dev/disk/by-uuid/b2c8a27e-fc50-4a9f-bcfa-1ce9ab82b45e"; }
