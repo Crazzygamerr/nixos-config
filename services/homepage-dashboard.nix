@@ -94,6 +94,18 @@
 							href = "${baseUrl}:2283";
 						};
 					}
+					{
+					  PdfDing = {
+				      icon = "pdfding.svg";
+							href = "${baseUrl}:8000";
+						};
+					}	
+					{
+					  "Stirling Pdf" = {
+				      icon = "stirling-pdf.svg";
+							href = "${baseUrl}:8080";
+						};
+					}	
 			  ];
 			}
 

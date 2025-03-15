@@ -29,6 +29,8 @@ in {
 
   # services.komga.enable = true;
 
+  services.stirling-pdf.enable = true;
+
   services.glances = {
     enable = true;
     extraArgs = [
