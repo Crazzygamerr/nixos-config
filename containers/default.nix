@@ -2,6 +2,7 @@
 {
 	imports = [
 		./dashy.nix
+		./pdfding.nix
 		./pinchflat.nix
 		./silverbullet.nix
 		./nextcloud.nix
