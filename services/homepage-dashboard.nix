@@ -106,6 +106,17 @@
 							href = "${baseUrl}:8080";
 						};
 					}	
+					{
+					  Pinchflat = {
+				      icon = "pinchflat.svg";
+							href = "${baseUrl}:8945";
+						};
+					}	
+					{
+					  "Silver Bullet" = {
+							href = "${baseUrl}:3000";
+						};
+					}	
 			  ];
 			}
 
@@ -154,8 +165,6 @@
 			{
 			  Admin = [
 				  { Tailscale = [{ href = "https://login.tailscale.com"; icon = "tailscale.svg"; }]; }
-					{ Pinchflat = [{ href = "${baseUrl}:8945"; icon = "pinchflat.svg"; }]; }
-					{ SilverBullet = [{ href = "${baseUrl}:3000"; }]; }
 			  ];
 			}
 		];
