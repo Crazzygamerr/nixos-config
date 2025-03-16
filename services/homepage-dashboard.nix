@@ -131,6 +131,12 @@
 							href = subdomainUrl "it-tools";
 						};
 					}	
+					{
+					  Glances = {
+						  icon = "glances-light.png";
+							href = subdomainUrl "glances";
+						};
+					}	
 			  ];
 			}
 

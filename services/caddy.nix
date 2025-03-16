@@ -1,14 +1,25 @@
 { ... }:
 let
   domain = "griha-yantra.duckdns.org";
-  griha-yantra-path = "/var/lib/acme/${domain}";
+  path = "/var/lib/acme/${domain}";
+
+  mapping = {
+	  
+	};
+
 	reverseProxyBase = port: ''
-		reverse_proxy http://localhost:${builtins.toString port}
+		reverse_proxy http://100.112.12.55:${builtins.toString port}
 		
-		tls ${griha-yantra-path}/cert.pem ${griha-yantra-path}/key.pem {
+		tls ${path}/cert.pem ${path}/key.pem {
 			protocols tls1.3
 		}
 	'';
+
+	virtualHostsConfig = builtins.mapAttrs ( subdomain: port: {
+	    "${subdomain}.${domain}".extraConfig = reverseProxyBase port;
+		}
+	) mapping;  
+
 in {
   services.caddy = {
 	  enable = true; 
