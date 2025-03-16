@@ -1,6 +1,7 @@
 { config, pkgs, ... }: let
-	baseUrl = "http://akasha-nidhi.rove-adhara.ts.net";
-	glancesUrl = "${baseUrl}:61208/";
+	baseUrl = "griha-yantra.duckdns.org";
+	subdomainUrl = subdomain: "https://${subdomain}.${baseUrl}";
+	glancesUrl = "localhost:61208/";
 	
 	secrets = config.home-manager.users.rishi.sops.secrets;
 	tskey = builtins.readFile secrets.tailscale-api-key.path;
@@ -67,10 +68,10 @@
 				  {
 			      Jellyfin = {
 						  icon = "jellyfin.svg";
-						  href = "${baseUrl}:8096";
+						  href = subdomainUrl "jellyfin";
 				      widget = {
 					      type = "jellyfin";
-						    url = "${baseUrl}:8096";
+						    url = subdomainUrl "jellyfin";
 						    key = jellyfinKey;
 								enableBlocks = true;
 								enableNowPlaying = false;
@@ -80,10 +81,10 @@
 				  {
 					  Nextcloud = {
 						  icon = "nextcloud.svg";
-							href = "${baseUrl}:80";
+							href = subdomainUrl "nextcloud";
 						  widget = {
 							  type = "nextcloud";
-								url = "${baseUrl}:80";
+								url = subdomainUrl "nextcloud";
 								key = "840AC990D0418D260ABEE3F18C54EA6F";
 							};
 						};
@@ -91,43 +92,43 @@
 					{
 					  Pinchflat = {
 				      icon = "pinchflat.png";
-							href = "${baseUrl}:8945";
+							href = subdomainUrl "pinchflat";
 						};
 					}	
 					{
 						Immich = {
 							icon = "immich.svg";
-							href = "${baseUrl}:2283";
+							href = subdomainUrl "immich";
 						};
 					}
 					{
 					  PdfDing = {
 				      icon = "pdfding-light.svg";
-							href = "${baseUrl}:8000";
+							href = subdomainUrl "pdfding";
 						};
 					}	
 					{
 					  "Stirling PDF" = {
 				      icon = "stirling-pdf.svg";
-							href = "${baseUrl}:8080";
+							href = subdomainUrl "stirling-pdf";
 						};
 					}	
 					{
 					  SilverBullet = {
 						  icon = "silverbullet.png";
-							href = "${baseUrl}:3000";
+							href = subdomainUrl "silverbullet";
 						};
 					}	
 					{
 					  CyberChef = {
 						  icon = "cyberchef.png";
-							href = "${baseUrl}:8100";
+							href = subdomainUrl "cyberchef";
 						};
 					}	
 					{
 					  "IT Tools" = {
 						  icon = "it-tools-light.png";
-							href = "${baseUrl}:8110";
+							href = subdomainUrl "it-tools";
 						};
 					}	
 			  ];
