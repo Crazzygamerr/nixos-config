@@ -1,6 +1,7 @@
 { config, pkgs, ... }: let
   mediaDir = "/srv/media";
-	baseUrl = "akasha-nidhi.rove-adhara.ts.net";
+  baseUrl = "griha-yantra.duckdns.org";
+	subdomainUrl = subdomain: "${subdomain}.${baseUrl}";
 in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
@@ -14,7 +15,7 @@ in {
 	
   services.immich = {
 	  enable = true;
-		host = baseUrl;
+		# host = "127.0.0.1";
   };
 
   # services.komga.enable = true;

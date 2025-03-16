@@ -7,7 +7,7 @@
 		image = "ghcr.io/gchq/cyberchef:latest";
 		autoStart = true;
 		ports = [
-			"100.112.12.55:8100:80"
+			"127.0.0.1:8100:80"
 		];
 	};
 }

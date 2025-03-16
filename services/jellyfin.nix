@@ -9,7 +9,7 @@ in {
     isSystemUser = true;
   };
 
-  system.activationScripts.setNextcloudDir = ''
+  system.activationScripts.setJellyfinDir = ''
     mkdir -p ${configDir}
     chown -R ${user}:${user} ${configDir}
   '';
