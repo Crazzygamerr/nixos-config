@@ -6,6 +6,7 @@ in {
   imports = [ 
 		./homepage-dashboard.nix
 		./nextcloud.nix
+		./caddy.nix
   ];
 
 	users.groups.media.members = [ "jellyfin" "pinchflat" ];

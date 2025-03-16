@@ -14,5 +14,5 @@
     };
   };
 
-  #users.users.caddy.extraGroups = [ "acme" ];
+  users.users.caddy.extraGroups = [ "acme" ];
 }
