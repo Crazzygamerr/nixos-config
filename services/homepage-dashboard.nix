@@ -45,18 +45,18 @@
       headerStyle = "clean";
       layout = [
 			  {
-        Services = {
-				  header = true;
-	        style = "row";
-	        columns = 2;
-	      };
+          Services = {
+				    header = true;
+	          style = "row";
+	          columns = 2;
+	        };
 				}
 				{
-        Network = {
-				  header = true;
-	        style = "row";
-	        columns = 2;
-	      };
+          Network = {
+				    header = true;
+	          style = "row";
+	          columns = 2;
+	        };
         }
       ];
     };
@@ -89,6 +89,12 @@
 						};
 				  }
 					{
+					  Pinchflat = {
+				      icon = "pinchflat.png";
+							href = "${baseUrl}:8945";
+						};
+					}	
+					{
 						Immich = {
 							icon = "immich.svg";
 							href = "${baseUrl}:2283";
@@ -96,25 +102,32 @@
 					}
 					{
 					  PdfDing = {
-				      icon = "pdfding.svg";
+				      icon = "pdfding-light.svg";
 							href = "${baseUrl}:8000";
 						};
 					}	
 					{
-					  "Stirling Pdf" = {
+					  "Stirling PDF" = {
 				      icon = "stirling-pdf.svg";
 							href = "${baseUrl}:8080";
 						};
 					}	
 					{
-					  Pinchflat = {
-				      icon = "pinchflat.svg";
-							href = "${baseUrl}:8945";
+					  SilverBullet = {
+						  icon = "silverbullet.png";
+							href = "${baseUrl}:3000";
 						};
 					}	
 					{
-					  "Silver Bullet" = {
-							href = "${baseUrl}:3000";
+					  CyberChef = {
+						  icon = "cyberchef.png";
+							href = "${baseUrl}:8100";
+						};
+					}	
+					{
+					  "IT Tools" = {
+						  icon = "it-tools-light.png";
+							href = "${baseUrl}:8110";
 						};
 					}	
 			  ];

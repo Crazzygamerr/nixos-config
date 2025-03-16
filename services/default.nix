@@ -1,5 +1,6 @@
 { config, pkgs, ... }: let
   mediaDir = "/srv/media";
+	baseUrl = "akasha-nidhi.rove-adhara.ts.net";
 in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
@@ -11,7 +12,7 @@ in {
 	
   services.immich = {
 	  enable = true;
-		host = "akasha-nidhi.rove-adhara.ts.net";
+		host = baseUrl;
   };
 
   users.groups.jellyfin = {};

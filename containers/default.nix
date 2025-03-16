@@ -1,7 +1,9 @@
 { config, lib, pkgs, ... }:
 {
 	imports = [
+	  ./cyberchef.nix
 		./dashy.nix
+		./it-tools.nix
 		./pdfding.nix
 		./pinchflat.nix
 		./silverbullet.nix
