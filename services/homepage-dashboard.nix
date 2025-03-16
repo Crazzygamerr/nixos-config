@@ -1,54 +1,64 @@
 { config, pkgs, ... }: let
 	baseUrl = "griha-yantra.duckdns.org";
 	subdomainUrl = subdomain: "https://${subdomain}.${baseUrl}";
+	glancesUrl = "localhost:61208/";
 	
 	secrets = config.home-manager.users.rishi.sops.secrets;
 	tskey = builtins.readFile secrets.tailscale-api-key.path;
 	jellyfinKey = builtins.readFile secrets.jellyfin-api-key.path;
-	
-	services = {
-		"Pinchflat" = "pinchflat.png";
-		"Immich" = "immich.svg";
-		"PdfDing"	= "pdfding-light.svg";
-		"Stirling PDF" = "stirling-pdf.svg";
-		"SilverBullet" = "silverbullet.png";
-		"CyberChef" = "cyberchef.png";
-		"IT Tools" = "it-tools-light.png";
-		"Glances" = "glances-light.png";
-	};
-	
-	transformName = name:
-    builtins.replaceStrings [ " " ] [ "-" ] (builtins.toLower name);
-	
-	configForName = name: icon: {
-		"${name}" = {
-			icon = icon
-			href = subdomainUrl (transformName name);
-		};
-  };
-	
 	in {
 	services.homepage-dashboard = {
     enable = true;
 
 		widgets = [
-      { greeting = { text_size = "md"; text = "Welcome back, Rishi"; }; }
-      { search = { provider = "duckduckgo"; target = "_blank"; }; } 
-			{ openmeteo = { latitude = "40"; longitude = "-74"; units = "metric"; cache = 1; }; }
-      { datetime = {
+      {
+        greeting = {
+          text_size = "md";
+	        text = "Welcome back, Rishi";
+        };
+      }
+      {
+        search = {
+          provider = "duckduckgo";
+          target = "_blank";
+        };
+      }
+      {
+        openmeteo = {
+	        latitude = "40";
+	        longitude = "-74";
+	        units = "metric";
+	        cache = 1;
+	      };               
+      }
+      {
+        datetime = {
 	        text_size = "md";
 	        format = {
 	          timeStyle = "short";
 	          dateStyle = "short";
 	        };
-			}; }
+	      };
+      }
     ];
 
     settings = {
       headerStyle = "clean";
       layout = [
-			  { Services = { header = true; style = "row"; columns = 2; }; }
-				{ Network = { header = true; style = "row"; columns = 2; }; }
+			  {
+          Services = {
+				    header = true;
+	          style = "row";
+	          columns = 2;
+	        };
+				}
+				{
+          Network = {
+				    header = true;
+	          style = "row";
+	          columns = 2;
+	        };
+        }
       ];
     };
 
@@ -79,7 +89,55 @@
 							};
 						};
 				  }
-			  ] ++ builtins.mapAttrs configForName services;
+					{
+					  Pinchflat = {
+				      icon = "pinchflat.png";
+							href = subdomainUrl "pinchflat";
+						};
+					}	
+					{
+						Immich = {
+							icon = "immich.svg";
+							href = subdomainUrl "immich";
+						};
+					}
+					{
+					  PdfDing = {
+				      icon = "pdfding-light.svg";
+							href = subdomainUrl "pdfding";
+						};
+					}	
+					{
+					  "Stirling PDF" = {
+				      icon = "stirling-pdf.svg";
+							href = subdomainUrl "stirling-pdf";
+						};
+					}	
+					{
+					  SilverBullet = {
+						  icon = "silverbullet.png";
+							href = subdomainUrl "silverbullet";
+						};
+					}	
+					{
+					  CyberChef = {
+						  icon = "cyberchef.png";
+							href = subdomainUrl "cyberchef";
+						};
+					}	
+					{
+					  "IT Tools" = {
+						  icon = "it-tools-light.png";
+							href = subdomainUrl "it-tools";
+						};
+					}	
+					{
+					  Glances = {
+						  icon = "glances-light.png";
+							href = subdomainUrl "glances";
+						};
+					}	
+			  ];
 			}
 
 			{
