@@ -1,7 +1,7 @@
 { config, pkgs, ... }: let
 	baseUrl = "griha-yantra.duckdns.org";
 	subdomainUrl = subdomain: "https://${subdomain}.${baseUrl}";
-	glancesUrl = "localhost:61208/";
+	hostUrl = port: "http://100.112.12.55:${port}";
 	
 	secrets = config.home-manager.users.rishi.sops.secrets;
 	tskey = builtins.readFile secrets.tailscale-api-key.path;
@@ -11,54 +11,25 @@
     enable = true;
 
 		widgets = [
-      {
-        greeting = {
-          text_size = "md";
-	        text = "Welcome back, Rishi";
-        };
-      }
-      {
-        search = {
-          provider = "duckduckgo";
-          target = "_blank";
-        };
-      }
-      {
-        openmeteo = {
-	        latitude = "40";
-	        longitude = "-74";
-	        units = "metric";
-	        cache = 1;
-	      };               
-      }
-      {
-        datetime = {
+      { greeting = { text_size = "md"; text = "Welcome back, Rishi"; }; }
+      { search = { provider = "duckduckgo"; target = "_blank"; }; } 
+			{ openmeteo = { latitude = "40"; longitude = "-74"; units = "metric"; cache = 1; }; }
+      { datetime = {
 	        text_size = "md";
 	        format = {
 	          timeStyle = "short";
 	          dateStyle = "short";
 	        };
-	      };
-      }
+			}; }
     ];
 
     settings = {
       headerStyle = "clean";
       layout = [
-			  {
-          Services = {
-				    header = true;
-	          style = "row";
-	          columns = 2;
-	        };
-				}
-				{
-          Network = {
-				    header = true;
-	          style = "row";
-	          columns = 2;
-	        };
-        }
+			  { Services = { header = true; style = "row"; columns = 2; }; }
+				{ Network = { header = true; style = "row"; columns = 2; }; }
+				{ "Plain Service URLs" = { header = true; style = "row"; columns = 2; 
+						initiallyCollapsed = true; }; }
       ];
     };
 
@@ -89,54 +60,14 @@
 							};
 						};
 				  }
-					{
-					  Pinchflat = {
-				      icon = "pinchflat.png";
-							href = subdomainUrl "pinchflat";
-						};
-					}	
-					{
-						Immich = {
-							icon = "immich.svg";
-							href = subdomainUrl "immich";
-						};
-					}
-					{
-					  PdfDing = {
-				      icon = "pdfding-light.svg";
-							href = subdomainUrl "pdfding";
-						};
-					}	
-					{
-					  "Stirling PDF" = {
-				      icon = "stirling-pdf.svg";
-							href = subdomainUrl "stirling-pdf";
-						};
-					}	
-					{
-					  SilverBullet = {
-						  icon = "silverbullet.png";
-							href = subdomainUrl "silverbullet";
-						};
-					}	
-					{
-					  CyberChef = {
-						  icon = "cyberchef.png";
-							href = subdomainUrl "cyberchef";
-						};
-					}	
-					{
-					  "IT Tools" = {
-						  icon = "it-tools-light.png";
-							href = subdomainUrl "it-tools";
-						};
-					}	
-					{
-					  Glances = {
-						  icon = "glances-light.png";
-							href = subdomainUrl "glances";
-						};
-					}	
+					{ Pinchflat = { icon = "pinchflat.png"; href = subdomainUrl "pinchflat"; }; }
+					{ Immich = { icon = "immich.svg"; href = subdomainUrl "immich"; }; }
+					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; }; }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; }; }
+					{ SilverBullet = { icon = "silverbullet.png"; href = subdomainUrl "silverbullet"; }; }
+					{ CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; }; }
+					{ "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; }; }
+					{ Glances = { icon = "glances-light.png"; href = subdomainUrl "glances"; }; }   
 			  ];
 			}
 
@@ -164,6 +95,21 @@
 					    };
 						};
 				  }
+			  ];
+			}
+			
+			{
+		    "Plain Service URLs" = [
+					{ "Jellyfin" = { icon = "jellyfin.svg"; href = hostUrl "8096"; }; }
+					{ Nextcloud = { icon = "nextcloud.svg"; href = hostUrl "8082"; }; }
+					{ Pinchflat = { icon = "pinchflat.png"; href = hostUrl "8945"; }; }
+					{ Immich = { icon = "immich.svg"; href = hostUrl "2283"; }; }
+					{ PdfDing = { icon = "pdfding-light.svg"; href = hostUrl "8000"; }; }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = hostUrl "8080"; }; }
+					{ SilverBullet = { icon = "silverbullet.png"; href = hostUrl "3000"; }; }
+					{ CyberChef = { icon = "cyberchef.png"; href = hostUrl "8100"; }; }
+					{ "IT Tools" = { icon = "it-tools-light.png"; href = hostUrl "8110"; }; }
+					{ Glances = { icon = "glances-light.png"; href = hostUrl "61208"; }; }
 			  ];
 			}
 
