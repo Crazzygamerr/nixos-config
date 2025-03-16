@@ -28,7 +28,7 @@
       layout = [
 			  { Services = { header = true; style = "row"; columns = 2; }; }
 				{ Network = { header = true; style = "row"; columns = 2; }; }
-				{ "Plain Service URLs" = { header = true; style = "row"; columns = 2; 
+				{ "Plain Service URLs" = { header = true; style = "row"; columns = 4; 
 						initiallyCollapsed = true; }; }
       ];
     };

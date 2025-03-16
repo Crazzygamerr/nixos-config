@@ -3,6 +3,8 @@ let
   domain = "griha-yantra.duckdns.org";
   path = "/var/lib/acme/${domain}";
 
+	subdomainToUrl = subdomain: "${subdomain}.${domain}";
+
   subdomainPortMapping = {
 	  "jellyfin" = 8096;
 		# "nextcloud" = 8082;
@@ -23,17 +25,18 @@ let
 			protocols tls1.3
 		}
 	'';
+	
+	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
+		"${subdomainToUrl key}".extraConfig = reverseProxyBase subdomainPortMapping."${key}";
+	}) {} (builtins.attrNames subdomainPortMapping);
 
 in {
   services.caddy = {
 	  enable = true; 
-		
-		virtualHosts."${domain}".extraConfig = reverseProxyBase 8082;
 
-		virtualHosts = builtins.mapAttrs ( subdomain: port: {
-				"${subdomain}.${domain}".extraConfig = reverseProxyBase port;
-			}
-		) subdomainPortMapping;
+		virtualHosts = virtualHostsConfig // {
+			"${domain}".extraConfig = reverseProxyBase 8082;			
+		};
 	
   };
 }
