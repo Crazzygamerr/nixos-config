@@ -4,9 +4,10 @@
 in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
-		./homepage-dashboard.nix
-		./nextcloud.nix
 		./caddy.nix
+		./homepage-dashboard.nix
+		./jellyfin.nix
+		./nextcloud.nix
   ];
 
 	users.groups.media.members = [ "jellyfin" "pinchflat" ];
@@ -15,19 +16,6 @@ in {
 	  enable = true;
 		host = baseUrl;
   };
-
-  users.groups.jellyfin = {};
-  users.users.jellyfin = {
-    group = "jellyfin";
-    home = "/var/lib/jellyfin";
-    isSystemUser = true;
-  };
-
-  system.activationScripts.setJellyfinDir = ''
-    mkdir -p /var/lib/jellyfin 
-    chown -R jellyfin:jellyfin /var/lib/jellyfin
-  '';
-  services.jellyfin.enable = true;
 
   # services.komga.enable = true;
 
