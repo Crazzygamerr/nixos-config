@@ -178,6 +178,7 @@
 			{
 			  Admin = [
 				  { Tailscale = [{ href = "https://login.tailscale.com"; icon = "tailscale.svg"; }]; }
+					{ DuckDNS = [{ href = "https://www.duckdns.org"; icon = "duckdns.svg"; }];
 			  ];
 			}
 		];

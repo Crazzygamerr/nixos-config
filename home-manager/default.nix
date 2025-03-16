@@ -21,6 +21,7 @@
 			postgres_db = {};
 			postgres_user = {};
       postgres_password = {};
+			duckdns_token = {};
     };
   };
 
