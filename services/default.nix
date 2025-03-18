@@ -2,6 +2,7 @@
   mediaDir = "/srv/media";
   baseUrl = "griha-yantra.duckdns.org";
 	subdomainUrl = subdomain: "${subdomain}.${baseUrl}";
+	tailscaleIP = "100.112.12.55";
 in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
@@ -13,22 +14,30 @@ in {
 
 	users.groups.media.members = [ "jellyfin" "pinchflat" ];
 	
-  services.immich = {
-	  enable = true;
-		host = "100.112.12.55";
-  };
+  services = {
 
-  # services.komga.enable = true;
+    stirling-pdf.enable = true;
 
-  services.stirling-pdf.enable = true;
+		scrutiny = {
+		  enable = true;
+			collector.enable = true;
+			settings.web.listen = {
+			  port = 8120;
+			  host = tailscaleIP;
+			};
+		};	
 
-  services.glances = {
-    enable = true;
-    extraArgs = [
-      "--webserver"
-      # "--disable-webui"
-    ];     
-  };
+	  immich = {
+	    enable = true;
+		  host = tailscaleIP;
+    };
+   
+    glances = {
+      enable = true;
+      extraArgs = [ "--webserver" ];     
+    };
+
+	};
 
 	# services.dashy = {
   #   enable = true;
