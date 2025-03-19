@@ -6,19 +6,20 @@ let
 	subdomainToUrl = subdomain: "${subdomain}.${domain}";
 
   subdomainPortMapping = {
-	  "jellyfin" = 8096;
+	  jellyfin = 8096;
 		# "nextcloud" = 8082;
-		"pinchflat" = 8945;
-		"immich" = 2283;
-		"pdfding" = 8000;
-		"stirling-pdf" = 8080;
-		"silverbullet" = 3000;
-		"cyberchef" = 8100;
-		"it-tools" = 8110;
-		"scrutiny" = 8120;
-		"convertx" = 8130;
-		"yacht" = 8001;
-		"glances" = 61208;
+		pinchflat = 8945;
+		immich = 2283;
+		pdfding = 8000;
+		freshrss = 8150; 
+		stirling-pdf = 8080;
+		silverbullet = 3000;
+		cyberchef = 8100;
+		it-tools = 8110;
+		scrutiny = 8120;
+		convertx = 8130;
+		yacht = 8001;
+		glances = 61208;
 	};
 
 	reverseProxyBase = port: ''

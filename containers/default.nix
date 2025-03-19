@@ -4,6 +4,7 @@
 	  ./convertx.nix
 	  ./cyberchef.nix
 		./dashy.nix
+		./freshrss.nix
 		./it-tools.nix
 		./nextcloud.nix
 		./pdfding.nix
