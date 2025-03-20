@@ -106,6 +106,9 @@
     })
 
 	  sops
+
+		oterm
+		
   ];
 
   programs.git = {

@@ -63,6 +63,8 @@
 					{ Pinchflat = { icon = "pinchflat.png"; href = subdomainUrl "pinchflat"; }; }
 					{ Immich = { icon = "immich.svg"; href = subdomainUrl "immich"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; }; }
+					{ FreshRSS = { icon = "freshrss.svg"; href = subdomainUrl "freshrss"; }; }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; }; }
 					{ SilverBullet = { icon = "silverbullet.png"; href = subdomainUrl "silverbullet"; }; }
 					{ CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; }; }
@@ -109,14 +111,22 @@
 					{ Pinchflat = { icon = "pinchflat.png"; href = hostUrl "8945"; }; }
 					{ Immich = { icon = "immich.svg"; href = hostUrl "2283"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = hostUrl "8000"; }; }
+					{ FreshRSS = { icon = "freshrss.svg"; href = hostUrl "8150"; }; }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "8090"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = hostUrl "8080"; }; }
 					{ SilverBullet = { icon = "silverbullet.png"; href = hostUrl "3000"; }; }
 					{ CyberChef = { icon = "cyberchef.png"; href = hostUrl "8100"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = hostUrl "8110"; }; }
+<<<<<<< HEAD
 					{ Beszel = { icon = "beszel.png"; href = subdomainUrl "9210"; }; }
 					{ ConvertX = { icon = "sh-convertx.png"; href = hostUrl "convertx"; }; }
 					{ Scrutiny = { icon = "scrutiny-light.png"; href = hostUrl "scrutiny"; }; }
 					{ Yacht = { icon = "sh-yacht.png"; href = hostUrl "yacht"; }; }   
+=======
+					{ ConvertX = { icon = "sh-convertx.png"; href = hostUrl "8130"; }; }
+					{ Scrutiny = { icon = "scrutiny-light.png"; href = hostUrl "8120"; }; }
+					{ Yacht = { icon = "sh-yacht.png"; href = hostUrl "8001"; }; }   
+>>>>>>> b3bce5d8146b59f801aa706ef0fa6fc12d1f6e01
 					{ Glances = { icon = "glances-light.png"; href = hostUrl "61208"; }; }
 			  ];
 			}
