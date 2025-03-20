@@ -12,6 +12,7 @@ let
 		immich = 2283;
 		pdfding = 8000;
 		freshrss = 8150; 
+		open-webui = 8090;
 		stirling-pdf = 8080;
 		silverbullet = 3000;
 		cyberchef = 8100;
