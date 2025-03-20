@@ -15,6 +15,7 @@ let
 		"silverbullet" = 3000;
 		"cyberchef" = 8100;
 		"it-tools" = 8110;
+		"beszel" = 9210;
 		"scrutiny" = 8120;
 		"convertx" = 8130;
 		"yacht" = 8001;

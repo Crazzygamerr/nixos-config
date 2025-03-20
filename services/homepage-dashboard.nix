@@ -68,6 +68,7 @@
 					{ CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; }; }
 					{ ConvertX = { icon = "sh-convertx.png"; href = subdomainUrl "convertx"; }; }
+					{ Beszel = { icon = "beszel.png"; href = subdomainUrl "beszel"; }; }
 					{ Scrutiny = { icon = "scrutiny-light.png"; href = subdomainUrl "scrutiny"; }; }
 					{ Yacht = { icon = "sh-yacht.png"; href = subdomainUrl "yacht"; }; }   
 					{ Glances = { icon = "glances-light.png"; href = subdomainUrl "glances"; }; }   
@@ -112,6 +113,7 @@
 					{ SilverBullet = { icon = "silverbullet.png"; href = hostUrl "3000"; }; }
 					{ CyberChef = { icon = "cyberchef.png"; href = hostUrl "8100"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = hostUrl "8110"; }; }
+					{ Beszel = { icon = "beszel.png"; href = subdomainUrl "9210"; }; }
 					{ ConvertX = { icon = "sh-convertx.png"; href = hostUrl "convertx"; }; }
 					{ Scrutiny = { icon = "scrutiny-light.png"; href = hostUrl "scrutiny"; }; }
 					{ Yacht = { icon = "sh-yacht.png"; href = hostUrl "yacht"; }; }   
