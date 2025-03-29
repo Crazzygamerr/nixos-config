@@ -20,8 +20,6 @@ in {
 	environment.etc."nextcloud-admin-pass".text = builtins.readFile "/run/user/1000/secrets/nextcloud-admin-pass";
 
   services.nginx = {
-	  recommendedProxySettings = true;
-    recommendedTlsSettings = true;
 	  virtualHosts = {
       "nextcloud.griha-yantra.duckdns.org" = {
         forceSSL = true;
