@@ -6,21 +6,23 @@ let
 	subdomainToUrl = subdomain: "${subdomain}.${domain}";
 
   subdomainPortMapping = {
-	  jellyfin = 8096;
-		# "nextcloud" = 8082;
-		pinchflat = 8945;
 		immich = 2283;
-		pdfding = 8000;
-		freshrss = 8150; 
-		open-webui = 8090;
-		stirling-pdf = 8080;
 		silverbullet = 3000;
+		grafana = 7000;
+		prometheus = 7100;
+		pdfding = 8000;
+		yacht = 8001;
+		stirling-pdf = 8080;
+		# "nextcloud" = 8082;
+		open-webui = 8090;
+	  jellyfin = 8096;
 		cyberchef = 8100;
 		it-tools = 8110;
-		beszel = 9210;
 		scrutiny = 8120;
 		convertx = 8130;
-		yacht = 8001;
+		freshrss = 8150; 
+		pinchflat = 8945;
+		beszel = 9210;
 		glances = 61208;
 	};
 
@@ -43,6 +45,11 @@ in {
 		virtualHosts = virtualHostsConfig // {
 			"${domain}".extraConfig = reverseProxyBase 8082;			
 		};
+
+    # TODO: Add once updated to 2.9.x
+		#globalConfig = ''
+	    #metrics
+		#'';
 	
   };
 }

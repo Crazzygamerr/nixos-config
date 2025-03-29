@@ -28,9 +28,9 @@
       device = "/dev/disk/by-uuid/5735ec2d-3348-44ad-8434-fdac6d82091b";
 			fsType = "ext4";
    };
-	#fileSystems."/srv/media" = 
+	#fileSystems."/srv" = 
 	 #{ 
-	    #device = "/mnt/hard-disk";
+	    #device = "/mnt/hard-disk/srv";
 			#fsType = "none";
 			#options = [ "bind" ];
 			#depends = [ "/mnt/hard-disk" ];
