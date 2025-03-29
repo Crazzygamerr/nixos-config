@@ -18,14 +18,12 @@
 		convertx = 8130;
 		freshrss = 8150; 
 		pinchflat = 8945;
-		beszel = 9210;
 		glances = 61208;
 	};
 	
-	subdomainToUrl = subdomain: "${subdomain}.${domain}";
+	subdomainToUrl = subdomain: "${subdomain}.${baseUrl}";
 	
 	reverseProxyBase = port: {
-		default = true;
 		forceSSL = true;
 		useACMEHost = baseUrl;
 		locations."/".proxyPass = "http://100.112.12.55:" + toString(port) + "/";
@@ -74,7 +72,7 @@ in {
 
     # Add any further config to match your needs, e.g.:
     virtualHosts = virtualHostsConfig // {
-			"griha-yantra.duckdns.org" =  reverseProxyBase 8082;
-		}
+			"griha-yantra.duckdns.org" =  reverseProxyBase 8082 // { default = true; };
+		};
   };
 }

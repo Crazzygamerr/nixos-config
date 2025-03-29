@@ -19,28 +19,13 @@ in {
   '';
 	environment.etc."nextcloud-admin-pass".text = builtins.readFile "/run/user/1000/secrets/nextcloud-admin-pass";
 
-  services.nginx = {
-	  virtualHosts = {
-      "nextcloud.griha-yantra.duckdns.org" = {
-        forceSSL = true;
-        useACMEHost = "griha-yantra.duckdns.org";
-      };
-			"griha-yantra.duckdns.org" =  {
-         useACMEHost = "griha-yantra.duckdns.org";
-         forceSSL = true;
-         locations."/" = {
-           proxyPass = "http://100.112.12.55:8082";
-           proxyWebsockets = true; # needed if you need to use WebSocket
-           extraConfig =
-             # required when the target is also TLS server with multiple hosts
-             "proxy_ssl_server_name on;" +
-             # required when the server wants to use HTTP Authentication
-             "proxy_pass_header Authorization;"
-             ;
-         };
-       };
+  services.nginx.virtualHosts = {
+    "nextcloud.griha-yantra.duckdns.org" = {
+      forceSSL = true;
+      useACMEHost = "griha-yantra.duckdns.org";
     };
   };
+
   services.nextcloud = {
     enable = true;
     package = pkgs.nextcloud30;
