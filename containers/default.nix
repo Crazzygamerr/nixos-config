@@ -1,7 +1,6 @@
 { config, lib, pkgs, ... }:
 {
 	imports = [
-		./beszel.nix
 	  ./convertx.nix
 	  ./cyberchef.nix
 		./freshrss.nix
