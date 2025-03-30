@@ -43,24 +43,14 @@
 						  href = subdomainUrl "jellyfin";
 				      widget = {
 					      type = "jellyfin";
-						    url = subdomainUrl "jellyfin";
+						    url = hostUrl "8096";
 						    key = jellyfinKey;
 								enableBlocks = true;
 								enableNowPlaying = false;
 					    };
 						};
 					}
-				  {
-					  Nextcloud = {
-						  icon = "nextcloud.svg";
-							href = subdomainUrl "nextcloud";
-						  widget = {
-							  type = "nextcloud";
-								url = subdomainUrl "nextcloud";
-								key = nextcloudToken;
-							};
-						};
-				  }
+				  { Nextcloud = { icon = "nextcloud.svg";	href = subdomainUrl "nextcloud"; }; }
 					{ Pinchflat = { icon = "pinchflat.png"; href = subdomainUrl "pinchflat"; }; }
 					{ Immich = { icon = "immich.svg"; href = subdomainUrl "immich"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; }; }
