@@ -6,10 +6,11 @@
 in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
-		./nginx.nix
 		./homepage-dashboard.nix
 		./jellyfin.nix
+		./monitoring
 		./nextcloud.nix
+		./nginx.nix
 		./postgresql.nix
   ];
 
@@ -43,6 +44,11 @@ in {
 			host = "0.0.0.0";
 		};
 
+		clamav = {
+		  daemon.enable = true;
+			updater.enable = true;
+		};	
+
 		open-webui = {
       enable = true;
 			port = 8090;
@@ -56,33 +62,6 @@ in {
       };
     };
 
-		grafana = {
-		  enable = true;
-			settings.server = {
-			  http_port = 7000;
-				http_addr = "100.112.12.55";
-			};
-		};	
-
-		prometheus = {
-		  enable = true;
-      port = 7100;
-      exporters = {
-        node = {
-          enable = true;
-          enabledCollectors = [ "systemd" ];
-          port = 7101;
-        };
-      };
-			scrapeConfigs = [
-        {
-          job_name = "adbhuta";
-          static_configs = [{
-            targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.node.port}" ];
-          }];
-        }
-      ];
-    };
 	};
   
 }
