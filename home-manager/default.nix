@@ -15,6 +15,7 @@
     defaultSopsFile = ../secrets/secrets.yaml;
     secrets = {
       nextcloud-admin-pass = {};
+			nextcloud-token = {};
       jellyfin-api-key = {};
 			tailscale-api-key = {};
 

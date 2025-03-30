@@ -10,6 +10,7 @@ in {
 		./homepage-dashboard.nix
 		./jellyfin.nix
 		./nextcloud.nix
+		./postgresql.nix
   ];
 
 	users.groups.media.members = [ "jellyfin" "pinchflat" ];

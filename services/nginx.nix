@@ -11,7 +11,6 @@
 		stirling-pdf = 8080;
 		# "nextcloud" = 8082;
 		open-webui = 8090;
-	  jellyfin = 8096;
 		cyberchef = 8100;
 		it-tools = 8110;
 		scrutiny = 8120;
@@ -45,6 +44,8 @@ in {
 
     # Only allow PFS-enabled ciphers with AES256
     sslCiphers = "AES256+EECDH:AES256+EDH:!aNULL";
+
+		clientMaxBodySize = "20m";
     
     appendHttpConfig = ''
       # Add HSTS header with preloading to HTTPS requests.
@@ -72,7 +73,19 @@ in {
 
     # Add any further config to match your needs, e.g.:
     virtualHosts = virtualHostsConfig // {
+		
 			"griha-yantra.duckdns.org" =  reverseProxyBase 8082 // { default = true; };
+
+			"jellyfin.griha-yantra.duckdns.org" =  reverseProxyBase 8096 // { 
+				locations."/" = { 
+				  proxyPass = "http://100.112.12.55:8096/";
+				  extraConfig = "proxy_buffering off;";
+				};	
+				locations."/socket" = {
+				  proxyPass = "http://100.112.12.55:8096/";
+					proxyWebsockets = true;
+				};	
+      };
 		};
   };
 }

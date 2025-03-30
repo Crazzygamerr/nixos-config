@@ -29,15 +29,25 @@ in {
   services.nextcloud = {
     enable = true;
     package = pkgs.nextcloud30;
-    hostName = "nextcloud.griha-yantra.duckdns.org";
 
-    #services.nextcloud.home = "/nextcloud";
-		#nginx.enable = true;
-		#https = true;
+    hostName = "nextcloud.griha-yantra.duckdns.org";
+		https = true;
+		settings = {
+		  overwriteprotocol = "https";
+			trusted_domains = [ "akasha-nidhi.rove-adhara.ts.net" "100.112.12.55" ];
+    };
 
     maxUploadSize = "5G";
 		database.createLocally = true;
-    config.adminpassFile = "/etc/nextcloud-admin-pass";
+    config = {
+		  dbtype = "pgsql";
+      dbname = "nextcloud";
+      dbuser = "nextcloud";
+      dbhost = "/run/postgresql";
+      adminuser = "admin";
+
+		  adminpassFile = "/etc/nextcloud-admin-pass";
+		};
 		configureRedis = true;
 
 		extraApps = {

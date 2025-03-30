@@ -4,6 +4,7 @@
 	hostUrl = port: "http://100.112.12.55:${port}";
 	
 	secrets = config.home-manager.users.rishi.sops.secrets;
+	nextcloudToken = builtins.readFile secrets.nextcloud-token.path;
 	tskey = builtins.readFile secrets.tailscale-api-key.path;
 	jellyfinKey = builtins.readFile secrets.jellyfin-api-key.path;
 	in {
@@ -56,7 +57,7 @@
 						  widget = {
 							  type = "nextcloud";
 								url = subdomainUrl "nextcloud";
-								key = "840AC990D0418D260ABEE3F18C54EA6F";
+								key = nextcloudToken;
 							};
 						};
 				  }
@@ -70,7 +71,6 @@
 					{ CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; }; }
 					{ ConvertX = { icon = "sh-convertx.png"; href = subdomainUrl "convertx"; }; }
-					{ Beszel = { icon = "beszel.png"; href = subdomainUrl "beszel"; }; }
 					{ Scrutiny = { icon = "scrutiny-light.png"; href = subdomainUrl "scrutiny"; }; }
 					{ Yacht = { icon = "sh-yacht.png"; href = subdomainUrl "yacht"; }; }   
 					{ Glances = { icon = "glances-light.png"; href = subdomainUrl "glances"; }; }   
@@ -117,7 +117,6 @@
 					{ SilverBullet = { icon = "silverbullet.png"; href = hostUrl "3000"; }; }
 					{ CyberChef = { icon = "cyberchef.png"; href = hostUrl "8100"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = hostUrl "8110"; }; }
-					{ Beszel = { icon = "beszel.png"; href = subdomainUrl "9210"; }; }
 					{ ConvertX = { icon = "sh-convertx.png"; href = hostUrl "8130"; }; }
 					{ Scrutiny = { icon = "scrutiny-light.png"; href = hostUrl "8120"; }; }
 					{ Yacht = { icon = "sh-yacht.png"; href = hostUrl "8001"; }; }   
