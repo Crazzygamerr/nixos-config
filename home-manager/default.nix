@@ -109,6 +109,8 @@
 	  sops
 
 		oterm
+
+		onlyoffice-desktopeditors
 		
   ];
 
