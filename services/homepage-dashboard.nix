@@ -48,9 +48,9 @@
     services = [
       {
         Media = [
-					{ Nextcloud = { icon = "nextcloud.svg";	} // subdomainUrl "nextcloud"; }
-          { Immich = { icon = "immich.svg"; } // subdomainUrl "immich"; }
-					{ SilverBullet = { icon = "silverbullet.png"; } // subdomainUrl "silverbullet"; }
+					{ Nextcloud = { icon = "nextcloud.svg";	}; // subdomainUrl "nextcloud" }
+          { Immich = { icon = "immich.svg"; }; // subdomainUrl "immich" }
+					{ SilverBullet = { icon = "silverbullet.png"; }; // subdomainUrl "silverbullet" }
 					{
 			      Jellyfin = {
 						  icon = "jellyfin.svg";
@@ -64,48 +64,48 @@
 					    };
 						};
 					}
-					{ Pinchflat = { icon = "pinchflat.png"; } // subdomainUrl "pinchflat"; }
+					{ Pinchflat = { icon = "pinchflat.png"; }; // subdomainUrl "pinchflat" }
         ];
       }
       {
         Tools = [
-					{ PdfDing = { icon = "pdfding-light.svg"; } // subdomainUrl "pdfding"; }
-					{ FreshRSS = { icon = "freshrss.svg"; } // subdomainUrl "freshrss"; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; } // subdomainUrl "open-webui"; }
-					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; } // subdomainUrl "stirling-pdf"; }
-          { CyberChef = { icon = "cyberchef.png"; } // subdomainUrl "cyberchef"; }
-          { "IT Tools" = { icon = "it-tools-light.png"; } // subdomainUrl "it-tools"; }
-          { ConvertX = { icon = "sh-convertx.png"; } // subdomainUrl "convertx"; }
+					{ PdfDing = { icon = "pdfding-light.svg"; }; // subdomainUrl "pdfding" }
+					{ FreshRSS = { icon = "freshrss.svg"; }; // subdomainUrl "freshrss" }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; }; // subdomainUrl "open-webui" }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; }; // subdomainUrl "stirling-pdf" }
+          { CyberChef = { icon = "cyberchef.png"; }; // subdomainUrl "cyberchef" }
+          { "IT Tools" = { icon = "it-tools-light.png"; }; // subdomainUrl "it-tools" }
+          { ConvertX = { icon = "sh-convertx.png"; }; // subdomainUrl "convertx" }
         ];
       }
       {
         Admin = [
-          { Grafana = { icon = "grafana.svg"; } // subdomainUrl "grafana"; }
-          { Prometheus = { icon = "prometheus.svg"; } // subdomainUrl "prometheus"; }
-					{ Scrutiny = { icon = "scrutiny-light.png"; } // subdomainUrl "scrutiny"; }
-					{ Yacht = { icon = "sh-yacht.png"; } // subdomainUrl "yacht"; }
-          { Glances = { icon = "glances-light.png"; } // subdomainUrl "glances"; }
+          { Grafana = { icon = "grafana.svg"; }; // subdomainUrl "grafana" }
+          { Prometheus = { icon = "prometheus.svg"; }; // subdomainUrl "prometheus" }
+					{ Scrutiny = { icon = "scrutiny-light.png"; }; // subdomainUrl "scrutiny" }
+					{ Yacht = { icon = "sh-yacht.png"; }; // subdomainUrl "yacht" }
+          { Glances = { icon = "glances-light.png"; }; // subdomainUrl "glances" }
         ];
       }
 			{
 		    "Plain Service URLs" = [
-					{ "Jellyfin" = { icon = "jellyfin.svg"; } // hostUrl "8096"; }
-					{ Nextcloud = { icon = "nextcloud.svg"; } // hostUrl "8082"; }
-					{ Pinchflat = { icon = "pinchflat.png"; } // hostUrl "8945"; }
-					{ Immich = { icon = "immich.svg"; } // hostUrl "2283"; }
-					{ PdfDing = { icon = "pdfding-light.svg"; } // hostUrl "8000"; }
-					{ FreshRSS = { icon = "freshrss.svg"; } // hostUrl "8150"; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; } // subdomainUrl "8090"; }
-					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; } // hostUrl "8080"; }
-					{ SilverBullet = { icon = "silverbullet.png"; } // hostUrl "3000"; }
-					{ CyberChef = { icon = "cyberchef.png"; } // hostUrl "8100"; }
-					{ "IT Tools" = { icon = "it-tools-light.png"; } // hostUrl "8110"; }
-					{ ConvertX = { icon = "sh-convertx.png"; } // hostUrl "8130"; }
-					{ Scrutiny = { icon = "scrutiny-light.png"; } // hostUrl "8120"; }
-					{ Yacht = { icon = "sh-yacht.png"; } // hostUrl "8001"; }   
-					{ Glances = { icon = "glances-light.png"; } // hostUrl "61208"; }
-					{ Grafana = { icon = "grafana.svg"; } // hostUrl "7000"; }
-					{ Prometheus = { icon = "prometheus.svg"; } // hostUrl "7100"; }
+					{ "Jellyfin" = { icon = "jellyfin.svg"; }; // hostUrl "8096" }
+					{ Nextcloud = { icon = "nextcloud.svg"; }; // hostUrl "8082" }
+					{ Pinchflat = { icon = "pinchflat.png"; }; // hostUrl "8945" }
+					{ Immich = { icon = "immich.svg"; }; // hostUrl "2283" }
+					{ PdfDing = { icon = "pdfding-light.svg"; }; // hostUrl "8000" }
+					{ FreshRSS = { icon = "freshrss.svg"; }; // hostUrl "8150" }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; }; // subdomainUrl "8090" }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; }; // hostUrl "8080" }
+					{ SilverBullet = { icon = "silverbullet.png"; }; // hostUrl "3000" }
+					{ CyberChef = { icon = "cyberchef.png"; }; // hostUrl "8100" }
+					{ "IT Tools" = { icon = "it-tools-light.png"; }; // hostUrl "8110" }
+					{ ConvertX = { icon = "sh-convertx.png"; }; // hostUrl "8130" }
+					{ Scrutiny = { icon = "scrutiny-light.png"; }; // hostUrl "8120" }
+					{ Yacht = { icon = "sh-yacht.png"; }; // hostUrl "8001" }   
+					{ Glances = { icon = "glances-light.png"; }; // hostUrl "61208" }
+					{ Grafana = { icon = "grafana.svg"; }; // hostUrl "7000" }
+					{ Prometheus = { icon = "prometheus.svg"; }; // hostUrl "7100" }
 			  ];
 			}
 
