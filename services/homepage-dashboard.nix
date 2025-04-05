@@ -10,6 +10,8 @@
 	services.homepage-dashboard = {
     enable = true;
 
+		docker = { my-docker = { host = "127.0.0.1"; port = 2375; }; };
+
 		widgets = [
       { greeting = { text_size = "md"; text = "Welcome back, Rishi"; }; }
       { search = { provider = "duckduckgo"; target = "_blank"; }; } 
@@ -44,7 +46,7 @@
         Media = [
 					{ Nextcloud = { icon = "nextcloud.svg";	href = subdomainUrl "nextcloud"; }; }
           { Immich = { icon = "immich.svg"; href = subdomainUrl "immich"; }; }
-					{ SilverBullet = { icon = "silverbullet.png"; href = subdomainUrl "silverbullet"; container = "silverbullet"; }; }
+					{ SilverBullet = { icon = "silverbullet.png"; href = subdomainUrl "silverbullet"; server = "my-docker"; container = "silverbullet"; }; }
 					{
 			      Jellyfin = {
 						  icon = "jellyfin.svg";
@@ -63,13 +65,13 @@
       }
       {
         Tools = [
-					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; container = "pdfding"; }; }
-					{ FreshRSS = { icon = "freshrss.svg"; href = subdomainUrl "freshrss"; container = "freshrss"; }; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; container = "open-webui"; }; }
-					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; container = "stirling-pdf"; }; }
-          { CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; container = "cyberchef"; }; }
-          { "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; container = "it-tools"; }; }
-          { ConvertX = { icon = "sh-convertx.png"; href = subdomainUrl "convertx"; container = "convertx"; }; }
+					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; server = "my-docker"; container = "pdfding"; }; }
+					{ FreshRSS = { icon = "freshrss.svg"; href = subdomainUrl "freshrss"; server = "my-docker"; container = "freshrss"; }; }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; server = "my-docker"; container = "open-webui"; }; }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; server = "my-docker"; container = "stirling-pdf"; }; }
+          { CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; server = "my-docker"; container = "cyberchef"; }; }
+          { "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; server = "my-docker"; container = "it-tools"; }; }
+          { ConvertX = { icon = "sh-convertx.png"; href = subdomainUrl "convertx"; server = "my-docker"; container = "convertx"; }; }
         ];
       }
       {
