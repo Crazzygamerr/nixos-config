@@ -44,7 +44,7 @@
         Media = [
 					{ Nextcloud = { icon = "nextcloud.svg";	href = subdomainUrl "nextcloud"; }; }
           { Immich = { icon = "immich.svg"; href = subdomainUrl "immich"; }; }
-					{ SilverBullet = { icon = "silverbullet.png"; href = subdomainUrl "silverbullet"; container = "silverbullet"; }; }
+					{ SilverBullet = { icon = "silverbullet.png"; href = subdomainUrl "silverbullet"; }; }
 					{
 			      Jellyfin = {
 						  icon = "jellyfin.svg";
@@ -63,13 +63,13 @@
       }
       {
         Tools = [
-					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; container = "pdfding"; }; }
-					{ FreshRSS = { icon = "freshrss.svg"; href = subdomainUrl "freshrss"; container = "freshrss"; }; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; container = "open-webui"; }; }
-					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; container = "stirling-pdf"; }; }
-          { CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; container = "cyberchef"; }; }
-          { "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; container = "it-tools"; }; }
-          { ConvertX = { icon = "sh-convertx.png"; href = subdomainUrl "convertx"; container = "convertx"; }; }
+					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; }; }
+					{ FreshRSS = { icon = "freshrss.svg"; href = subdomainUrl "freshrss"; }; }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; }; }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; }; }
+          { CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; }; }
+          { "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; }; }
+          { ConvertX = { icon = "sh-convertx.png"; href = subdomainUrl "convertx"; }; }
         ];
       }
       {

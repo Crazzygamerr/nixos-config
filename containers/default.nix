@@ -3,7 +3,6 @@
 	imports = [
 	  ./convertx.nix
 	  ./cyberchef.nix
-		./dockerproxy.nix
 		./freshrss.nix
 		./it-tools.nix
 		./pdfding.nix
