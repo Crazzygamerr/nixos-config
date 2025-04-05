@@ -1,7 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
+  networking.networkmanager = {
+	  enable = true;  
+		dns = "systemd-resolved";
+	};	
 
   environment.systemPackages = [ pkgs.tailscale ];
 
@@ -45,7 +48,7 @@
   
   services.resolved = {
     enable = true;
-    dnssec = "true";
+    dnssec = "false";
     dnsovertls = "true";
     fallbackDns = [ "1.1.1.1#cloudflare-dns.com" "1.0.0.1#cloudflare-dns.com" ];
     domains = [ "~." ];
