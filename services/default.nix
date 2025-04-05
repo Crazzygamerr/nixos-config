@@ -49,6 +49,13 @@ in {
 			updater.enable = true;
 		};	
 
+		# Headers set in nginx.extraConfig are being dropped, might need to make a derivation		
+		#onlyoffice = {
+		  #enable = true;
+			#port = 8050;
+			#hostname = "localhost";
+		#};		
+
 		open-webui = {
       enable = true;
 			port = 8090;
