@@ -4,6 +4,7 @@
 	subdomainPortMapping = {
 		immich = 2283;
 		silverbullet = 3000;
+		pingvin = 3030;
 		grafana = 7000;
 		prometheus = 7100;
 		pdfding = 8000;

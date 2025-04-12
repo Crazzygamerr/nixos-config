@@ -49,6 +49,12 @@ in {
 			updater.enable = true;
 		};	
 
+		pingvin-share = {
+	    enable = true;
+	    frontend.port = 3030;
+		  backend.port = 8070;
+	  };
+
 		open-webui = {
       enable = true;
 			port = 8090;
