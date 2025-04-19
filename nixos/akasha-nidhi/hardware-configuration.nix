@@ -23,11 +23,11 @@
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
-  fileSystems."/mnt/hard-disk" = 
-	 {
-      device = "/dev/disk/by-uuid/5735ec2d-3348-44ad-8434-fdac6d82091b";
-			fsType = "ext4";
-   };
+  #fileSystems."/mnt/hard-disk" = 
+	 #{
+      #device = "/dev/disk/by-uuid/5735ec2d-3348-44ad-8434-fdac6d82091b";
+			#fsType = "ext4";
+   #};
 	#fileSystems."/srv" = 
 	 #{ 
 	    #device = "/mnt/hard-disk/srv";
