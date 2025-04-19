@@ -63,7 +63,9 @@
       }
       {
         Tools = [
+					{ "Home Assistant" = { icon = "home-assistant.svg"; href = subdomainUrl "home-assistant"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; }; }
+					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = subdomainUrl "pingvin"; }; }
 					{ FreshRSS = { icon = "freshrss.svg"; href = subdomainUrl "freshrss"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; }; }
@@ -87,6 +89,8 @@
 					{ Nextcloud = { icon = "nextcloud.svg"; href = hostUrl "8082"; }; }
 					{ Pinchflat = { icon = "pinchflat.png"; href = hostUrl "8945"; }; }
 					{ Immich = { icon = "immich.svg"; href = hostUrl "2283"; }; }
+					{ "Home Assistant" = { icon = "home-assistant.svg"; href = hostUrl "8123"; }; }
+					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = hostUrl "3030"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = hostUrl "8000"; }; }
 					{ FreshRSS = { icon = "freshrss.svg"; href = hostUrl "8150"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "8090"; }; }

@@ -55,6 +55,23 @@ in {
 		  backend.port = 8070;
 	  };
 
+		home-assistant = {
+      enable = true;
+			extraComponents = [ "default_config" "met" "esphome" "mobile_app" "analytics" "tplink" ];
+			config = {
+			  http.server_host = [ "100.112.12.55" "home-assistant.griha-yantra.duckdns.org" ];
+			  homeassistant = {
+				  unit_system = "metric";
+				  time_zone = "America/New_York";
+					temperature_unit = "C";
+					name = "Home";
+					latitude = 40.719074;
+					longitude = -74.050552;
+				};
+				mobile_app = {};
+			};	
+		};
+
 		open-webui = {
       enable = true;
 			port = 8090;

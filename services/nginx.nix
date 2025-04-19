@@ -15,6 +15,7 @@
 		cyberchef = 8100;
 		it-tools = 8110;
 		scrutiny = 8120;
+		home-assistant = 8123;
 		convertx = 8130;
 		freshrss = 8150; 
 		pinchflat = 8945;
