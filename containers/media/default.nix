@@ -3,7 +3,7 @@
 	imports = [
 		./pdfding.nix
 		./pinchflat.nix
-		./yacht.nix
+		../common/yacht.nix
 	];
 
 	users.groups.podman = {};	

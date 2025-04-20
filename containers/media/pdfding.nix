@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
+{ specialArgs, ... }: let
   configDir = "/var/lib/pdfding";
 	mediaDir = "/srv/media/pdf";
 in {
@@ -12,7 +8,7 @@ in {
 		autoStart = true;
 		# user = "994:992";
 		environment = {
-		  HOST_NAME = "pdfding.ranga-yantra.duckdns.org,arcane-nebula.rove-adhara.ts.net,100.85.67.109";
+		  HOST_NAME = "pdfding.ranga-yantra.duckdns.org,arcane-nebula.rove-adhara.ts.net,${specialArgs.myTailscaleIp}";
 			DEFAULT_THEME = "dark";
 			CONSUME_ENABLE = "TRUE";
 			SECRET_KEY = "vZsWW9KgVgNky9j9Nxhx";
@@ -25,7 +21,7 @@ in {
 			"${mediaDir}:/home/nonroot/pdfding/media"
 		];
 		ports = [
-			"100.85.67.109:8000:8000"
+			"${specialArgs.myTailscaleIp}:8000:8000"
 		];
 		#extraOptions = [
 			#"--umask=007"

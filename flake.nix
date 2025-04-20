@@ -52,7 +52,10 @@
 			
 			akasha-nidhi = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
-				specialArgs = { pkgs = pkgs; };
+				specialArgs = { 
+					pkgs = pkgs; 
+					myTailscaleIp = "100.112.12.55";
+				};
 				modules = [
 					./nixos/akasha-nidhi
 					
@@ -79,6 +82,9 @@
 			
 			arcane-nebula = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
+				specialArgs = { 
+					myTailscaleIp = "100.85.67.109";
+				};
 				modules = [
 					# Import the previous configuration.nix we used,
 					# so the old configuration file still takes effect

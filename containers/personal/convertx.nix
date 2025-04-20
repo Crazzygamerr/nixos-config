@@ -1,4 +1,4 @@
-{ ... }: let
+{ specialArgs, ... }: let
   configDir = "/var/lib/convertx";
 in {
 
@@ -10,7 +10,7 @@ in {
     image = "ghcr.io/c4illin/convertx";
     autoStart = true;
     ports = [ 
-		  "100.112.12.55:8130:3000"
+		  "${specialArgs.myTailscaleIp}:8130:3000"
     ];
     volumes = [
 		  "${configDir}:/app/data"

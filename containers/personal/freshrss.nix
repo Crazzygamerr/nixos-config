@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
+{ specialArgs, ... }: let
   user = "freshrss";
   configDir = "/var/lib/freshrss";
 in {
@@ -31,7 +27,7 @@ in {
 			"${configDir}/extensions:/var/www/FreshRSS/extensions"
 		];
 		ports = [
-			"100.112.12.55:8150:80"
+			"${specialArgs.myTailscaleIp}:8150:80"
 		];
 		#extraOptions = [
 			#"--umask=007"

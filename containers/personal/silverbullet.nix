@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
+{ specialArgs, ... }: let
   user = "silverbullet";
   configDir = "/var/lib/silverbullet";
 in {
@@ -26,7 +22,7 @@ in {
 			"${configDir}:/space"
 		];
 		ports = [
-			"100.112.12.55:3000:3000"
+			"${specialArgs.myTailscaleIp}:3000:3000"
 		]; 
 	};	
 }

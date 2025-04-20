@@ -7,7 +7,7 @@
       ../../network
       # ./systemd.nix
 			../../services
-			../../containers
+			../../containers/personal
 			../../security/acme.nix
     ];
 

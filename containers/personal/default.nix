@@ -5,10 +5,8 @@
 	  ./cyberchef.nix
 		./freshrss.nix
 		./it-tools.nix
-		./pdfding.nix
-		./pinchflat.nix
 		./silverbullet.nix
-		./yacht.nix
+		../common/yacht.nix
 	];
 
 	users.groups.podman = {};	

@@ -1,0 +1,16 @@
+{
+  dockerproxy = {
+    image = "ghcr.io/tecnativa/docker-socket-proxy:latest";
+    autoStart = true;
+    environment = {
+      CONTAINERS = 1; # Allow access to viewing containers
+      SERVICES = 1;   # Allow access to viewing services (necessary when using Docker Swarm)
+      TASKS = 1;      # Allow access to viewing tasks (necessary when using Docker Swarm)
+      POST = 0;       # Disallow any POST operations (effectively read-only)
+    };
+    ports = [ "127.0.0.1:2375:2375" ];
+    volumes = [
+      "/var/run/podman/podman.sock:/var/run/docker.sock:ro" # Mounted as read-only
+    ];
+  };
+}

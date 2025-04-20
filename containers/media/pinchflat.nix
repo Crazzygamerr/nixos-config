@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
+{ specialArgs, ... }: let
   user = "pinchflat";
   configDir = "/var/lib/pinchflat";
 	mediaDir = "/srv/media";
@@ -33,7 +29,7 @@ in {
 			"${mediaDir}:/downloads"
 		];
 		ports = [
-			"100.85.67.109:8945:8945"
+			"${specialArgs.myTailscaleIp}:8945:8945"
 		];
 		#extraOptions = [
 			#"--umask=007"
