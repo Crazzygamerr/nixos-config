@@ -98,12 +98,12 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./nixos/home-manager;
+						home-manager.users.rishi = import ./home-manager;
+						
+						home-manager.sharedModules = [
+							inputs.sops-nix.homeManagerModules.sops
+						];
 					}
-
-					home-manager.sharedModules = [
-						inputs.sops-nix.homeManagerModules.sops
-					];
 				];
 			};
 		};

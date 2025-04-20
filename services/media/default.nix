@@ -1,6 +1,4 @@
-{
-	
-}{ config, pkgs, ... }: let
+{ config, pkgs, ... }: let
   mediaDir = "/srv/media";
   baseUrl = "ranga-yantra.duckdns.org";
 	subdomainUrl = subdomain: "${subdomain}.${baseUrl}";
@@ -9,7 +7,7 @@ in {
   imports = [ 
 		./jellyfin.nix
 		# ./monitoring
-		./nginx.nix
+		# ./nginx.nix
   ];
 
 	users.groups.media.members = [ "jellyfin" "pinchflat" ];

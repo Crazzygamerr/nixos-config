@@ -73,7 +73,7 @@ in {
 			"${baseUrl}" =  reverseProxyBase 8082 // { default = true; };
 
 			# Additional config for jellyfin stats to work
-			"${subdomainToUrl 'jellyfin'}" =  reverseProxyBase 8096 // { 
+			"jellyfin.${baseUrl}" =  reverseProxyBase 8096 // { 
 				locations."/" = { 
 				  proxyPass = "http://${ipAddr}:8096/";
 				  extraConfig = "proxy_buffering off;";
