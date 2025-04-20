@@ -85,46 +85,9 @@
 					./nixos/arcane-nebula
 
 					{
-						security.sudo.execWheelOnly = true;
-						nix.settings.allowed-users = [ "@wheel" ];
-
-						# Restrict core dump files
-						security.pam.loginLimits = [
-							{
-								domain = "*";
-								item = "core";
-								type = "hard";
-								value = "0";
-							}
-						];
-
-						boot.kernel.sysctl = { 
-							# Only allow root to access core dumps 
-							"fs.suid_dumpable" = 0; 
-
-							# Limit overflow exploits
-							"kernel.randomize_va_space" = 2;
-						};
-
-						users.groups = {
-						  podman = { };
-						  media.members = [ "jellyfin" "pinchflat" ];
-						  pinchflat = { }; 
-							silverbullet = { };
-				    };
-						users.users = {
-						  rishi = {
-							  isNormalUser = true;
-							  extraGroups = [ "wheel" "networkmanager" "media" ];
-						  };
-              pinchflat = {
-							  group = "pinchflat";
-                isSystemUser = true;
-              };
-							silverbullet = {
-							  group = "silverbullet";
-                isSystemUser = true;
-              };
+						users.users.rishi = {
+							isNormalUser = true;
+							extraGroups = [ "wheel" "networkmanager" "media" ];
             };
 					}
 
@@ -138,9 +101,9 @@
 						home-manager.users.rishi = import ./nixos/home-manager;
 					}
 
-	#					home-manager.sharedModules = [
-	#    inputs.sops-nix.homeManagerModules.sops
-	#  ];
+					home-manager.sharedModules = [
+						inputs.sops-nix.homeManagerModules.sops
+					];
 				];
 			};
 		};
