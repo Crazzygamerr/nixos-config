@@ -58,7 +58,7 @@
 
     # misc
     # cowsay
-    # file
+    file
     which
     tree
     # gnused
@@ -106,11 +106,15 @@
       '';
     })
 
-	  sops
+	  sops # For managing secrets
 
 		oterm
 
 		onlyoffice-desktopeditors
+		
+		rsync # For syncing files
+		
+		ffmpeg # For video/audio processing
 		
   ];
 
