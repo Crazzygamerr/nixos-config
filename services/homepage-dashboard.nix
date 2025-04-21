@@ -66,7 +66,6 @@
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = subdomainUrl "home-assistant"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; }; }
 					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = subdomainUrl "pingvin"; }; }
-					{ FreshRSS = { icon = "freshrss.svg"; href = subdomainUrl "freshrss"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; }; }
           { CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; }; }
@@ -92,7 +91,6 @@
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = hostUrl "8123"; }; }
 					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = hostUrl "3030"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = hostUrl "8000"; }; }
-					{ FreshRSS = { icon = "freshrss.svg"; href = hostUrl "8150"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "8090"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = hostUrl "8080"; }; }
 					{ SilverBullet = { icon = "silverbullet.png"; href = hostUrl "3000"; }; }

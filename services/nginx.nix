@@ -17,7 +17,6 @@
 		scrutiny = 8120;
 		home-assistant = 8123;
 		convertx = 8130;
-		freshrss = 8150; 
 		pinchflat = 8945;
 		glances = 61208;
 	};

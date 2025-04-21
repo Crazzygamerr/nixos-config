@@ -3,7 +3,6 @@
 	imports = [
 	  ./convertx.nix
 	  ./cyberchef.nix
-		./freshrss.nix
 		./it-tools.nix
 		./silverbullet.nix
 		../common/yacht.nix
