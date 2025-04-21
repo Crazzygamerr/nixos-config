@@ -1,7 +1,7 @@
 { ... }:
 {
 	imports = [
-		./pdfding.nix
+		# ./pdfding.nix
 		./pinchflat.nix
 		../common/yacht.nix
 	];
