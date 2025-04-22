@@ -6,7 +6,7 @@
       ./hardware-configuration.nix
       ../../network
       # ./systemd.nix
-			../../services
+			../../services/personal
 			../../containers/personal
 			../../security/acme.nix
     ];

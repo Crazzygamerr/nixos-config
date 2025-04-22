@@ -5,6 +5,7 @@
 	tailscaleIP = "100.85.67.109";
 in { 
   imports = [ 
+		../common
 		./jellyfin.nix
 		# ./monitoring
 		# ./nginx.nix

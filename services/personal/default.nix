@@ -6,9 +6,9 @@
 in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
+		../common
 		./homepage-dashboard.nix
-		./jellyfin.nix
-		./monitoring
+		./grafana.nix
 		./nextcloud.nix
 		./nginx.nix
 		./postgresql.nix
