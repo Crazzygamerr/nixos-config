@@ -11,9 +11,24 @@ in {
 		# ./nginx.nix
   ];
 
-	users.groups.media.members = [ "jellyfin" "pinchflat" ];
+	users = {
+		groups.media.members = [ "jellyfin" "pinchflat" "kodi" ];
+		extraUsers.kodi.isNormalUser = true;
+	};
 	
   services = {
+		
+		displayManager.autoLogin.user = "kodi";
+		xserver = {
+			enable = true;
+			desktopManager.kodi = {
+				enable = true;
+				package = (pkgs.kodi.withPackages (kodiPkgs: with kodiPkgs; [
+					keymap jellycon youtube invidious
+				]));
+			};
+  		displayManager.lightdm.greeter.enable = false;
+		};
 
 		scrutiny = {
 		  enable = true;
