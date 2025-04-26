@@ -1,6 +1,5 @@
-{ ... }: let
+{ specialArgs, ... }: let
   baseUrl = "ranga-yantra.duckdns.org";
-	ipAddr = "100.85.67.109";
 	
 	subdomainPortMapping = {
 		grafana = 7000;
@@ -20,7 +19,7 @@
 	reverseProxyBase = port: {
 		forceSSL = true;
 		useACMEHost = baseUrl;
-		locations."/".proxyPass = "http://${ipAddr}:" + toString(port) + "/";
+		locations."/".proxyPass = "http://${specialArgs.myTailscaleIp}:" + toString(port) + "/";
 	};
 	
 	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
@@ -75,11 +74,11 @@ in {
 			# Additional config for jellyfin stats to work
 			"jellyfin.${baseUrl}" =  reverseProxyBase 8096 // { 
 				locations."/" = { 
-				  proxyPass = "http://${ipAddr}:8096/";
+				  proxyPass = "http://${specialArgs.myTailscaleIp}:8096/";
 				  extraConfig = "proxy_buffering off;";
 				};	
 				locations."/socket" = {
-				  proxyPass = "http://${ipAddr}:8096/";
+				  proxyPass = "http://${specialArgs.myTailscaleIp}:8096/";
 					proxyWebsockets = true;
 				};	
       };

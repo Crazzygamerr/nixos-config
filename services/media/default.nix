@@ -10,6 +10,8 @@ in {
 		# ./monitoring
 		# ./nginx.nix
   ];
+	
+	programs.firefox.enable = true;
 
 	users = {
 		groups.media.members = [ "jellyfin" "pinchflat" "kodi" ];
@@ -24,7 +26,7 @@ in {
 			desktopManager.kodi = {
 				enable = true;
 				package = (pkgs.kodi.withPackages (kodiPkgs: with kodiPkgs; [
-					keymap jellycon youtube invidious
+					keymap jellyfin jellycon youtube invidious
 				]));
 			};
   		displayManager.lightdm.greeter.enable = false;
