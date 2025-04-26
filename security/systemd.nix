@@ -6,13 +6,6 @@
     #DefaultEnvironment="PATH=/run/current-system/sw/bin:/run/wrappers/bin:${lib.makeBinPath [ pkgs.bash ]}"
   #'';
 
-  systemd.sleep.extraConfig = ''
-    AllowSuspend=no
-    AllowHibernation=no
-    AllowHybridSleep=no
-    AllowSuspendThenHibernate=no
-  '';
-
   systemd.services.systemd-rfkill = {
     serviceConfig = {
        ProtectSystem = "strict";

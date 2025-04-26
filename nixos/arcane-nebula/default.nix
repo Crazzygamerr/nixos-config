@@ -20,6 +20,13 @@
   time.timeZone = "America/New_York";
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+	
+	systemd.sleep.extraConfig = ''
+    AllowSuspend=no
+    AllowHibernation=no
+    AllowHybridSleep=no
+    AllowSuspendThenHibernate=no
+  '';
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget

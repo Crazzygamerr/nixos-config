@@ -10,7 +10,6 @@
 
 	systemd.network.wait-online.enable = false;
 	boot.initrd.systemd.network.wait-online.enable = false;
-	systemd.services.NetworkManager-wait-online.enable = false;
 
   services.tailscale.enable = true;
 	systemd.services.tailscaled.after = [ "systemd-networkd-wait-online.service" ];
