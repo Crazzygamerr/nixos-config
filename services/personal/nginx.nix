@@ -31,7 +31,6 @@
 	
 	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
 		"${key}.${baseUrl}" = reverseProxyBase subdomainPortMapping."${key}";
-		"${key}.${baseUrl}" = reverseProxyBase subdomainPortMapping."${key}";
 	}) {} (builtins.attrNames subdomainPortMapping);
 	
 in {
