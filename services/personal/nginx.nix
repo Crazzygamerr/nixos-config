@@ -1,5 +1,6 @@
 { ... }: let
-  baseUrl = "griha-yantra.duckdns.org";
+  baseUrl = "griha-yantra.com";
+	duckUrl = "griha-yantra.duckdns.org";
 	
 	subdomainPortMapping = {
 		immich = 2283;
@@ -10,14 +11,13 @@
 		pdfding = 8000;
 		yacht = 8001;
 		stirling-pdf = 8080;
-		# "nextcloud" = 8082;
+		homepage = 8082; # Homepage Dashboard
 		open-webui = 8090;
 		cyberchef = 8100;
 		it-tools = 8110;
 		scrutiny = 8120;
 		home-assistant = 8123;
 		convertx = 8130;
-		pinchflat = 8945;
 		glances = 61208;
 	};
 	
@@ -31,6 +31,7 @@
 	
 	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
 		"${key}.${baseUrl}" = reverseProxyBase subdomainPortMapping."${key}";
+		"${key}.${duckUrl}" = reverseProxyBase subdomainPortMapping."${key}";
 	}) {} (builtins.attrNames subdomainPortMapping);
 	
 in {
@@ -75,18 +76,14 @@ in {
     # Add any further config to match your needs, e.g.:
     virtualHosts = virtualHostsConfig // {
 		
-			"griha-yantra.duckdns.org" =  reverseProxyBase 8082 // { default = true; };
+			# Since griha-yantra.com points to the website, the dash is moved to a subdomain
 
-			"jellyfin.griha-yantra.duckdns.org" =  reverseProxyBase 8096 // { 
-				locations."/" = { 
-				  proxyPass = "http://100.112.12.55:8096/";
-				  extraConfig = "proxy_buffering off;";
-				};	
-				locations."/socket" = {
-				  proxyPass = "http://100.112.12.55:8096/";
-					proxyWebsockets = true;
-				};	
-      };
+			# Set homepage-dashboard as the default handler if none of the servers match 
+			"homepage.${baseUrl}" =  reverseProxyBase 8082 // { default = true; };
+
+			# Let the duckUrl point to homepage-dashboard
+			"${duckUrl}" =  reverseProxyBase 8082;
+
 		};
   };
 }

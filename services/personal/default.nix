@@ -42,7 +42,7 @@ in {
 
     ollama = {
 		  enable = true;
-			host = "0.0.0.0";
+			host = "100.112.12.55";
 		};
 
 		clamav = {
@@ -60,7 +60,11 @@ in {
       enable = true;
 			extraComponents = [ "default_config" "met" "esphome" "mobile_app" "analytics" "tplink" ];
 			config = {
-			  http.server_host = [ "100.112.12.55" "home-assistant.griha-yantra.duckdns.org" ];
+			  http.server_host = [ 
+				  "100.112.12.55" 
+					"home-assistant.griha-yantra.com"
+					"home-assistant.griha-yantra.duckdns.org"
+				];
 			  homeassistant = {
 				  unit_system = "metric";
 				  time_zone = "America/New_York";

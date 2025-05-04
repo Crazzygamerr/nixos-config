@@ -24,17 +24,22 @@ in {
       forceSSL = true;
       useACMEHost = "griha-yantra.duckdns.org";
     };
+
+    "nextcloud.griha-yantra.com" = {
+      forceSSL = true;
+      useACMEHost = "griha-yantra.com";
+    };
   };
 
   services.nextcloud = {
     enable = true;
     package = pkgs.nextcloud30;
 
-    hostName = "nextcloud.griha-yantra.duckdns.org";
+    hostName = "nextcloud.griha-yantra.com";
 		https = true;
 		settings = {
 		  overwriteprotocol = "https";
-			trusted_domains = [ "akasha-nidhi.rove-adhara.ts.net" "100.112.12.55" ];
+			trusted_domains = [ "nextcloud.griha-yantra.duckdns.org" "akasha-nidhi.rove-adhara.ts.net" "100.112.12.55" ];
     };
 
     maxUploadSize = "5G";
