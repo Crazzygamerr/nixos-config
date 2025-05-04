@@ -1,11 +1,14 @@
 { config, ... }: {
   security.acme = {
     acceptTerms = true;
-    defaults.email = "rishi_subra@proton.me";
+    defaults = {
+      email = "rishi_subra@proton.me";
+			dnsResolver = "1.1.1.1";
+		};	
 
-    certs."griha-yantra.duckdns.org" = {
-      domain = "griha-yantra.duckdns.org";
-      extraDomainNames = [ "*.griha-yantra.duckdns.org" ];
+    certs."ranga-yantra.duckdns.org" = {
+      domain = "ranga-yantra.duckdns.org";
+      extraDomainNames = [ "*.ranga-yantra.duckdns.org" ];
       dnsProvider = "duckdns";
       dnsPropagationCheck = true;
       credentialFiles = {

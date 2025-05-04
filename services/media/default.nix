@@ -6,9 +6,10 @@
 in { 
   imports = [ 
 		../common
+		./acme.nix
 		./jellyfin.nix
 		# ./monitoring
-		# ./nginx.nix
+		./nginx.nix
   ];
 	
 	programs.firefox.enable = true;

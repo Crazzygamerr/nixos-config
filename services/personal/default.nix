@@ -7,6 +7,7 @@ in {
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
 		../common
+		./acme.nix
 		./homepage-dashboard.nix
 		./grafana.nix
 		./nextcloud.nix
