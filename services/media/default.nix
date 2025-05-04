@@ -27,7 +27,7 @@ in {
 			desktopManager.kodi = {
 				enable = true;
 				package = (pkgs.kodi.withPackages (kodiPkgs: with kodiPkgs; [
-					keymap jellyfin jellycon youtube invidious
+					inputstream-adaptive inputstreamhelper keymap jellyfin jellycon youtube invidious
 				]));
 			};
   		displayManager.lightdm.greeter.enable = false;
