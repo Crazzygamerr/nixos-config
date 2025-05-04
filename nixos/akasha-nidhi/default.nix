@@ -8,7 +8,6 @@
       # ./systemd.nix
 			../../services/personal
 			../../containers/personal
-			../../security/acme.nix
     ];
 
   boot.loader.systemd-boot.enable = true;

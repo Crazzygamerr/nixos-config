@@ -23,6 +23,7 @@
 			postgres_user = {};
       postgres_password = {};
 			duckdns_token = {};
+			cloudflare_token = {};
     };
   };
 
