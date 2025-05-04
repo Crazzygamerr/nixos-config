@@ -1,8 +1,11 @@
 { config, pkgs, ... }: let
-	baseUrl = "griha-yantra.duckdns.org";
-	subdomainUrl = subdomain: "https://${subdomain}.${baseUrl}";
-	hostUrl = port: "http://100.112.12.55:${port}";
-	
+	grihaUrl = "griha-yantra.duckdns.org";
+	rangaUrl = "ranga-yantra.duckdns.org";
+	grihaSubdomain = subdomain: "https://${subdomain}.${grihaUrl}";
+	rangaSubdomain = subdomain: "https://${subdomain}.${rangaUrl}";
+	grihaHost = port: "http://100.112.12.55:${port}";
+	rangaHost = port: "http://100.85.67.109:${port}";
+		
 	secrets = config.home-manager.users.rishi.sops.secrets;
 	tskey = builtins.readFile secrets.tailscale-api-key.path;
 	jellyfinKey = builtins.readFile secrets.jellyfin-api-key.path;
@@ -42,66 +45,66 @@
     services = [
       {
         Media = [
-					{ Nextcloud = { icon = "nextcloud.svg";	href = subdomainUrl "nextcloud"; }; }
-          { Immich = { icon = "immich.svg"; href = subdomainUrl "immich"; }; }
-					{ SilverBullet = { icon = "silverbullet.png"; href = subdomainUrl "silverbullet"; }; }
+					{ Nextcloud = { icon = "nextcloud.svg";	href = grihaSubdomain "nextcloud"; }; }
+          { Immich = { icon = "immich.svg"; href = grihaSubdomain "immich"; }; }
+					{ SilverBullet = { icon = "silverbullet.png"; href = grihaSubdomain "silverbullet"; }; }
 					{
 			      Jellyfin = {
 						  icon = "jellyfin.svg";
-						  href = subdomainUrl "jellyfin";
+						  href = rangaSubdomain "jellyfin";
 				      widget = {
 					      type = "jellyfin";
-						    url = hostUrl "8096";
+						    url = rangaHost "8096";
 						    key = jellyfinKey;
 								enableBlocks = true;
 								enableNowPlaying = false;
 					    };
 						};
 					}
-					{ Pinchflat = { icon = "pinchflat.png"; href = subdomainUrl "pinchflat"; }; }
+					{ Pinchflat = { icon = "pinchflat.png"; href = rangaSubdomain "pinchflat"; }; }
         ];
       }
       {
         Tools = [
-					{ "Home Assistant" = { icon = "home-assistant.svg"; href = subdomainUrl "home-assistant"; }; }
-					{ PdfDing = { icon = "pdfding-light.svg"; href = subdomainUrl "pdfding"; }; }
-					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = subdomainUrl "pingvin"; }; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "open-webui"; }; }
-					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = subdomainUrl "stirling-pdf"; }; }
-          { CyberChef = { icon = "cyberchef.png"; href = subdomainUrl "cyberchef"; }; }
-          { "IT Tools" = { icon = "it-tools-light.png"; href = subdomainUrl "it-tools"; }; }
-          { ConvertX = { icon = "sh-convertx.png"; href = subdomainUrl "convertx"; }; }
+					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaSubdomain "home-assistant"; }; }
+					{ PdfDing = { icon = "pdfding-light.svg"; href = rangaSubdomain "pdfding"; }; }
+					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaSubdomain "pingvin"; }; }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaSubdomain "open-webui"; }; }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = grihaSubdomain "stirling-pdf"; }; }
+          { CyberChef = { icon = "cyberchef.png"; href = grihaSubdomain "cyberchef"; }; }
+          { "IT Tools" = { icon = "it-tools-light.png"; href = grihaSubdomain "it-tools"; }; }
+          { ConvertX = { icon = "sh-convertx.png"; href = grihaSubdomain "convertx"; }; }
         ];
       }
       {
         Admin = [
-          { Grafana = { icon = "grafana.svg"; href = subdomainUrl "grafana"; }; }
-          { Prometheus = { icon = "prometheus.svg"; href = subdomainUrl "prometheus"; }; }
-					{ Scrutiny = { icon = "scrutiny-light.png"; href = subdomainUrl "scrutiny"; }; }
-					{ Yacht = { icon = "sh-yacht.png"; href = subdomainUrl "yacht"; }; }
-          { Glances = { icon = "glances-light.png"; href = subdomainUrl "glances"; }; }
+          { Grafana = { icon = "grafana.svg"; href = grihaSubdomain "grafana"; }; }
+          { Prometheus = { icon = "prometheus.svg"; href = grihaSubdomain "prometheus"; }; }
+					{ Scrutiny = { icon = "scrutiny-light.png"; href = grihaSubdomain "scrutiny"; }; }
+					{ Yacht = { icon = "sh-yacht.png"; href = grihaSubdomain "yacht"; }; }
+          { Glances = { icon = "glances-light.png"; href = grihaSubdomain "glances"; }; }
         ];
       }
 			{
 		    "Plain Service URLs" = [
-					{ "Jellyfin" = { icon = "jellyfin.svg"; href = hostUrl "8096"; }; }
-					{ Nextcloud = { icon = "nextcloud.svg"; href = hostUrl "8082"; }; }
-					{ Pinchflat = { icon = "pinchflat.png"; href = hostUrl "8945"; }; }
-					{ Immich = { icon = "immich.svg"; href = hostUrl "2283"; }; }
-					{ "Home Assistant" = { icon = "home-assistant.svg"; href = hostUrl "8123"; }; }
-					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = hostUrl "3030"; }; }
-					{ PdfDing = { icon = "pdfding-light.svg"; href = hostUrl "8000"; }; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = subdomainUrl "8090"; }; }
-					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = hostUrl "8080"; }; }
-					{ SilverBullet = { icon = "silverbullet.png"; href = hostUrl "3000"; }; }
-					{ CyberChef = { icon = "cyberchef.png"; href = hostUrl "8100"; }; }
-					{ "IT Tools" = { icon = "it-tools-light.png"; href = hostUrl "8110"; }; }
-					{ ConvertX = { icon = "sh-convertx.png"; href = hostUrl "8130"; }; }
-					{ Scrutiny = { icon = "scrutiny-light.png"; href = hostUrl "8120"; }; }
-					{ Yacht = { icon = "sh-yacht.png"; href = hostUrl "8001"; }; }   
-					{ Glances = { icon = "glances-light.png"; href = hostUrl "61208"; }; }
-					{ Grafana = { icon = "grafana.svg"; href = hostUrl "7000"; }; }
-					{ Prometheus = { icon = "prometheus.svg"; href = hostUrl "7100"; }; }
+					{ "Jellyfin" = { icon = "jellyfin.svg"; href = rangaHost "8096"; }; }
+					{ Nextcloud = { icon = "nextcloud.svg"; href = grihaHost "8082"; }; }
+					{ Pinchflat = { icon = "pinchflat.png"; href = rangaHost "8945"; }; }
+					{ Immich = { icon = "immich.svg"; href = grihaHost "2283"; }; }
+					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaHost "8123"; }; }
+					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaHost "3030"; }; }
+					{ PdfDing = { icon = "pdfding-light.svg"; href = rangaHost "8000"; }; }
+					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = grihaHost "8080"; }; }
+					{ SilverBullet = { icon = "silverbullet.png"; href = grihaHost "3000"; }; }
+					{ CyberChef = { icon = "cyberchef.png"; href = grihaHost "8100"; }; }
+					{ "IT Tools" = { icon = "it-tools-light.png"; href = grihaHost "8110"; }; }
+					{ ConvertX = { icon = "sh-convertx.png"; href = grihaHost "8130"; }; }
+					{ Scrutiny = { icon = "scrutiny-light.png"; href = grihaHost "8120"; }; }
+					{ Yacht = { icon = "sh-yacht.png"; href = grihaHost "8001"; }; }   
+					{ Glances = { icon = "glances-light.png"; href = grihaHost "61208"; }; }
+					{ Grafana = { icon = "grafana.svg"; href = grihaHost "7000"; }; }
+					{ Prometheus = { icon = "prometheus.svg"; href = grihaHost "7100"; }; }
 			  ];
 			}
 
