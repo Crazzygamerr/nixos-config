@@ -1,4 +1,4 @@
-{ ... }: let
+{ pkgs, ... }: let
   baseUrl = "griha-yantra.com";
 	duckUrl = "griha-yantra.duckdns.org";
 	
@@ -23,15 +23,18 @@
 	
 	subdomainToUrl = subdomain: "${subdomain}.${baseUrl}";
 	
-	reverseProxyBase = port: {
+	reverseProxyCommon = url: port: {
 		forceSSL = true;
-		useACMEHost = baseUrl;
-		locations."/".proxyPass = "http://100.112.12.55:" + toString(port) + "/";
+		useACMEHost = url;
+		locations."/" = {
+		  recommendedProxySettings = true;
+		  proxyPass = "http://100.112.12.55:" + toString(port);
+		};	
 	};
 	
 	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
-		"${key}.${baseUrl}" = reverseProxyBase subdomainPortMapping."${key}";
-		"${key}.${duckUrl}" = reverseProxyBase subdomainPortMapping."${key}";
+		"${key}.${baseUrl}" = reverseProxyCommon baseUrl subdomainPortMapping."${key}";
+		"${key}.${duckUrl}" = reverseProxyCommon duckUrl subdomainPortMapping."${key}";
 	}) {} (builtins.attrNames subdomainPortMapping);
 	
 in {
@@ -74,15 +77,19 @@ in {
     '';
 
     # Add any further config to match your needs, e.g.:
-    virtualHosts = virtualHostsConfig // {
+    virtualHosts = pkgs.lib.recursiveUpdate virtualHostsConfig {
 		
 			# Since griha-yantra.com points to the website, the dash is moved to a subdomain
 
 			# Set homepage-dashboard as the default handler if none of the servers match 
-			"homepage.${baseUrl}" =  reverseProxyBase 8082 // { default = true; };
+			"homepage.${baseUrl}" = { default = true; };
 
 			# Let the duckUrl point to homepage-dashboard
-			"${duckUrl}" =  reverseProxyBase 8082;
+			"${duckUrl}" =  reverseProxyCommon baseUrl 8082;
+
+			# Home assistant needs the websocket proxy to work properly	
+			"home-assistant.${baseUrl}".locations."/".proxyWebsockets = true;
+			"home-assistant.${duckUrl}".locations."/".proxyWebsockets = true;
 
 		};
   };

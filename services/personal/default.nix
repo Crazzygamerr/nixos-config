@@ -58,13 +58,17 @@ in {
 
 		home-assistant = {
       enable = true;
+			extraPackages = python3Packages: with python3Packages; [
+        # postgresql support
+        gtts 
+      ];
 			extraComponents = [ "default_config" "met" "esphome" "mobile_app" "analytics" "tplink" ];
 			config = {
-			  http.server_host = [ 
-				  "100.112.12.55" 
-					"home-assistant.griha-yantra.com"
-					"home-assistant.griha-yantra.duckdns.org"
-				];
+			  http = {
+				  use_x_forwarded_for = true;
+					server_host = [ tailscaleIP ];
+				  trusted_proxies = [ tailscaleIP ];
+				};
 			  homeassistant = {
 				  unit_system = "metric";
 				  time_zone = "America/New_York";

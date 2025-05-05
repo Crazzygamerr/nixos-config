@@ -20,9 +20,16 @@ in {
 	environment.etc."nextcloud-admin-pass".text = builtins.readFile "/run/user/1000/secrets/nextcloud-admin-pass";
 
   services.nginx.virtualHosts = {
-    "nextcloud.griha-yantra.duckdns.org" = {
+
+	  # Need to force the duck domain to use the same config as the main domain
+    "nextcloud.griha-yantra.duckdns.org" = let 
+		  mainConfig = config.services.nginx.virtualHosts."nextcloud.griha-yantra.com";
+		in {
       forceSSL = true;
       useACMEHost = "griha-yantra.duckdns.org";
+			root = mainConfig.root;
+			locations = mainConfig.locations;
+			extraConfig = mainConfig.extraConfig;	
     };
 
     "nextcloud.griha-yantra.com" = {
