@@ -1,5 +1,5 @@
 { config, pkgs, ... }: let
-	grihaUrl = "griha-yantra.duckdns.org";
+	grihaUrl = "griha-yantra.com";
 	rangaUrl = "ranga-yantra.duckdns.org";
 	grihaSubdomain = subdomain: "https://${subdomain}.${grihaUrl}";
 	rangaSubdomain = subdomain: "https://${subdomain}.${rangaUrl}";
