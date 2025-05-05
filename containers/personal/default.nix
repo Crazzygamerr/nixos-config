@@ -4,6 +4,7 @@
 	  ./convertx.nix
 	  ./cyberchef.nix
 		./it-tools.nix
+		./openregex.nix
 		./silverbullet.nix
 		../common/yacht.nix
 	];
