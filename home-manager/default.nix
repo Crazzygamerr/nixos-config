@@ -24,6 +24,7 @@
       postgres_password = {};
 			duckdns_token = {};
 			cloudflare_token = {};
+			restic_personal_bkp_pass = {};
     };
   };
 
