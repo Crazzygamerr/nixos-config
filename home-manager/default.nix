@@ -116,6 +116,8 @@
 		rsync # For syncing files
 		
 		ffmpeg # For video/audio processing
+
+		restic
 		
   ];
 
