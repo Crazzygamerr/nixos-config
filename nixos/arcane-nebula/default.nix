@@ -3,6 +3,7 @@
 {
   imports =
     [ # Include the results of the hardware scan.
+			../../backup/media	
       ./hardware-configuration.nix
       ../../network
       # ./systemd.nix

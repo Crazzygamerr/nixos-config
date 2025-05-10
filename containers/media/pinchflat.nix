@@ -1,7 +1,7 @@
 { specialArgs, ... }: let
   user = "pinchflat";
   configDir = "/var/lib/pinchflat";
-	mediaDir = "/srv/media";
+	mediaDir = "/srv";
 in {
   users.groups.${user} = {};
   users.users.${user} = {
