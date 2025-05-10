@@ -11,7 +11,6 @@
 		pdfding = 8000;
 		yacht = 8001;
 		open-regex = 8060;
-		omni-tools = 8070;
 		stirling-pdf = 8080;
 		homepage = 8082; # Homepage Dashboard
 		open-webui = 8090;

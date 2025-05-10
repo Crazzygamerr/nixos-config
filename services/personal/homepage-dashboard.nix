@@ -75,7 +75,6 @@
 			}
       {
         Tools = [
-					{ "Omni Tools" = { icon = "omni-tools.png"; href = grihaSubdomain "omni-tools"; }; }
 					{ "OpenRegex" = { 
 						# icon = "openregex.png"; TODO: Uncomment after icon merged
 						href = grihaSubdomain "open-regex"; }; }
@@ -105,7 +104,6 @@
 					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaHost "3030"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = rangaHost "8000"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }
-					{ "Omni Tools" = { icon = "omni-tools.png"; href = grihaHost "8090"; }; }
 					{ "OpenRegex" = { 
 						# icon = "openregex.png"; TODO: Uncomment after icon merged
 						href = grihaHost "8060"; }; }
