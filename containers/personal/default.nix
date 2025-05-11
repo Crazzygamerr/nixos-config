@@ -3,6 +3,7 @@
 	imports = [
 	  ./convertx.nix
 	  ./cyberchef.nix
+		./excalidraw.nix
 		./it-tools.nix
 		./open-regex.nix
 		./silverbullet.nix
