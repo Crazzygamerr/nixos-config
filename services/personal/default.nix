@@ -10,6 +10,7 @@ in {
 		./acme.nix
 		./homepage-dashboard.nix
 		./grafana.nix
+		./minecraft.nix
 		./nextcloud.nix
 		./nginx.nix
 		./postgresql.nix
