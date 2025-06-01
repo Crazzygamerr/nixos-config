@@ -3,7 +3,10 @@
 
   inputs = {
     # NixOS official package source, using the nixos-24.11 branch here
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05-small";
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-25.05-small";
+		nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+		
 		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
     # home-manager, used for managing user configuration
@@ -19,11 +22,9 @@
 		sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  outputs = { self, nixpkgs, nixos-wsl, home-manager, ... }@inputs: let
-	  # pkgs = import nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; };
-  in {
+  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, ... }@inputs: {
     nixosConfigurations = {
-			vikalpa-wsl = nixpkgs.lib.nixosSystem {
+			vikalpa-wsl = nixpkgs-unstable.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           nixos-wsl.nixosModules.default
@@ -35,22 +36,10 @@
 					
 					./nixos/vikalpa-wsl
 					
-					
-					home-manager.nixosModules.home-manager
-					{
-						home-manager.useGlobalPkgs = true;
-						home-manager.useUserPackages = true;
-
-						home-manager.users.rishi = import ./home-manager;
-
-					  home-manager.sharedModules = [
-	            inputs.sops-nix.homeManagerModules.sops
-	          ];
-					}
         ];
       };
 			
-			akasha-nidhi = nixpkgs.lib.nixosSystem {
+			akasha-nidhi = nixpkgs-small.lib.nixosSystem {
 				system = "x86_64-linux";
 				specialArgs = { 
 					myTailscaleIp = "100.112.12.55";
@@ -78,14 +67,14 @@
 					}
 				  
 				  {
-					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+					  nixpkgs-small.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
               "minecraft-server"
             ];
 					}
 				];					
 			};
 			
-			arcane-nebula = nixpkgs.lib.nixosSystem {
+			arcane-nebula = nixpkgs-small.lib.nixosSystem {
 				system = "x86_64-linux";
 				specialArgs = { 
 					myTailscaleIp = "100.85.67.109";
