@@ -59,7 +59,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./home-manager;
+						home-manager.users.rishi = import ./misc/home-manager.nix;
 
 					  home-manager.sharedModules = [
 	            inputs.sops-nix.homeManagerModules.sops
@@ -67,7 +67,7 @@
 					}
 				  
 				  {
-					  nixpkgs-small.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
               "minecraft-server"
             ];
 					}
@@ -98,7 +98,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./home-manager;
+						home-manager.users.rishi = import ./misc/home-manager.nix;
 						
 						home-manager.sharedModules = [
 							inputs.sops-nix.homeManagerModules.sops

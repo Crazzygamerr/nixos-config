@@ -5,7 +5,7 @@
     [ # Include the results of the hardware scan.
 			../../backup/personal	
       ./hardware-configuration.nix
-      ../../network
+      ../../misc/network.nix
       # ./systemd.nix
 			../../services/personal
 			../../containers/personal
