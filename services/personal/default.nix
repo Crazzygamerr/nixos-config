@@ -10,7 +10,7 @@ in {
 		./acme.nix
 		./home-assistant.nix
 		./homepage-dashboard.nix
-		./grafana.nix
+		# ./grafana.nix
 		./minecraft.nix
 		./nextcloud.nix
 		./nginx.nix
@@ -52,11 +52,11 @@ in {
 			updater.enable = true;
 		};	
 
-		pingvin-share = {
-	    enable = true;
-	    frontend.port = 3030;
-		  backend.port = 8070;
-	  };
+		#pingvin-share = {
+	    #enable = true;
+	    #frontend.port = 3030;
+		  #backend.port = 8070;
+	  #};
 
 		open-webui = {
       enable = true;
