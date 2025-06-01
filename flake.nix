@@ -20,7 +20,7 @@
   };
 
   outputs = { self, nixpkgs, nixos-wsl, home-manager, ... }@inputs: let
-	  pkgs = import nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; };
+	  # pkgs = import nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; };
   in {
     nixosConfigurations = {
 			vikalpa-wsl = nixpkgs.lib.nixosSystem {
@@ -53,7 +53,6 @@
 			akasha-nidhi = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
 				specialArgs = { 
-					pkgs = pkgs; 
 					myTailscaleIp = "100.112.12.55";
 				};
 				modules = [
@@ -76,6 +75,12 @@
 					  home-manager.sharedModules = [
 	            inputs.sops-nix.homeManagerModules.sops
 	          ];
+					}
+				  
+				  {
+					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+              "minecraft-server"
+            ];
 					}
 				];					
 			};
