@@ -25,6 +25,7 @@
 			duckdns_token = {};
 			cloudflare_token = {};
 			restic_personal_bkp_pass = {};
+			immich-api-key = {};
     };
   };
 

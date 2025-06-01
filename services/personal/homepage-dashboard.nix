@@ -1,9 +1,9 @@
-{ config, pkgs, ... }: let
+{ config, lib, pkgs, specialArgs, ... }: let
 	grihaUrl = "griha-yantra.com";
 	rangaUrl = "ranga-yantra.duckdns.org";
 	grihaSubdomain = subdomain: "https://${subdomain}.${grihaUrl}";
 	rangaSubdomain = subdomain: "https://${subdomain}.${rangaUrl}";
-	grihaHost = port: "http://100.112.12.55:${port}";
+	grihaHost = port: "http://${specialArgs.myTailscaleIp}:${port}";
 	rangaHost = port: "http://100.85.67.109:${port}";
 		
 	secrets = config.home-manager.users.rishi.sops.secrets;
@@ -12,6 +12,7 @@
 	in {
 	services.homepage-dashboard = {
     enable = true;
+		allowedHosts = lib.strings.concatStringsSep "," [ "${specialArgs.myTailscaleIp}:8082" ("homepage.${grihaUrl}") ];
 
 		widgets = [
       { greeting = { text_size = "md"; text = "Welcome back, Rishi"; }; }
