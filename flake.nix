@@ -61,10 +61,6 @@
 						home-manager.useUserPackages = true;
 
 						home-manager.users.rishi = import ./misc/home-manager.nix;
-
-					  home-manager.sharedModules = [
-	            sops-nix.homeManagerModules.sops
-	          ];
 					}
 					
 					sops-nix.nixosModules.sops
@@ -102,10 +98,6 @@
 						home-manager.useUserPackages = true;
 
 						home-manager.users.rishi = import ./misc/home-manager.nix;
-						
-						home-manager.sharedModules = [
-							sops-nix.homeManagerModules.sops
-						];
 					}
 					
 					sops-nix.nixosModules.sops
