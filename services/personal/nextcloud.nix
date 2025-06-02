@@ -17,7 +17,6 @@ in {
     mkdir -p ${configDir}
     chown -R ${user}:${user} ${configDir}
   '';
-	environment.etc."nextcloud-admin-pass".text = builtins.readFile config.home-manager.users.rishi.sops.secrets.nextcloud-admin-pass.path;
 
   services.nginx.virtualHosts = {
 

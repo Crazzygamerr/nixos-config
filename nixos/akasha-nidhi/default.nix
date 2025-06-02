@@ -7,6 +7,7 @@
       ./hardware-configuration.nix
       ../../misc/network.nix
       # ./systemd.nix
+			./sops.nix
 			../../services/personal
 			../../containers/personal
     ];

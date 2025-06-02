@@ -22,7 +22,7 @@
 		sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, sops-nix, ... }@inputs: {
     nixosConfigurations = {
 			vikalpa-wsl = nixpkgs-unstable.lib.nixosSystem {
         system = "x86_64-linux";
@@ -36,6 +36,7 @@
 					
 					./nixos/vikalpa-wsl
 					
+					sops-nix.nixosModules.sops										
         ];
       };
 			
@@ -62,9 +63,11 @@
 						home-manager.users.rishi = import ./misc/home-manager.nix;
 
 					  home-manager.sharedModules = [
-	            inputs.sops-nix.homeManagerModules.sops
+	            sops-nix.homeManagerModules.sops
 	          ];
 					}
+					
+					sops-nix.nixosModules.sops
 				  
 				  {
 					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
@@ -101,9 +104,11 @@
 						home-manager.users.rishi = import ./misc/home-manager.nix;
 						
 						home-manager.sharedModules = [
-							inputs.sops-nix.homeManagerModules.sops
+							sops-nix.homeManagerModules.sops
 						];
 					}
+					
+					sops-nix.nixosModules.sops
 				];
 			};
 		};

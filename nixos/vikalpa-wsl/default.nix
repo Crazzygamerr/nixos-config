@@ -1,6 +1,8 @@
 { config, lib, pkgs, ... }:
-
 {
+	imports = [
+		./sops.nix
+	];
   time.timeZone = "America/New_York";
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

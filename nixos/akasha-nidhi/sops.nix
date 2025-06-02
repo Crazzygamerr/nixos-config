@@ -1,0 +1,34 @@
+{
+	sops = {
+    age.keyFile = "/home/rishi/.config/sops/age/keys.txt";
+    age.sshKeyPaths = [ "/home/rishi/.ssh/id_ed25519" ];
+    
+    defaultSopsFile = ../../secrets/akasha-nidhi.yaml;
+    secrets = {
+      nextcloud-admin-pass = {
+				owner = "nextcloud";
+				group = "nextcloud";
+				path = "/etc/nextcloud-admin-pass";
+			};
+      jellyfin-api-key = {
+				owner = "rishi";
+				group = "users";
+			};
+			tailscale-api-key = {
+				owner = "rishi";
+				group = "users";
+			};
+
+			duckdns_token = {
+				owner = "acme";
+				group = "acme";
+			};
+			cloudflare_token = {
+				owner = "acme";
+				group = "acme";
+			};
+			restic_personal_bkp_pass = {};
+			immich-api-key = {};
+    };
+  };
+}

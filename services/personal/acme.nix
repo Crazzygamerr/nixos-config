@@ -10,7 +10,7 @@
       extraDomainNames = [ "*.griha-yantra.duckdns.org" ];
       dnsProvider = "duckdns";
       credentialFiles = {
-			  "DUCKDNS_TOKEN_FILE" = config.home-manager.users.rishi.sops.secrets.duckdns_token.path;
+			  "DUCKDNS_TOKEN_FILE" = config.sops.secrets.duckdns_token.path;
 			};	
     };
 
@@ -18,7 +18,7 @@
       domain = "*.griha-yantra.com";
       dnsProvider = "cloudflare";
       credentialFiles = {
-			  "CF_DNS_API_TOKEN_FILE" = config.home-manager.users.rishi.sops.secrets.cloudflare_token.path;
+			  "CF_DNS_API_TOKEN_FILE" = config.sops.secrets.cloudflare_token.path;
 			};	
 		};
 

@@ -12,7 +12,7 @@
       dnsProvider = "duckdns";
       dnsPropagationCheck = true;
       credentialFiles = {
-			  "DUCKDNS_TOKEN_FILE" = config.home-manager.users.rishi.sops.secrets.duckdns_token.path;
+			  "DUCKDNS_TOKEN_FILE" = config.sops.secrets.duckdns_token.path;
 			};	
     };
   };

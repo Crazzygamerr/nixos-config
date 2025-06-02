@@ -4,7 +4,7 @@
 		personal = {
 			initialize = true;
 			repository = "/var/backup/personal";
-			passwordFile = config.home-manager.users.rishi.sops.secrets.restic_personal_bkp_pass.path; 
+			passwordFile = config.sops.secrets.restic_personal_bkp_pass.path; 
 			paths = [
 				"/var/lib/nextcloud"
 				"/var/lib/immich"

@@ -6,7 +6,7 @@
 	grihaHost = port: "http://${specialArgs.myTailscaleIp}:${port}";
 	rangaHost = port: "http://100.85.67.109:${port}";
 		
-	secrets = config.home-manager.users.rishi.sops.secrets;
+	secrets = config.sops.secrets;
 	tskey = builtins.readFile secrets.tailscale-api-key.path;
 	jellyfinKey = builtins.readFile secrets.jellyfin-api-key.path;
 	in {

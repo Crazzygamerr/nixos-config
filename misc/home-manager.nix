@@ -1,33 +1,9 @@
 { config, pkgs, ... }:
-
 {
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
   home.username = "rishi";
   home.homeDirectory = "/home/rishi";
-
-  sops = {
-    age.keyFile = "/home/rishi/.config/sops/age/keys.txt";
-    age.sshKeyPaths = [ "/home/rishi/.ssh/id_ed25519" ];
-    defaultSymlinkPath = "/run/user/1000/secrets";
-    defaultSecretsMountPoint = "/run/user/1000/secrets.d";
-    
-    defaultSopsFile = ../secrets/secrets.yaml;
-    secrets = {
-      nextcloud-admin-pass = {};
-			nextcloud-token = {};
-      jellyfin-api-key = {};
-			tailscale-api-key = {};
-
-			postgres_db = {};
-			postgres_user = {};
-      postgres_password = {};
-			duckdns_token = {};
-			cloudflare_token = {};
-			restic_personal_bkp_pass = {};
-			immich-api-key = {};
-    };
-  };
 
   home.packages = with pkgs; [
 
