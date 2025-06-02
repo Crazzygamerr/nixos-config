@@ -10,7 +10,7 @@ in {
 		./acme.nix
 		./home-assistant.nix
 		./homepage-dashboard.nix
-		# ./grafana.nix
+		./grafana.nix
 		./minecraft.nix
 		./nextcloud.nix
 		./nginx.nix
