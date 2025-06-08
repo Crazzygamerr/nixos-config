@@ -42,22 +42,22 @@ in {
       extraArgs = [ "--webserver" ];     
     };
 
-    #ollama = {
-		  #enable = true;
-			#host = "100.112.12.55";
-		#};
+    ollama = {
+		  enable = true;
+			host = "100.112.12.55";
+		};
 
 		clamav = {
 		  daemon.enable = true;
 			updater.enable = true;
 		};	
 
-		#pingvin-share = {
-	    #enable = true;
-			#hostname = "pingvin.griha-yantra.com";
-	    #frontend.port = 3030;
-		  #backend.port = 8070;
-	  #};
+		pingvin-share = {
+	    enable = true;
+			hostname = "pingvin.griha-yantra.com";
+	    frontend.port = 3030;
+		  backend.port = 8070;
+	  };
 		
 		komga = {
 			enable = true;
@@ -67,18 +67,18 @@ in {
       };
 		};
 
-		#open-webui = {
-      #enable = true;
-			#port = 8090;
-			#host = tailscaleIP;
-      #environment = {
-        #ANONYMIZED_TELEMETRY = "False";
-        #DO_NOT_TRACK = "True";
-        #SCARF_NO_ANALYTICS = "True";
-        #OLLAMA_API_BASE_URL = "http://${tailscaleIP}:11434/api";
-        #OLLAMA_BASE_URL = "http://${tailscaleIP}:11434";
-      #};
-    #};
+		open-webui = {
+      enable = true;
+			port = 8090;
+			host = tailscaleIP;
+      environment = {
+        ANONYMIZED_TELEMETRY = "False";
+        DO_NOT_TRACK = "True";
+        SCARF_NO_ANALYTICS = "True";
+        OLLAMA_API_BASE_URL = "http://${tailscaleIP}:11434/api";
+        OLLAMA_BASE_URL = "http://${tailscaleIP}:11434";
+      };
+    };
 
 	};
   
