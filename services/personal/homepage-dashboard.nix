@@ -64,6 +64,7 @@
 						};
 					}
 					{ Pinchflat = { icon = "pinchflat.png"; href = rangaSubdomain "pinchflat"; }; }
+					{ Komga = { icon = "komga.svg"; href = grihaSubdomain "komga"; }; }
         ];
       }
 			{
@@ -77,10 +78,7 @@
       {
         Tools = [
 					{ Excalidraw = { icon = "excalidraw.svg"; href = grihaSubdomain "excalidraw"; }; }
-					
-					{ "OpenRegex" = { 
-						# icon = "openregex.png"; TODO: Uncomment after icon merged
-						href = grihaSubdomain "open-regex"; }; }
+					{ "OpenRegex" = { icon = "open-regex.png"; href = grihaSubdomain "open-regex"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = grihaSubdomain "stirling-pdf"; }; }
           { CyberChef = { icon = "cyberchef.png"; href = grihaSubdomain "cyberchef"; }; }
           { "IT Tools" = { icon = "it-tools-light.png"; href = grihaSubdomain "it-tools"; }; }
@@ -102,15 +100,14 @@
 					{ Nextcloud = { icon = "nextcloud.svg"; href = grihaHost "8082"; }; }
 					{ Pinchflat = { icon = "pinchflat.png"; href = rangaHost "8945"; }; }
 					{ Immich = { icon = "immich.svg"; href = grihaHost "2283"; }; }
+					{ Komga = { icon = "komga.svg"; href = grihaHost "7900"; }; }
 					{ SilverBullet = { icon = "silverbullet.png"; href = grihaHost "3000"; }; }
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaHost "8123"; }; }
 					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaHost "3030"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = rangaHost "8000"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }
 					{ Excalidraw = { icon = "excalidraw.svg"; href = grihaHost "5000"; }; }
-					{ "OpenRegex" = { 
-						# icon = "openregex.png"; TODO: Uncomment after icon merged
-						href = grihaHost "8060"; }; }
+					{ "OpenRegex" = { icon = "open-regex.png"; href = grihaHost "8060"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = grihaHost "8080"; }; }
 					{ CyberChef = { icon = "cyberchef.png"; href = grihaHost "8100"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = grihaHost "8110"; }; }

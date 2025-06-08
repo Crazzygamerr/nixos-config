@@ -9,6 +9,7 @@
 		excalidraw = 5000;
 		grafana = 7000;
 		prometheus = 7100;
+		komga = 7900;
 		pdfding = 8000;
 		yacht = 8001;
 		open-regex = 8060;
