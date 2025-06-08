@@ -3,7 +3,7 @@
 {
   networking.networkmanager = {
 	  enable = true;  
-		dns = "systemd-resolved";
+		dns = "default";
 	};	
 
   environment.systemPackages = [ pkgs.tailscale ];
@@ -49,12 +49,12 @@
 
   networking.nameservers = [ "194.242.2.4#base.dns.mullvad.net" ];
   
-  services.resolved = {
-    enable = true;
-    dnssec = "false";
-    dnsovertls = "true";
-    fallbackDns = [ "1.1.1.1#cloudflare-dns.com" "1.0.0.1#cloudflare-dns.com" ];
-    domains = [ "~." ];
-  };
+  #services.resolved = {
+    #enable = true;
+    #dnssec = "false";
+    #dnsovertls = "true";
+    #fallbackDns = [ "1.1.1.1#cloudflare-dns.com" "1.0.0.1#cloudflare-dns.com" ];
+    #domains = [ "~." ];
+  #};
 
 }
