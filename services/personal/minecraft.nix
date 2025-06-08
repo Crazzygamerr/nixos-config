@@ -8,7 +8,7 @@
     difficulty = 2;
     max-players = 6;
     motd = "NixOS Minecraft server!";
-		level-name = "new_world";
+		level-name = "world";
   };
   jvmOpts = "-Xms8G -Xmx8G -XX:+UseG1GC -Djava.net.preferIPv4Stack=true -XX:ParallelGCThreads=4 -XX:MinHeapFreeRatio=5 -XX:MaxHeapFreeRatio=10";
 };
