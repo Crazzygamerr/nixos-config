@@ -58,14 +58,6 @@ in {
 	    frontend.port = 3030;
 		  backend.port = 8070;
 	  };
-		
-		komga = {
-			enable = true;
-			group = "media";
-			settings = {
-				server.port = 7900;
-      };
-		};
 
 		open-webui = {
       enable = true;
