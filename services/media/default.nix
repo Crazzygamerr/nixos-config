@@ -21,14 +21,6 @@ in {
 	
   services = {
 		
-		komga = {
-			enable = true;
-			group = "media";
-			settings = {
-				server.port = 7900;
-      };
-		};
-		
 		displayManager.autoLogin.user = "kodi";
 		xserver = {
 			enable = true;
