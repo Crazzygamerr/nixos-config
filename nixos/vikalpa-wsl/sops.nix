@@ -13,6 +13,14 @@
 				owner = "rishi";
 				group = "users";
 			};
+			warranty-password = {
+				owner = "rishi";
+				group = "users";
+			};
+			warranty-secret-key = {
+				owner = "rishi";
+				group = "users";
+			};
     };
   };
 }
