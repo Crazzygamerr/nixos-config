@@ -80,6 +80,12 @@ in {
         OLLAMA_BASE_URL = "http://${tailscaleIP}:11434";
       };
     };
+		
+		karakeep = {
+			enable = true;
+			meilisearch.enable = true;
+			browser.enable = true;
+		};
 
 	};
   
