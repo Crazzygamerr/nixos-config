@@ -1,4 +1,4 @@
-{ pkgs, ... }: let
+{ pkgs, specialArgs, ... }: let
   baseUrl = "griha-yantra.com";
 	duckUrl = "griha-yantra.duckdns.org";
 	
@@ -21,6 +21,7 @@
 		scrutiny = 8120;
 		home-assistant = 8123;
 		convertx = 8130;
+		pinchflat = 8945;
 		glances = 61208;
 	};
 	
@@ -40,6 +41,16 @@
 		"${key}.${duckUrl}" = reverseProxyCommon duckUrl subdomainPortMapping."${key}";
 	}) {} (builtins.attrNames subdomainPortMapping);
 	
+	jellyfinCommonConfig = {
+		locations."/" = { 
+			proxyPass = "http://${specialArgs.myTailscaleIp}:8096/";
+			extraConfig = "proxy_buffering off;";
+		};	
+		locations."/socket" = {
+			proxyPass = "http://${specialArgs.myTailscaleIp}:8096/";
+			proxyWebsockets = true;
+		};	
+	};
 in {
   services.nginx = {
     enable = true;
@@ -93,6 +104,10 @@ in {
 			# Home assistant needs the websocket proxy to work properly	
 			"home-assistant.${baseUrl}".locations."/".proxyWebsockets = true;
 			"home-assistant.${duckUrl}".locations."/".proxyWebsockets = true;
+			
+			# Additional config for jellyfin stats to work
+			"jellyfin.${baseUrl}" =  reverseProxyCommon baseUrl 8096 // jellyfinCommonConfig;
+			"jellyfin.${duckUrl}" =  reverseProxyCommon duckUrl 8096 // jellyfinCommonConfig;
 
 		};
   };

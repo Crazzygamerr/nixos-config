@@ -11,6 +11,7 @@ in {
 		./home-assistant.nix
 		./homepage-dashboard.nix
 		./grafana.nix
+		./jellyfin.nix
 		./minecraft.nix
 		./nextcloud.nix
 		./nginx.nix
@@ -52,12 +53,12 @@ in {
 			updater.enable = true;
 		};	
 
-		pingvin-share = {
-	    enable = true;
-			hostname = "pingvin.griha-yantra.com";
-	    frontend.port = 3030;
-		  backend.port = 8070;
-	  };
+		# pingvin-share = {
+	  #   enable = true;
+		# 	hostname = "pingvin.griha-yantra.com";
+	  #   frontend.port = 3030;
+		#   backend.port = 8070;
+	  # };
 		
 		komga = {
 			enable = true;

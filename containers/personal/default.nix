@@ -5,6 +5,7 @@
 	  ./cyberchef.nix
 		./excalidraw.nix
 		./it-tools.nix
+		./pinchflat.nix
 		./open-regex.nix
 		./silverbullet.nix
 		../common/yacht.nix
