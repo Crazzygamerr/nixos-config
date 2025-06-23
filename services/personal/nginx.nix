@@ -4,7 +4,7 @@
 	
 	subdomainPortMapping = {
 		immich = 2283;
-		silverbullet = 3000;
+		silverbullet = 3050;
 		pingvin = 3030;
 		excalidraw = 5000;
 		grafana = 7000;

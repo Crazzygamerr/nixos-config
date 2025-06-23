@@ -102,7 +102,7 @@
 					{ Pinchflat = { icon = "pinchflat.png"; href = grihaHost "8945"; }; }
 					{ Immich = { icon = "immich.svg"; href = grihaHost "2283"; }; }
 					{ Komga = { icon = "komga.svg"; href = grihaHost "7900"; }; }
-					{ SilverBullet = { icon = "silverbullet.png"; href = grihaHost "3000"; }; }
+					{ SilverBullet = { icon = "silverbullet.png"; href = grihaHost "3050"; }; }
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaHost "8123"; }; }
 					{ "Warracker" = { icon = "warracker.png"; href = grihaHost "8005"; }; }
 					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaHost "3030"; }; }

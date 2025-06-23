@@ -22,7 +22,7 @@ in {
 			"${configDir}:/space"
 		];
 		ports = [
-			"${specialArgs.myTailscaleIp}:3000:3000"
+			"${specialArgs.myTailscaleIp}:3050:3000"
 		]; 
 	};	
 }
