@@ -6,6 +6,7 @@
 			../../backup/personal	
       ./hardware-configuration.nix
       ../../misc/network.nix
+			../../misc/common.nix
       # ./systemd.nix
 			./sops.nix
 			../../services/personal

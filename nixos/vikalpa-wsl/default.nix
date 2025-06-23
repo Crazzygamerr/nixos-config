@@ -2,6 +2,7 @@
 {
 	imports = [
 		./sops.nix
+		../../misc/common.nix
 	];
   time.timeZone = "America/New_York";
 
