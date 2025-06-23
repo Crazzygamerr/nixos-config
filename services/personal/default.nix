@@ -81,6 +81,9 @@ in {
       };
     };
 		
+		meilisearch = {
+			package = pkgs.meilisearch;
+		};
 		karakeep = {
 			enable = true;
 			meilisearch.enable = true;
