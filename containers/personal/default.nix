@@ -8,6 +8,7 @@
 		./pinchflat.nix
 		./open-regex.nix
 		./silverbullet.nix
+		./warracker.nix
 		../common/yacht.nix
 	];
 

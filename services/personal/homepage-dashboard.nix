@@ -70,6 +70,7 @@
 			{
 				Utility = [
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaSubdomain "home-assistant"; }; }
+					{ "Warracker" = { icon = "warracker.png"; href = grihaSubdomain "warracker"; }; }
 					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaSubdomain "pingvin"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaSubdomain "open-webui"; }; } 
 					{ PdfDing = { icon = "pdfding-light.svg"; href = grihaSubdomain "pdfding"; }; }
@@ -103,6 +104,7 @@
 					{ Komga = { icon = "komga.svg"; href = grihaHost "7900"; }; }
 					{ SilverBullet = { icon = "silverbullet.png"; href = grihaHost "3000"; }; }
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaHost "8123"; }; }
+					{ "Warracker" = { icon = "warracker.png"; href = grihaHost "8005"; }; }
 					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaHost "3030"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = grihaHost "8000"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }

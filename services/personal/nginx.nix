@@ -12,6 +12,7 @@
 		komga = 7900;
 		pdfding = 8000;
 		yacht = 8001;
+		warracker = 8005;
 		open-regex = 8060;
 		stirling-pdf = 8080;
 		homepage = 8082; # Homepage Dashboard
