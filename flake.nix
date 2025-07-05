@@ -36,6 +36,14 @@
 					
 					./nixos/vikalpa-wsl
 					
+					home-manager.nixosModules.home-manager
+					{
+						home-manager.useGlobalPkgs = true;
+						home-manager.useUserPackages = true;
+
+						home-manager.users.rishi = import ./nixos/vikalpa-wsl/home.nix;
+					}
+					
 					sops-nix.nixosModules.sops										
         ];
       };
