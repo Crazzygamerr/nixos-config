@@ -1,10 +1,7 @@
 { config, lib, pkgs, specialArgs, ... }: let
 	grihaUrl = "griha-yantra.com";
-	rangaUrl = "ranga-yantra.duckdns.org";
 	grihaSubdomain = subdomain: "https://${subdomain}.${grihaUrl}";
-	rangaaSubdomain = subdomain: "https://${subdomain}.${rangaUrl}";
 	grihaHost = port: "http://${specialArgs.myTailscaleIp}:${port}";
-	rangaHost = port: "http://100.85.67.109:${port}";
 		
 	secrets = config.sops.secrets;
 	tskey = builtins.readFile secrets.tailscale-api-key.path;

@@ -1,8 +1,9 @@
-{ config, pkgs, ... }: let
+{ config, pkgs, specialArgs, ... }: let
   mediaDir = "/srv/media";
   baseUrl = "griha-yantra.duckdns.org";
 	subdomainUrl = subdomain: "${subdomain}.${baseUrl}";
-	tailscaleIP = "100.112.12.55";
+	
+	secrets = config.sops.secrets;
 in { 
   disabledModules = [ "services/web-apps/dashy.nix" ];
   imports = [ 
@@ -29,13 +30,13 @@ in {
 			collector.enable = true;
 			settings.web.listen = {
 			  port = 8120;
-			  host = tailscaleIP;
+			  host = specialArgs.myTailscaleIp;
 			};
 		};	
 
 	  immich = {
 	    enable = true;
-		  host = tailscaleIP;
+		  host = specialArgs.myTailscaleIp;
     };
    
     glances = {
@@ -71,13 +72,13 @@ in {
 		open-webui = {
       enable = true;
 			port = 8090;
-			host = tailscaleIP;
+			host = specialArgs.myTailscaleIp;
       environment = {
         ANONYMIZED_TELEMETRY = "False";
         DO_NOT_TRACK = "True";
         SCARF_NO_ANALYTICS = "True";
-        OLLAMA_API_BASE_URL = "http://${tailscaleIP}:11434/api";
-        OLLAMA_BASE_URL = "http://${tailscaleIP}:11434";
+        OLLAMA_API_BASE_URL = "http://${specialArgs.myTailscaleIp}:11434/api";
+        OLLAMA_BASE_URL = "http://${specialArgs.myTailscaleIp}:11434";
       };
     };
 		
@@ -88,6 +89,9 @@ in {
 			enable = true;
 			meilisearch.enable = true;
 			browser.enable = true;
+			extraEnvironment = {
+				CRAWLER_FULL_PAGE_SCREENSHOT = "true";
+			};
 		};
 
 	};

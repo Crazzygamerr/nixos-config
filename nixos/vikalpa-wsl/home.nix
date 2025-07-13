@@ -71,6 +71,8 @@
     # pciutils # lspci
     # usbutils # lsusb
 		
+		sops
+		
 		brave
 		
 		alsa-oss # For minecraft
