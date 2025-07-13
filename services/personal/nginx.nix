@@ -24,6 +24,7 @@
 		home-assistant = 8123;
 		convertx = 8130;
 		pinchflat = 8945;
+		paperless = 28981;
 		glances = 61208;
 	};
 	

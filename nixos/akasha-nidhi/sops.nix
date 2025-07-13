@@ -35,6 +35,10 @@
 				owner = "acme";
 				group = "acme";
 			};
+			paperless-admin-pass = {
+				owner = "paperless";
+				group = "paperless";
+			};
 			restic_personal_bkp_pass = {};
 			immich-api-key = {};
     };

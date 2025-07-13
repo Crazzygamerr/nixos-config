@@ -93,6 +93,16 @@ in {
 				CRAWLER_FULL_PAGE_SCREENSHOT = "true";
 			};
 		};
+		
+		paperless = {
+			enable = true;
+			database.createLocally = true;
+			address = specialArgs.myTailscaleIp;
+			passwordFile = secrets.paperless-admin-pass.path;
+			settings = {
+				PAPERLESS_URL = "https://paperless.griha-yantra.com";
+			};
+		};
 
 	};
   
