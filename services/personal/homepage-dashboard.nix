@@ -66,6 +66,7 @@
       }
 			{
 				Utility = [
+					{ "Vaultwarden" = { icon = "vaultwarden.svg"; href = grihaSubdomain "vaultwarden"; }; }
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaSubdomain "home-assistant"; }; }
 					{ "Warracker" = { icon = "warracker.png"; href = grihaSubdomain "warracker"; }; }
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaSubdomain "karakeep"; }; }
@@ -102,6 +103,7 @@
 					{ Immich = { icon = "immich.svg"; href = grihaHost "2283"; }; }
 					{ Komga = { icon = "komga.svg"; href = grihaHost "7900"; }; }
 					{ SilverBullet = { icon = "silverbullet.png"; href = grihaHost "3050"; }; }
+					{ Vaultwarden = { icon = "vaultwarden.svg"; href = grihaHost "8010"; }; }
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaHost "8123"; }; }
 					{ "Warracker" = { icon = "warracker.png"; href = grihaHost "8005"; }; }
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaHost "3000"; }; }
