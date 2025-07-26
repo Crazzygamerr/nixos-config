@@ -5,6 +5,8 @@
 		../../misc/common.nix
 	];
   time.timeZone = "America/New_York";
+	
+	boot.supportedFilesystems = [ "ntfs" ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
