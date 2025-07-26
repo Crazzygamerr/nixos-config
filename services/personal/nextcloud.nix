@@ -20,16 +20,16 @@ in {
 
   services.nginx.virtualHosts = {
 
-	  # Need to force the duck domain to use the same config as the main domain
-    "nextcloud.griha-yantra.duckdns.org" = let 
-		  mainConfig = config.services.nginx.virtualHosts."nextcloud.griha-yantra.com";
-		in {
-      forceSSL = true;
-      useACMEHost = "griha-yantra.duckdns.org";
-			root = mainConfig.root;
-			locations = mainConfig.locations;
-			extraConfig = mainConfig.extraConfig;	
-    };
+	  ## Need to force the duck domain to use the same config as the main domain
+    #"nextcloud.griha-yantra.duckdns.org" = let 
+		  #mainConfig = config.services.nginx.virtualHosts."nextcloud.griha-yantra.com";
+		#in {
+      #forceSSL = true;
+      #useACMEHost = "griha-yantra.duckdns.org";
+			#root = mainConfig.root;
+			#locations = mainConfig.locations;
+			#extraConfig = mainConfig.extraConfig;	
+    #};
 
     "nextcloud.griha-yantra.com" = {
       forceSSL = true;

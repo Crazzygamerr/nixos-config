@@ -1,6 +1,6 @@
 { pkgs, specialArgs, ... }: let
   baseUrl = "griha-yantra.com";
-	duckUrl = "griha-yantra.duckdns.org";
+	#duckUrl = "griha-yantra.duckdns.org";
 	
 	subdomainPortMapping = {
 		immich = 2283;
@@ -42,7 +42,7 @@
 	
 	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
 		"${key}.${baseUrl}" = reverseProxyCommon baseUrl subdomainPortMapping."${key}";
-		"${key}.${duckUrl}" = reverseProxyCommon duckUrl subdomainPortMapping."${key}";
+		#"${key}.${duckUrl}" = reverseProxyCommon duckUrl subdomainPortMapping."${key}";
 	}) {} (builtins.attrNames subdomainPortMapping);
 	
 	jellyfinCommonConfig = {
@@ -103,15 +103,15 @@ in {
 			"homepage.${baseUrl}" = { default = true; };
 
 			# Let the duckUrl point to homepage-dashboard
-			"${duckUrl}" =  reverseProxyCommon baseUrl 8082;
+			#"${duckUrl}" =  reverseProxyCommon baseUrl 8082;
 
 			# Home assistant needs the websocket proxy to work properly	
 			"home-assistant.${baseUrl}".locations."/".proxyWebsockets = true;
-			"home-assistant.${duckUrl}".locations."/".proxyWebsockets = true;
+			#"home-assistant.${duckUrl}".locations."/".proxyWebsockets = true;
 			
 			# Additional config for jellyfin stats to work
 			"jellyfin.${baseUrl}" =  reverseProxyCommon baseUrl 8096 // jellyfinCommonConfig;
-			"jellyfin.${duckUrl}" =  reverseProxyCommon duckUrl 8096 // jellyfinCommonConfig;
+			#"jellyfin.${duckUrl}" =  reverseProxyCommon duckUrl 8096 // jellyfinCommonConfig;
 
 		};
   };

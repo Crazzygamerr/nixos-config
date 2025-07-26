@@ -6,13 +6,13 @@
 			dnsResolver = "1.1.1.1";
 		};	
 
-    certs."griha-yantra.duckdns.org" = {
-      extraDomainNames = [ "*.griha-yantra.duckdns.org" ];
-      dnsProvider = "duckdns";
-      credentialFiles = {
-			  "DUCKDNS_TOKEN_FILE" = config.sops.secrets.duckdns_token.path;
-			};	
-    };
+    #certs."griha-yantra.duckdns.org" = {
+      #extraDomainNames = [ "*.griha-yantra.duckdns.org" ];
+      #dnsProvider = "duckdns";
+      #credentialFiles = {
+			  #"DUCKDNS_TOKEN_FILE" = config.sops.secrets.duckdns_token.path;
+			#};	
+    #};
 
     certs."griha-yantra.com" = {
       domain = "*.griha-yantra.com";
