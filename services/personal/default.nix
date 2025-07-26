@@ -101,6 +101,17 @@ in {
 			passwordFile = secrets.paperless-admin-pass.path;
 			settings = {
 				PAPERLESS_URL = "https://paperless.griha-yantra.com";
+				PAPERLESS_TRUSTED_PROXIES = specialArgs.myTailscaleIp;
+			};
+		};
+		
+		vaultwarden = {
+			enable = true;
+			# DB Backend is sqlite - automatic backup and I'm not expecting many users
+			config = {
+				DOMAIN = "https://vaultwarden.griha-yantra.com";
+				ROCKET_ADDRESS = specialArgs.myTailscaleIp;
+				ROCKET_PORT = 8010;
 			};
 		};
 
