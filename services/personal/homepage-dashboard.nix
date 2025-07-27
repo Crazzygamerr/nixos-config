@@ -71,7 +71,7 @@
 					{ "Warracker" = { icon = "warracker.png"; href = grihaSubdomain "warracker"; }; }
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaSubdomain "karakeep"; }; }
 					{ "Paperless-ngx" = { icon = "paperless-ngx.svg"; href = grihaSubdomain "paperless"; }; }
-					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaSubdomain "pingvin"; }; }
+					{ "Zipline" = { icon = "zipline.svg"; href = grihaSubdomain "zipline"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaSubdomain "open-webui"; }; } 
 					{ PdfDing = { icon = "pdfding-light.svg"; href = grihaSubdomain "pdfding"; }; }
 				];
@@ -108,7 +108,7 @@
 					{ "Warracker" = { icon = "warracker.png"; href = grihaHost "8005"; }; }
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaHost "3000"; }; }
 					{ "Paperless-ngx" = { icon = "paperless-ngx.svg"; href = grihaHost "28981"; }; }
-					{ "Pingvin Share" = { icon = "pingvin-share.svg"; href = grihaHost "3030"; }; }
+					{ "Zipline" = { icon = "zipline.svg"; href = grihaHost "8050"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = grihaHost "8000"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }
 					{ Excalidraw = { icon = "excalidraw.svg"; href = grihaHost "5000"; }; }

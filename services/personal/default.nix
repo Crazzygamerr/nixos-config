@@ -54,13 +54,6 @@ in {
 			updater.enable = true;
 		};	
 
-		# pingvin-share = {
-	  #   enable = true;
-		# 	hostname = "pingvin.griha-yantra.com";
-	  #   frontend.port = 3030;
-		#   backend.port = 8070;
-	  # };
-		
 		komga = {
 			enable = true;
 			group = "media";
@@ -113,6 +106,16 @@ in {
 				ROCKET_ADDRESS = specialArgs.myTailscaleIp;
 				ROCKET_PORT = 8010;
 			};
+		};
+		
+		zipline = {
+		  enable = true;
+			settings = {
+			  CORE_PORT = 8050;
+				CORE_HOSTNAME = specialArgs.myTailscaleIp;
+				CORE_SECRET = builtins.readFile secrets.zipline-secret.path;
+				CORE_DEFAULT_DOMAIN = "zipline.griha-yantra.com";
+			};	
 		};
 
 	};

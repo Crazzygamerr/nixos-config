@@ -41,6 +41,10 @@
 			};
 			restic_personal_bkp_pass = {};
 			immich-api-key = {};
+      zipline-secret = {
+				owner = "rishi";
+				group = "users";
+			};
     };
   };
 }
