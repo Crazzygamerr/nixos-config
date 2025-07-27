@@ -66,12 +66,12 @@
       }
 			{
 				Utility = [
-					{ "Vaultwarden" = { icon = "vaultwarden.svg"; href = grihaSubdomain "vaultwarden"; }; }
+					{ "Vaultwarden" = { icon = "vaultwarden-light.svg"; href = grihaSubdomain "vaultwarden"; }; }
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaSubdomain "home-assistant"; }; }
 					{ "Warracker" = { icon = "warracker.png"; href = grihaSubdomain "warracker"; }; }
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaSubdomain "karakeep"; }; }
 					{ "Paperless-ngx" = { icon = "paperless-ngx.svg"; href = grihaSubdomain "paperless"; }; }
-					{ "Zipline" = { icon = "zipline.svg"; href = grihaSubdomain "zipline"; }; }
+					{ "Zipline" = { icon = "zipline-light.svg"; href = grihaSubdomain "zipline"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaSubdomain "open-webui"; }; } 
 					{ PdfDing = { icon = "pdfding-light.svg"; href = grihaSubdomain "pdfding"; }; }
 				];
@@ -103,12 +103,12 @@
 					{ Immich = { icon = "immich.svg"; href = grihaHost "2283"; }; }
 					{ Komga = { icon = "komga.svg"; href = grihaHost "7900"; }; }
 					{ SilverBullet = { icon = "silverbullet.png"; href = grihaHost "3050"; }; }
-					{ Vaultwarden = { icon = "vaultwarden.svg"; href = grihaHost "8010"; }; }
+					{ Vaultwarden = { icon = "vaultwarden-light.svg"; href = grihaHost "8010"; }; }
 					{ "Home Assistant" = { icon = "home-assistant.svg"; href = grihaHost "8123"; }; }
 					{ "Warracker" = { icon = "warracker.png"; href = grihaHost "8005"; }; }
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaHost "3000"; }; }
 					{ "Paperless-ngx" = { icon = "paperless-ngx.svg"; href = grihaHost "28981"; }; }
-					{ "Zipline" = { icon = "zipline.svg"; href = grihaHost "8050"; }; }
+					{ "Zipline" = { icon = "zipline-light.svg"; href = grihaHost "8050"; }; }
 					{ PdfDing = { icon = "pdfding-light.svg"; href = grihaHost "8000"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }
 					{ Excalidraw = { icon = "excalidraw.svg"; href = grihaHost "5000"; }; }
