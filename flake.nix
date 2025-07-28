@@ -115,9 +115,15 @@
 					sops-nix.nixosModules.sops
 				  
 				  {
-					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
-              "minecraft-server"
-            ];
+					  nixpkgs.config = {
+						  allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+                "minecraft-server"
+              ];
+
+						  permittedInsecurePackages = [
+                "jitsi-meet-1.0.8043"
+              ];
+						};	
 					}
 				];					
 			};

@@ -13,6 +13,7 @@ in {
 		./homepage-dashboard.nix
 		./grafana.nix
 		./jellyfin.nix
+		./jitsi-meet.nix
 		./minecraft.nix
 		./nextcloud.nix
 		./nginx.nix

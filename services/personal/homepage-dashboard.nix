@@ -73,6 +73,7 @@
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaSubdomain "karakeep"; }; }
 					{ "Paperless-ngx" = { icon = "paperless-ngx.svg"; href = grihaSubdomain "paperless"; }; }
 					{ "Zipline" = { icon = "zipline-light.svg"; href = grihaSubdomain "zipline"; }; }
+					{ "Jitsi Meet" = { icon = "jitsi-meet.svg"; href = grihaSubdomain "jitsi"; }; }
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaSubdomain "open-webui"; }; } 
 					{ PdfDing = { icon = "pdfding-light.svg"; href = grihaSubdomain "pdfding"; }; }
 				];
