@@ -21,17 +21,20 @@ in {
 	
   services = {
 		
-		displayManager.autoLogin.user = "kodi";
-		xserver = {
+		greetd = {
 			enable = true;
-			desktopManager.kodi = {
-				enable = true;
-				package = (pkgs.kodi.withPackages (kodiPkgs: with kodiPkgs; [
-					inputstream-adaptive inputstreamhelper keymap jellyfin jellycon youtube invidious
-				]));
+			settings = {
+			default_session.command = ''
+				${pkgs.greetd.tuigreet}/bin/tuigreet \
+					--time \
+					--asterisks \
+					--user-menu \
+					--cmd sway
+			'';
 			};
-  		displayManager.lightdm.greeter.enable = false;
 		};
+		
+		dbus.enable = true;
 
 		scrutiny = {
 		  enable = true;

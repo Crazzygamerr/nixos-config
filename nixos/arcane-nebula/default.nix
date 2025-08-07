@@ -39,6 +39,20 @@
     git
 		podman
   ];
+	
+	security.polkit.enable = true;
+		
+	# sound.enable = true;
+	nixpkgs.config.pulseaudio = true;
+	
+	nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+		"discord"
+		"spotify"
+	];
+	
+	environment.etc."greetd/environments".text = ''
+    sway
+  '';
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
