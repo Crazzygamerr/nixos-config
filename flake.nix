@@ -47,6 +47,41 @@
 					sops-nix.nixosModules.sops										
         ];
       };
+
+			vikshepa-shakti = nixpkgs.lib.nixosSystem {
+				system = "x86_64-linux";
+				specialArgs = { 
+					myTailscaleIp = "100.102.114.43";
+				};
+				modules = [
+					./nixos/vikshepa-shakti
+					
+					{
+					  users.users.rishi = {
+							isNormalUser = true;
+                                                        description = "Rishi Balamurugan";
+							extraGroups = [ "wheel" "networkmanager" "media" ];
+						};
+					}
+					
+					home-manager.nixosModules.home-manager
+					{
+						home-manager.useGlobalPkgs = true;
+						home-manager.useUserPackages = true;
+
+						home-manager.users.rishi = import ./nixos/vikshepa-shakti/home.nix;
+					}
+					
+					sops-nix.nixosModules.sops
+				  
+				  {
+					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+              "discord"
+            ];
+					}
+
+				];					
+			};
 			
 			akasha-nidhi = nixpkgs-small.lib.nixosSystem {
 				system = "x86_64-linux";
