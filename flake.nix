@@ -59,7 +59,7 @@
 					{
 					  users.users.rishi = {
 							isNormalUser = true;
-                                                        description = "Rishi Balamurugan";
+              description = "Rishi Balamurugan";
 							extraGroups = [ "wheel" "networkmanager" "media" ];
 						};
 					}
@@ -77,6 +77,8 @@
 				  {
 					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
               "discord"
+							"vscode-extension-github-copilot"
+							"vscode-extension-github-copilot-chat"
             ];
 					}
 

@@ -7,8 +7,11 @@
     vim
     wget
     brave
+
     git
     git-credential-manager
+
+		nixfmt-rfc-style
 
     # neofetch
     nnn # terminal file manager
@@ -85,7 +88,7 @@
 		signal-desktop
 		hexchat
 		
-                nicotine-plus
+    nicotine-plus
 		jellyfin-tui
 		jellyfin-media-player
 		vlc
@@ -296,6 +299,20 @@
     '';
     viAlias = true;
     vimAlias = true;
+  };
+
+	programs.vscode = {
+    enable = true;
+    package = pkgs.vscodium;
+    profiles.default.extensions = with pkgs.vscode-extensions; [
+      # vscodevim.vim
+      yzhang.markdown-all-in-one
+			github.copilot
+			github.copilot-chat
+			ms-python.python
+			jnoortheen.nix-ide
+			christian-kohler.path-intellisense
+    ];
   };
 
   # This value determines the Home Manager release that your
