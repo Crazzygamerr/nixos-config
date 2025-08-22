@@ -76,6 +76,12 @@
 
   services.tailscale.enable = true;
 
+  environment.systemPackages = with pkgs; [
+    vim 
+    wget
+    git
+  ];
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

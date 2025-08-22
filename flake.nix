@@ -43,7 +43,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./nixos/vikshepa-shakti/home.nix;
+						home-manager.users.rishi = import ./misc/gui-home-manager.nix;
 					}
 					
 					sops-nix.nixosModules.sops
@@ -79,7 +79,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./misc/home-manager.nix;
+						home-manager.users.rishi = import ./misc/tui-home-manager.nix;
 					}
 					
 					sops-nix.nixosModules.sops
@@ -116,7 +116,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./nixos/arcane-nebula/home.nix;
+						home-manager.users.rishi = import ./misc/tui-home-manager.nix;
 					}
 					
 					sops-nix.nixosModules.sops

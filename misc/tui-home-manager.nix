@@ -73,61 +73,15 @@
     # pciutils # lspci
     # usbutils # lsusb
 
-    (pkgs.writeShellApplication {
-      name = "pux";
-      runtimeInputs = [ pkgs.tmux ];
-      text = ''
-        PRJ="''$(zoxide query -i)"
-        echo "Launching tmux for ''$PRJ"
-        set -x
-        cd "''$PRJ" && \
-          exec tmux -S "''$PRJ".tmux attach
-      '';
-    })
-
 	  sops # For managing secrets
 
 		oterm
-
-		onlyoffice-desktopeditors
 		
 		rsync # For syncing files
 		
 		ffmpeg # For video/audio processing
 
 		restic
-		
-		mako
-		wl-clipboard
-		shotman
-		
-		brave
-		
-		alsa-oss # For minecraft
-		prismlauncher
-		
-		discord
-		signal-desktop
-		hexchat
-		
-		spotify
-		jellyfin-tui
-		jellyfin-media-player
-		vlc
-		
-		proton-pass
-		protonvpn-cli
-		protonvpn-gui
-		protonmail-bridge
-		protonmail-desktop
-		
-		logseq
-		nautilus
-		yazi
-		
-		syncthing
-		tailscale
-		nextcloud-client
 		
   ];
 
@@ -142,21 +96,21 @@
     };
   };
 
-# starship - an customizable prompt for any shell
-#   programs.starship = {
-#     enable = false;
-#     # custom settings
-#     settings = {
-#       add_newline = false;
-#       aws.disabled = true;
-#       gcloud.disabled = true;
-#       line_break.disabled = true;
-#     };
-#   };
+  # starship - an customizable prompt for any shell
+  programs.starship = {
+    enable = false;
+    # custom settings
+    settings = {
+      add_newline = false;
+      aws.disabled = true;
+      gcloud.disabled = true;
+      line_break.disabled = true;
+    };
+  };
 
-# # alacritty - a cross-platform, GPU-accelerated terminal emulator
+  # alacritty - a cross-platform, GPU-accelerated terminal emulator
   programs.alacritty = {
-    enable = true;
+    enable = false;
     # custom settings
     settings = {
       env.TERM = "xterm-256color";
@@ -220,24 +174,6 @@
     '';
     viAlias = true;
     vimAlias = true;
-  };
-
-  wayland.windowManager.sway = {
-    enable = true;
-    config = rec {
-      modifier = "Mod4"; # Super key
-			terminal = "alacritty";
-      output = {
-        "Virtual-1" = {
-          mode = "1920x1080@60Hz";
-        };
-      };
-    };
-		extraConfig = ''
-			bindsym Print               exec shotman -c output
-			bindsym Print+Shift         exec shotman -c region
-			bindsym Print+Shift+Control exec shotman -c window
-		'';
   };
 
   # This value determines the Home Manager release that your

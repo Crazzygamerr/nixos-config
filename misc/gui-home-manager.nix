@@ -1,104 +1,36 @@
 { config, pkgs, ... }:
 {
+  # Need the tui configuration as well to have shell env uniformity
+  imports = [
+    ./tui-home-manager.nix
+  ];
+
   home.username = "rishi"; 
   home.homeDirectory = "/home/rishi";
 
   home.packages = with pkgs; [
-    vim
-    wget
-    brave
-
-    git
-    git-credential-manager
-
+    # Formatters
 		nixfmt-rfc-style
-
-    # neofetch
-    nnn # terminal file manager
-
-    # archives
-    zip
-    xz
-    unzip
-    # p7zip
-
-    # utils
-    # ripgrep # recursively searches directories for a regex pattern
-    # jq # A lightweight and flexible command-line JSON processor
-    # yq-go # yaml processor https://github.com/mikefarah/yq
-    # eza # A modern replacement for ‘ls’
-    fzf # A command-line fuzzy finder
-
-    # networking tools
-    # mtr # A network diagnostic tool
-    # iperf3
-    dnsutils  # `dig` + `nslookup`
-    # ldns # replacement of `dig`, it provide the command `drill`
-    # aria2 # A lightweight multi-protocol & multi-source command-line download utility
-    # socat # replacement of openbsd-netcat
-    # nmap # A utility for network discovery and security auditing
-    # ipcalc  # it is a calculator for the IPv4/v6 addresses
-
-    # misc
-    # cowsay
-    # file
-    which
-    tree
-    # gnused
-    # gnutar
-    # gawk
-    # zstd
-    # gnupg
-
-    # nix related
-    #
-    # it provides the command `nom` works just like `nix`
-    # with more details log output
-    nix-output-monitor
-
-    # productivity
-    # hugo # static site generator
-    glow # markdown previewer in terminal
-
-    # btop  # replacement of htop/nmon
-    iotop # io monitoring
-    iftop # network monitoring
-
-    # system call monitoring
-    strace # system call monitoring
-    ltrace # library call monitoring
-    lsof # list open files
-
-    # system tools
-		lynis
-    # sysstat
-    # lm_sensors # for `sensors` command
-    # ethtool
-    # pciutils # lspci
-    # usbutils # lsusb
 		
-		sops
-		
-		brave
-		
-		alsa-oss # For minecraft
+    # Minecraft
+		alsa-oss 
 		prismlauncher
-		
-		discord
-		signal-desktop
+
+    # Media
 		hexchat
-		
     nicotine-plus
 		jellyfin-tui
 		jellyfin-media-player
 		vlc
 		
+    # Proton Suite
 		proton-pass
 		protonvpn-cli
 		protonvpn-gui
 		protonmail-bridge
 		protonmail-desktop
 		
+    # Utility
 		logseq
 		nautilus
 		yazi
@@ -107,17 +39,10 @@
 		tailscale
 		nextcloud-client
 
-    (pkgs.writeShellApplication {
-      name = "pux";
-      runtimeInputs = [ pkgs.tmux ];
-      text = ''
-        PRJ="''$(zoxide query -i)"
-        echo "Launching tmux for ''$PRJ"
-        set -x
-        cd "''$PRJ" && \
-          exec tmux -S "''$PRJ".tmux attach
-      '';
-    })
+    brave
+		
+		discord
+		signal-desktop
 
   ];
 	
@@ -210,96 +135,6 @@
 			};
 		};
 	};
-
-  programs.git = {
-    enable = true;
-    userName = "mystic-neutron";
-    userEmail = "rishi_subra@proton.me";
-    extraConfig = {
-      init.defaultBranch = "main";
-	  push.autoSetupRemote = true;
-    };
-  };
-
-# starship - an customizable prompt for any shell
-  programs.starship = {
-    enable = false;
-    # custom settings
-    settings = {
-      add_newline = false;
-      aws.disabled = true;
-      gcloud.disabled = true;
-      line_break.disabled = true;
-    };
-  };
-
-# alacritty - a cross-platform, GPU-accelerated terminal emulator
-  programs.alacritty = {
-    enable = false;
-    # custom settings
-    settings = {
-      env.TERM = "xterm-256color";
-      font = {
-        size = 12;
-        draw_bold_text_with_bright_colors = true;
-      };
-      scrolling.multiplier = 5;
-      selection.save_to_clipboard = true;
-    };
-  };
-
-  programs.bash = {
-    enable = true;
-    enableCompletion = true;
-    # TODO add your custom bashrc here
-    bashrcExtra = ''
-      export PATH="$PATH:$HOME/bin:$HOME/.local/bin:$HOME/go/bin"
-      umask 0077
-    '';
-  };
-
-  programs.zoxide.enable = true;
-
-  programs.tmux = {
-    enable = true;
-    # shortcut = "a";
-    # aggressiveResize = true; -- Disabled to be iTerm-friendly
-    baseIndex = 1;
-    newSession = true;
-    # Stop tmux+escape craziness.
-    escapeTime = 0;
-    # Force tmux to use /tmp for sockets (WSL2 compat)
-    # secureSocket = false;
-
-    plugins = with pkgs; [
-      tmuxPlugins.better-mouse-mode
-    ];
-
-    extraConfig = ''
-      # https://old.reddit.com/r/tmux/comments/mesrci/tmux_2_doesnt_seem_to_use_256_colors/
-      set -g default-terminal "xterm-256color"
-      set -ga terminal-overrides ",*256col*:Tc"
-      set -ga terminal-overrides '*:Ss=\E[%p1%d q:Se=\E[ q'
-      set-environment -g COLORTERM "truecolor"
-
-      # Mouse works as expected
-      set-option -g mouse on
-      # easy-to-remember split pane commands
-      bind | split-window -h -c "#{pane_current_path}"
-      bind - split-window -v -c "#{pane_current_path}"
-      bind c new-window -c "#{pane_current_path}"
-    '';
-  };
-
-  programs.neovim = {
-    enable = true;
-    extraConfig = ''
-      set number relativenumber
-      set tabstop=2
-    '';
-    viAlias = true;
-    vimAlias = true;
-  };
 
 	programs.vscode = {
     enable = true;
