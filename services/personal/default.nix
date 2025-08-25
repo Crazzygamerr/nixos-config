@@ -83,7 +83,8 @@ in {
 			meilisearch.enable = true;
 			browser.enable = true;
 			extraEnvironment = {
-				CRAWLER_FULL_PAGE_SCREENSHOT = "true";
+				CRAWLER_VIDEO_DOWNLOAD = "true";
+				CRAWLER_FULL_PAGE_ARCHIVE = "true";
 			};
 		};
 		
