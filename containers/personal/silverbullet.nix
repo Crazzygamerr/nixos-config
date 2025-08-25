@@ -18,11 +18,7 @@ in {
 		image = "ghcr.io/silverbulletmd/silverbullet:0.10.4";
 		autoStart = true;
 		# user = "990:986";
-		volumes = [
-			"${configDir}:/space"
-		];
-		ports = [
-			"${specialArgs.myTailscaleIp}:3050:3000"
-		]; 
-	};	
+		volumes = [ "${configDir}:/space" ];
+		ports = [ "${specialArgs.myTailscaleIp}:3050:3000" ];
+	};
 }

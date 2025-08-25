@@ -28,9 +28,7 @@ in {
 			"${configDir}:/config"
 			"${mediaDir}:/downloads"
 		];
-		ports = [
-			"${specialArgs.myTailscaleIp}:8945:8945"
-		];
+		ports = [ "${specialArgs.myTailscaleIp}:8945:8945" ];
 		#extraOptions = [
 			#"--umask=007"
 		#];
