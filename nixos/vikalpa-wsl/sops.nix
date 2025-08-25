@@ -21,6 +21,10 @@
 				owner = "rishi";
 				group = "users";
 			};
+			zipline-secret = {
+				owner = "rishi";
+				group = "users";
+			};
     };
   };
 }
