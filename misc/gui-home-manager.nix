@@ -40,9 +40,17 @@
 		nextcloud-client
 
     brave
+		tor
 		
 		discord
 		signal-desktop
+		
+		zoom
+		citrix
+		
+		obs-studio
+		audacity
+		openshot-qt
 
   ];
 	
