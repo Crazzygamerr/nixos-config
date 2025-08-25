@@ -7,6 +7,8 @@
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-25.05-small";
 		nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 		
+		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+
     # home-manager, used for managing user configuration
     home-manager = {
       url = "github:nix-community/home-manager/release-25.05";
@@ -20,8 +22,32 @@
 		sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, home-manager, sops-nix, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, sops-nix, ... }@inputs: {
     nixosConfigurations = {
+			vikalpa-wsl = nixpkgs-unstable.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          nixos-wsl.nixosModules.default
+          {
+            system.stateVersion = "24.11";
+            wsl.enable = true;
+						wsl.defaultUser = "rishi";
+          }
+					
+					./nixos/vikalpa-wsl
+					
+					home-manager.nixosModules.home-manager
+					{
+						home-manager.useGlobalPkgs = true;
+						home-manager.useUserPackages = true;
+
+						home-manager.users.rishi = import ./nixos/vikalpa-wsl/home.nix;
+					}
+					
+					sops-nix.nixosModules.sops										
+        ];
+      };
+
 			vikshepa-shakti = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
 				specialArgs = { 
