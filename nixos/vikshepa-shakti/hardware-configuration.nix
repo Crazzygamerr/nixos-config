@@ -24,6 +24,12 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
+  fileSystems."/windows" =
+    { device = "/dev/disk/by-uuid/4CE18DA40EBAD88F";
+      fsType = "ntfs";
+      options = [ "defaults" "ro" ];
+    };
+
   swapDevices = [ ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
