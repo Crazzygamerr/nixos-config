@@ -18,7 +18,7 @@
 
     # Media
 		hexchat
-    nicotine-plus
+    	nicotine-plus
 		jellyfin-tui
 		jellyfin-media-player
 		vlc
@@ -34,23 +34,25 @@
 		logseq
 		nautilus
 		yazi
+		libreoffice-qt6
+		bitwarden-desktop
 		
-		syncthing
-		tailscale
-		nextcloud-client
+	syncthing
+	tailscale
+	nextcloud-client
 
     brave
-		tor
-		
-		discord
-		signal-desktop
-		
-		zoom
-		citrix
-		
-		obs-studio
-		audacity
-		openshot-qt
+	tor
+	
+	discord
+	signal-desktop
+	
+	zoom
+	citrix
+	
+	obs-studio
+	audacity
+	openshot-qt
 
   ];
 	
