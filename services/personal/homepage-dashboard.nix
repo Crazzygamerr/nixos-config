@@ -113,7 +113,7 @@
 					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }
 					{ Excalidraw = { icon = "excalidraw.svg"; href = grihaHost "5000"; }; }
 					{ "OpenRegex" = { icon = "open-regex.png"; href = grihaHost "8060"; }; }
-					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = grihaHost "8080"; }; }
+					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = grihaHost "8020"; }; }
 					{ CyberChef = { icon = "cyberchef.png"; href = grihaHost "8100"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = grihaHost "8110"; }; }
 					{ ConvertX = { icon = "sh-convertx.png"; href = grihaHost "8130"; }; }

@@ -23,7 +23,12 @@ in {
 	
   services = {
 
-    stirling-pdf.enable = true;
+    stirling-pdf = { 
+			enable = true;
+			environment = {
+				SERVER_PORT = 8020;
+			}
+		};
 
 		scrutiny = {
 		  enable = true;
