@@ -27,7 +27,7 @@
   fileSystems."/windows" =
     { device = "/dev/disk/by-uuid/4CE18DA40EBAD88F";
       fsType = "ntfs";
-      options = [ "defaults" "ro" ];
+      options = [ "defaults" ];
     };
 
   swapDevices = [ ];
