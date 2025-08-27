@@ -2,18 +2,26 @@ keys:
   - &akasha_nidhi age12s0dx00n6tqeswd2sykl5drf4svnhf9szp6m0x76l6thsecxwuvq0tgpm4
   - &arcane_nebula age15n9krczvpv4fhvny9mrt5y2cu6r2pnglk383af7hy9fpd4cp3p4ss2e2pv
   - &vikalpa_wsl age1dlndzg6wz33cq98g03gt3k2xdwm7ng33f0gqgknm7xpcmegjwf7q8k57r6
+  - &vikshepa_shakti age1yg5p85pvx5wlsxuzthmhveyyxalaau9gqd2l44ayuk3dn35uccgqllvl56
 creation_rules:
   - path_regex: secrets/akasha-nidhi.yaml$
     key_groups:
     - age:
       - *akasha_nidhi
       - *vikalpa_wsl
+      - *vikshepa_shakti
   - path_regex: secrets/arcane-nebula.yaml$
     key_groups:
     - age:
       - *arcane_nebula
       - *vikalpa_wsl
+      - *vikshepa_shakti
   - path_regex: secrets/vikalpa-wsl.yaml$
     key_groups:
     - age:
       - *vikalpa_wsl
+      - *vikshepa_shakti
+  - path_regex: secrets/vikshepa-shakti.yaml$
+    key_groups:
+    - age:
+      - *vikshepa_shakti
