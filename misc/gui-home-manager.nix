@@ -10,49 +10,52 @@
 
   home.packages = with pkgs; [
     # Formatters
-		nixfmt-rfc-style
+	nixfmt-rfc-style
 		
     # Minecraft
-		alsa-oss 
-		prismlauncher
+	alsa-oss 
+	prismlauncher
 
     # Media
-		hexchat
-    	nicotine-plus
-		jellyfin-tui
-		jellyfin-media-player
-		vlc
+	hexchat
+	nicotine-plus
+	jellyfin-tui
+	jellyfin-media-player
+	vlc
+
+	# Media editing
+	obs-studio
+	audacity
+	openshot-qt
 		
     # Proton Suite
-		proton-pass
-		protonvpn-cli
-		protonvpn-gui
-		protonmail-bridge
-		protonmail-desktop
+	proton-pass
+	protonvpn-cli
+	protonvpn-gui
+	protonmail-bridge
+	protonmail-desktop
 		
     # Utility
-		logseq
-		nautilus
-		yazi
-		libreoffice-qt6
-		bitwarden-desktop
+	logseq
+	nautilus
+	yazi
+	libreoffice-qt6
+	bitwarden-desktop
+	nmap
+	wireshark
 		
 	syncthing
 	tailscale
 	nextcloud-client
 
     brave
-	tor
+	tor-browser
 	
 	discord
 	signal-desktop
 	
-	zoom
-	citrix
-	
-	obs-studio
-	audacity
-	openshot-qt
+	zoom-us
+	citrix_workspace
 
   ];
 	
