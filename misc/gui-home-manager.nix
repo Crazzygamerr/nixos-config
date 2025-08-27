@@ -39,7 +39,10 @@
 	logseq
 	nautilus
 	yazi
+	copyq
 	libreoffice-qt6
+	onlyoffice-desktopeditors
+
 	bitwarden-desktop
 	nmap
 	wireshark
@@ -161,6 +164,20 @@
 			jnoortheen.nix-ide
 			christian-kohler.path-intellisense
     ];
+  };
+
+  systemd.user.services.copyq = {
+    Unit = {
+      Description = "CopyQ";
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+    Service = {
+    #   Environment = "PATH=/run/wrappers/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin";
+      ExecStart = "${pkgs.copyq}/bin/copyq";
+      RemainAfterExit = true;
+    };
   };
 
   # This value determines the Home Manager release that your
