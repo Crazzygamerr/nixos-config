@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../../misc/common.nix
+			../../misc/syncthing.nix
       ../vikalpa-wsl/sops.nix
     ];
 

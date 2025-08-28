@@ -7,6 +7,7 @@
       ./hardware-configuration.nix
       ../../misc/network.nix
 			../../misc/common.nix
+			../../misc/syncthing.nix
       # ./systemd.nix
 			./sops.nix
 			../../services/personal

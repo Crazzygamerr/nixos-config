@@ -1,5 +1,4 @@
-{ config, ... }:
-let
+{ config, ... }: let
   homeDir = config.home-manager.users.rishi.home.homeDirectory;
 in {
   sops = {
