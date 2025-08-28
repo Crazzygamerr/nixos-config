@@ -27,7 +27,7 @@ in {
 			enable = true;
 			environment = {
 				SERVER_PORT = 8020;
-			}
+			};
 		};
 
 		scrutiny = {
