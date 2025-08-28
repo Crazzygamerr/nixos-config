@@ -8,6 +8,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ../../misc/common.nix
+      ../vikalpa-wsl/sops.nix
     ];
 
   # Bootloader.

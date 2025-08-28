@@ -1,7 +1,10 @@
-{
-	sops = {
-    age.keyFile = "/home/rishi/.config/sops/age/keys.txt";
-    age.sshKeyPaths = [ "/home/rishi/.ssh/id_ed25519" ];
+{ config, ... }:
+let
+  homeDir = config.home-manager.users.rishi.home.homeDirectory;
+in {
+  sops = {
+    age.keyFile = "${homeDir}/.config/sops/age/keys.txt";
+    age.sshKeyPaths = [ "${homeDir}/.ssh/id_ed25519" ];
     
     defaultSopsFile = ../../secrets/vikalpa-wsl.yaml;
     secrets = {
