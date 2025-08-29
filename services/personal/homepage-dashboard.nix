@@ -38,6 +38,7 @@
 				}; }
 				{ "Plain Service URLs" = { header = true; style = "row"; columns = 4; 
 						initiallyCollapsed = true; }; }
+        { "Syncthing URLs" = { header = true; style = "row"; columns = 2; initiallyCollapsed = true; }; }
       ];
     };
 
@@ -124,7 +125,12 @@
 					{ Prometheus = { icon = "prometheus.svg"; href = grihaHost "7100"; }; }
 			  ];
 			}
-
+      {
+        "Syncthing URLs" = [
+          { "akasha-nidhi" = { icon = "syncthing.svg"; href = "http://100.112.12.55:8384"; }; }
+          { "vikshepa-shakti" = { icon = "syncthing.svg"; href = "http://100.102.114.43:8384"; }; }
+        ];
+      }
     ];
 
     bookmarks = [
