@@ -44,7 +44,7 @@ in {
 			folders = {
 				"le49p-p4cnl" = {
 					label = "Logseq";
-					devices = [ "windows" "phone" "akasha-nidhi" ];
+					devices = [ "windows" "phone" "akasha-nidhi" "vikshepa-shakti" ];
 					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Logseq" else "${dataDir}/Logseq";
 					versioning = {
 						type = "staggered";
@@ -56,13 +56,13 @@ in {
 				};
 				"x832o-p5mqr" = {
 					label = "Tachiyomi";
-					devices = [ "windows" "phone" "akasha-nidhi" ];
+					devices = [ "windows" "phone" "akasha-nidhi" "vikshepa-shakti" ];
 					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Tachiyomi" else "${dataDir}/Tachiyomi";
 					versioning = simpleVersioning;
 				};
 				"9n75z-0ce2g" = {
 					label = "WhatsApp";
-					devices = [ "windows" "phone" "akasha-nidhi" ];
+					devices = [ "windows" "phone" "akasha-nidhi" "vikshepa-shakti" ];
 					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/WhatsApp" else "${dataDir}/WhatsApp";
 					versioning = simpleVersioning;
 				};
