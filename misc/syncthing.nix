@@ -1,6 +1,7 @@
 { config, lib, specialArgs, ... }: let
 	hostName = config.networking.hostName;
 	dataDir = config.services.syncthing.dataDir;
+	windowsSyncthingDir = "/windows/Syncthing";
 in {
 	
 	system.activationScripts.setSoulseekDir = if hostName == "akasha-nidhi" then ''
@@ -37,7 +38,7 @@ in {
 			folders = {
 				"le49p-p4cnl" = {
 					label = "Logseq";
-					path = if hostName == "vikshepa-shakti" then "/windows/Syncthing/Logseq" else "${dataDir}/Logseq";
+					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Logseq" else "${dataDir}/Logseq";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
 					versioning = {
 						type = "staggered";
@@ -49,7 +50,7 @@ in {
 				};
 				"x832o-p5mqr" = {
 					label = "Tachiyomi";
-					path = if hostName == "vikshepa-shakti" then "/windows/Syncthing/Tachiyomi" else "${dataDir}/Tachiyomi";
+					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Tachiyomi" else "${dataDir}/Tachiyomi";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
 					versioning = {
 						type = "simple";
@@ -60,7 +61,7 @@ in {
 				};
 				"9n75z-0ce2g" = {
 					label = "WhatsApp";
-					path = if hostName == "vikshepa-shakti" then "/windows/Syncthing/WhatsApp" else "${dataDir}/WhatsApp";
+					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/WhatsApp" else "${dataDir}/WhatsApp";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
 					versioning = {
 						type = "simple";
@@ -74,7 +75,7 @@ in {
 				else {
 					label = "Soulseek";
 					path = if hostName == "vikshepa-shakti" 
-						then "/windows/Music/Soulseek" 
+						then "${windowsSyncthingDir}/Soulseek"
 						else "/srv/soulseek";
 					devices = [ "vikshepa-shakti" "akasha-nidhi" ];
 					versioning = {
