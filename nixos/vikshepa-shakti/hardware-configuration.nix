@@ -13,6 +13,11 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/d7286435-a5a1-4b16-b319-1d5d9404d58f";
       fsType = "ext4";

@@ -78,6 +78,8 @@
 					  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
 							"citrix-workspace"
               "discord"
+							"steam" 
+							"steam-unwrapped"
 							"vscode-extension-github-copilot"
 							"vscode-extension-github-copilot-chat"
 							"zoom"
