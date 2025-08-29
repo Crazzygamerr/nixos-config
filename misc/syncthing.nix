@@ -34,7 +34,7 @@ in {
 				};
 				"vikshepa-shakti" = {
 					name = "vikshepa-shakti";
-					id = "<INSERT_ID_HERE>";
+					id = "SRVY6OJ-EBKFQQP-YP53KYH-3QUFICN-JEMKB5T-NISLDGC-OCOWV3B-5P73PAE";
 				};
 				"akasha-nidhi" = {
 					name = "akasha-nidhi";
