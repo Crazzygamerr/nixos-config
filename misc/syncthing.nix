@@ -17,7 +17,7 @@ in {
 	
 	services.syncthing = {
 		enable = true;
-		group = "media";
+		group = if hostName == "vikshepa-shakti" then "syncthing" else "media";
 		openDefaultPorts = true;
 		guiAddress = "${specialArgs.myTailscaleIp}:8384";
 		overrideDevices = true;
