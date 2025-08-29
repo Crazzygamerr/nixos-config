@@ -1,6 +1,6 @@
 { config, lib, specialArgs, ... }: let
 	hostName = config.networking.hostName;
-  homeDir = config.home-manager.users.rishi.home.homeDirectory;
+	dataDir = config.services.syncthing.dataDir;
 in {
 	
 	system.activationScripts.setSoulseekDir = if hostName == "akasha-nidhi" then ''
@@ -35,8 +35,9 @@ in {
 				};
 			};
 			folders = {
-				"Logseq" = {
-					path = "${homeDir}/Logseq";
+				"le49p-p4cnl" = {
+					label = "Logseq";
+					path = if hostName == "vikshepa-shakti" then "/windows/Syncthing/Logseq" else "${dataDir}/Logseq";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
 					versioning = {
 						type = "staggered";
@@ -46,8 +47,9 @@ in {
 						};
 					};
 				};
-				"Tachiyomi" = {
-					path = "${homeDir}/Tachiyomi";
+				"x832o-p5mqr" = {
+					label = "Tachiyomi";
+					path = if hostName == "vikshepa-shakti" then "/windows/Syncthing/Tachiyomi" else "${dataDir}/Tachiyomi";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
 					versioning = {
 						type = "simple";
@@ -56,8 +58,9 @@ in {
 						}; 
 					};
 				};
-				"WhatsApp" = {
-					path = "${homeDir}/WhatsApp";
+				"9n75z-0ce2g" = {
+					label = "WhatsApp";
+					path = if hostName == "vikshepa-shakti" then "/windows/Syncthing/WhatsApp" else "${dataDir}/WhatsApp";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
 					versioning = {
 						type = "simple";
@@ -66,10 +69,13 @@ in {
 						}; 
 					};
 				};
-				"Soulseek" = if !lib.elem hostName [ "akasha-nidhi" "vikshepa-shakti" ]
+				"y9kqc-ibiad" = if !lib.elem hostName [ "akasha-nidhi" "vikshepa-shakti" ]
 				then {} 
 				else {
-					path = if hostName == "vikshepa-shakti" then "${homeDir}/Nicotine" else "/srv/soulseek";
+					label = "Soulseek";
+					path = if hostName == "vikshepa-shakti" 
+						then "/windows/Music/Soulseek" 
+						else "/srv/soulseek";
 					devices = [ "vikshepa-shakti" "akasha-nidhi" ];
 					versioning = {
 						type = "simple";
