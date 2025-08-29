@@ -2,6 +2,12 @@
 	hostName = config.networking.hostName;
 	dataDir = config.services.syncthing.dataDir;
 	windowsSyncthingDir = "/windows/Syncthing";
+	simpleVersioning = {
+		type = "simple";
+		params = {
+			keep = "10";
+		};
+	};
 in {
 	
 	system.activationScripts.setSoulseekDir = if hostName == "akasha-nidhi" then ''
@@ -38,8 +44,8 @@ in {
 			folders = {
 				"le49p-p4cnl" = {
 					label = "Logseq";
-					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Logseq" else "${dataDir}/Logseq";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
+					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Logseq" else "${dataDir}/Logseq";
 					versioning = {
 						type = "staggered";
 						params = {
@@ -50,40 +56,23 @@ in {
 				};
 				"x832o-p5mqr" = {
 					label = "Tachiyomi";
-					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Tachiyomi" else "${dataDir}/Tachiyomi";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
-					versioning = {
-						type = "simple";
-						params = {
-							keep = "10";
-						}; 
-					};
+					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Tachiyomi" else "${dataDir}/Tachiyomi";
+					versioning = simpleVersioning;
 				};
 				"9n75z-0ce2g" = {
 					label = "WhatsApp";
-					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/WhatsApp" else "${dataDir}/WhatsApp";
 					devices = [ "windows" "phone" "akasha-nidhi" ];
-					versioning = {
-						type = "simple";
-						params = {
-							keep = "10";
-						}; 
-					};
+					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/WhatsApp" else "${dataDir}/WhatsApp";
+					versioning = simpleVersioning;
 				};
 				"y9kqc-ibiad" = if !lib.elem hostName [ "akasha-nidhi" "vikshepa-shakti" ]
 				then {} 
 				else {
 					label = "Soulseek";
-					path = if hostName == "vikshepa-shakti" 
-						then "${windowsSyncthingDir}/Soulseek"
-						else "/srv/soulseek";
-					devices = [ "vikshepa-shakti" "akasha-nidhi" ];
-					versioning = {
-						type = "simple";
-						params = {
-							keep = "10";
-						};
-					};
+					devices = [ "vikshepa-shakti" "akasha-nidhi" "windows" ];
+					path = if hostName == "vikshepa-shakti" then "${windowsSyncthingDir}/Soulseek" else "/srv/soulseek";
+					versioning = simpleVersioning;
 				};
 			};
 		};
