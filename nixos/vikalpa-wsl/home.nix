@@ -84,7 +84,6 @@
 		
 		spotify
 		jellyfin-tui
-		jellyfin-media-player
 		vlc
 		
 		proton-pass

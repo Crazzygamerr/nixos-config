@@ -20,7 +20,7 @@
 		hexchat
 		nicotine-plus
 		jellyfin-tui
-		jellyfin-media-player
+		# jellyfin-media-player # Depends on qtwebengine5 which is EOL and needs to be updated
 		vlc
 
 		# Media editing
