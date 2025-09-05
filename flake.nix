@@ -6,6 +6,7 @@
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-25.05-small";
 		nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+		nixpkgs-unstable-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
 		
 		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
@@ -22,7 +23,7 @@
 		sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, sops-nix, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixpkgs-unstable-small, nixos-wsl, home-manager, sops-nix, ... }@inputs: {
     nixosConfigurations = {
 			vikalpa-wsl = nixpkgs-unstable.lib.nixosSystem {
         system = "x86_64-linux";
@@ -89,7 +90,7 @@
 				];					
 			};
 			
-			akasha-nidhi = nixpkgs-small.lib.nixosSystem {
+			akasha-nidhi = nixpkgs-unstable-small.lib.nixosSystem {
 				system = "x86_64-linux";
 				specialArgs = { 
 					myTailscaleIp = "100.112.12.55";
