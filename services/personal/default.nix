@@ -40,6 +40,17 @@ in {
 			};
 		};	
 
+		foldingathome = {
+			enable = true;
+			user = "Rishi_B";
+			extraArgs = [
+				"--http-addresses=${specialArgs.myTailscaleIp}:7396"
+        "--allow=100.98.192.46 100.101.115.11"
+        "--machine-name=${config.networking.hostName}"
+        #"--account-token=${secrets.fah.token}"
+      ];
+		};		
+
 	  immich = {
 	    enable = true;
 		  host = specialArgs.myTailscaleIp;
