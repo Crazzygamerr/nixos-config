@@ -1,4 +1,4 @@
-{ config, lib, specialArgs, ... }: let
+{ inputs, config, pkgs, lib, specialArgs, ... }: let
 	hostName = config.networking.hostName;
 	dataDir = config.services.syncthing.dataDir;
 	windowsSyncthingDir = "/windows/Syncthing";
@@ -10,13 +10,23 @@
 	};
 in {
 	
+	# disabledModules = [
+  #   "services/networking/syncthing.nix"
+  # ];
+
+  # # then we add an import of the same module from nixpkgs-unstable
+  # imports = [
+  #   "${inputs.nixpkgs-unstable}/nixos/modules/services/networking/syncthing.nix"
+  # ];
+	
 	system.activationScripts.setSoulseekDir = if hostName == "akasha-nidhi" then ''
 	  mkdir -p /srv/soulseek
 		chown jellyfin:media /srv/soulseek
   '' else "";
 	
 	services.syncthing = {
-		enable = true;
+		# package = pkgs.unstable.syncthing;
+		enable = false;
 		group = if hostName == "vikshepa-shakti" then "syncthing" else "media";
 		openDefaultPorts = true;
 		guiAddress = "${specialArgs.myTailscaleIp}:8384";

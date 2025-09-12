@@ -22,7 +22,13 @@
 		sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, sops-nix, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, sops-nix, ... }@inputs: let 
+		add-unstable-packages = final: _prev: {
+			unstable = import nixpkgs-unstable {
+				system = "x86_64-linux";
+			};
+		};
+	in {
     nixosConfigurations = {
 			vikalpa-wsl = nixpkgs-unstable.lib.nixosSystem {
         system = "x86_64-linux";
@@ -124,6 +130,7 @@
                 "jitsi-meet-1.0.8043"
               ];
 						};	
+						nixpkgs.overlays = [add-unstable-packages];
 					}
 				];					
 			};

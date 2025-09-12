@@ -52,6 +52,7 @@ in {
 		};		
 
 	  immich = {
+			package = pkgs.unstable.immich;
 	    enable = true;
 		  host = specialArgs.myTailscaleIp;
     };

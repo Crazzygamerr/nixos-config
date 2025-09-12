@@ -6,16 +6,7 @@
 			repository = "/var/backup/personal";
 			passwordFile = config.sops.secrets.restic_personal_bkp_pass.path; 
 			paths = [
-				"/var/lib/hass"
-				"/var/lib/immich"
-				"/var/lib/karakeep"
-				"/var/lib/komga"
-				"/var/lib/minecraft"
-				"/var/lib/nextcloud"
-				"/var/lib/open-webui"
-				"/var/lib/paperless"
-				"/var/lib/silverbullet"
-				"/var/lib/warracker"
+				"/var/lib"
 				"/data"
 			];
 			pruneOpts = [
