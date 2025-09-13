@@ -26,7 +26,8 @@ in {
 	
 	services.syncthing = {
 		# package = pkgs.unstable.syncthing;
-		enable = false;
+		enable = true;
+		extraFlags = [ "--allow-newer-config" ];
 		group = if hostName == "vikshepa-shakti" then "syncthing" else "media";
 		openDefaultPorts = true;
 		guiAddress = "${specialArgs.myTailscaleIp}:8384";
