@@ -27,10 +27,8 @@ in {
 				owner = "rishi";
 				group = "users";
 			};
-			newt-secret = {
-				owner = "rishi";
-				group = "users";
-			};
+			newt-secret = {};
+			fah-account-token = {};
     };
   };
 }

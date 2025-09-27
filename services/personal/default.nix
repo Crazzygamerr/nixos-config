@@ -41,13 +41,15 @@ in {
 		};	
 
 		foldingathome = {
+			package = pkgs.unstable.fahclient;
 			enable = true;
 			user = "Rishi_B";
 			extraArgs = [
 				"--http-addresses=${specialArgs.myTailscaleIp}:7396"
         "--allow=100.98.192.46 100.101.115.11"
         "--machine-name=${config.networking.hostName}"
-        #"--account-token=${secrets.fah.token}"
+				"--account-token=Fr0-8Fr1rFZ_1rFZGXjC5GXjelhPdelhF09FJF09WDY"
+        # "--account-token=${builtins.readFile secrets.fah-account-token.path}"
       ];
 		};		
 
