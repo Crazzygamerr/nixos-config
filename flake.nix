@@ -8,6 +8,12 @@
 		nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 		
 		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+		sops-nix.url = "github:Mic92/sops-nix";
+		
+		disko = {
+			url = "github:nix-community/disko";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 
     # home-manager, used for managing user configuration
     home-manager = {
@@ -18,11 +24,18 @@
       # to avoid problems caused by different versions of nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-		sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-small, nixpkgs-unstable, nixos-wsl, home-manager, sops-nix, ... }@inputs: let 
+  outputs = { 
+		self, 
+		nixpkgs, 
+		nixpkgs-small, 
+		nixpkgs-unstable, 
+		nixos-wsl, 
+		home-manager, 
+		sops-nix, 
+		disko
+		... }@inputs: let 
 		add-unstable-packages = final: _prev: {
 			unstable = import nixpkgs-unstable {
 				system = "x86_64-linux";
@@ -134,6 +147,15 @@
 					}
 				];					
 			};
+			
+			pulsing-supernova = nixpkgs-unstable.lib.nixosSystem {
+				system = "x86_64-linux";
+				modules = [
+					./nixos/pulsing-supernova
+					
+					disko.nixosModules.disko
+					sops-nix.nixosModules.sops
+				];
 			
 			arcane-nebula = nixpkgs-small.lib.nixosSystem {
 				system = "x86_64-linux";
