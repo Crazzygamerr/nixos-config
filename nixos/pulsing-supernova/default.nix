@@ -7,10 +7,8 @@
       ../../misc/network.nix
     ];
 
-  boot.loader.grub = [
-		efiSupport = true;
-    efiInstallAsRemovable = true;
-	];
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "pulsing-supernova"; # Define your hostname.
 
