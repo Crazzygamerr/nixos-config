@@ -34,7 +34,7 @@
 		nixos-wsl, 
 		home-manager, 
 		sops-nix, 
-		disko
+		disko,
 		... }@inputs: let 
 		add-unstable-packages = final: _prev: {
 			unstable = import nixpkgs-unstable {
@@ -156,6 +156,7 @@
 					disko.nixosModules.disko
 					sops-nix.nixosModules.sops
 				];
+			};
 			
 			arcane-nebula = nixpkgs-small.lib.nixosSystem {
 				system = "x86_64-linux";
