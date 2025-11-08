@@ -30,7 +30,6 @@
 		
     # Proton Suite
 		proton-pass
-		protonvpn-cli
 		protonvpn-gui
 		protonmail-bridge
 		protonmail-desktop
