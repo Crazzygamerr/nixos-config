@@ -9,11 +9,6 @@
 		
 		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 		sops-nix.url = "github:Mic92/sops-nix";
-		
-		disko = {
-			url = "github:nix-community/disko";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
 
     # home-manager, used for managing user configuration
     home-manager = {
@@ -34,7 +29,6 @@
 		nixos-wsl, 
 		home-manager, 
 		sops-nix, 
-		disko,
 		... }@inputs: let 
 		add-unstable-packages = final: _prev: {
 			unstable = import nixpkgs-unstable {
@@ -153,7 +147,6 @@
 				modules = [
 					./nixos/pulsing-supernova
 					
-					disko.nixosModules.disko
 					sops-nix.nixosModules.sops
 				];
 			};
