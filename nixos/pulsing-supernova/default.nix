@@ -5,6 +5,7 @@
       ./hardware-configuration.nix
 			# ./disk-config.nix
       ../../misc/network.nix
+			./services
     ];
 
   boot.loader.systemd-boot.enable = true;

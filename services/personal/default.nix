@@ -4,8 +4,7 @@
 	subdomainUrl = subdomain: "${subdomain}.${baseUrl}";
 	
 	secrets = config.sops.secrets;
-in { 
-  disabledModules = [ "services/web-apps/dashy.nix" ];
+in {
   imports = [ 
 		../common
 		./acme.nix
