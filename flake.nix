@@ -33,6 +33,9 @@
 		add-unstable-packages = final: _prev: {
 			unstable = import nixpkgs-unstable {
 				system = "x86_64-linux";
+				config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+					"minecraft-server"
+				];
 			};
 		};
 	in {
