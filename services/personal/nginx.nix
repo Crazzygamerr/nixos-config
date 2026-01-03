@@ -19,7 +19,6 @@
 		zipline = 8050;
 		open-regex = 8060;
 		homepage = 8082; # Homepage Dashboard
-		open-webui = 8090;
 		cyberchef = 8100;
 		it-tools = 8110;
 		scrutiny = 8120;

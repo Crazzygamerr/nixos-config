@@ -68,7 +68,6 @@
 					{ Pinchflat = { icon = "pinchflat.png"; } // subdomainUrl "pinchflat"; }
 					{ Komga = { icon = "komga.svg"; } // subdomainUrl "komga"; }
 					{ Navidrome = { icon = "navidrome.svg"; } // subdomainUrl "navidrome"; }
-					{ "Tiny Tiny RSS" = { icon = "tinytinyrss.png"; } // subdomainUrl "tt-rss"; }
         ];
       }
 			{
@@ -80,7 +79,6 @@
 					{ "Paperless-ngx" = { icon = "paperless-ngx.svg"; } // subdomainUrl "paperless"; }
 					{ "Zipline" = { icon = "zipline-light.svg"; } // subdomainUrl "zipline"; }
 					{ "Jitsi Meet" = { icon = "jitsi-meet.svg"; } // subdomainUrl "jitsi"; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; } // subdomainUrl "open-webui"; }
 				];
 			}
       {
@@ -117,7 +115,6 @@
 					{ "Karakeep" = { icon = "karakeep.png"; href = grihaHost "3000"; }; }
 					{ "Paperless-ngx" = { icon = "paperless-ngx.svg"; href = grihaHost "28981"; }; }
 					{ "Zipline" = { icon = "zipline-light.svg"; href = grihaHost "8050"; }; }
-					{ "Open WebUI" = { icon = "open-webui-light.svg"; href = grihaHost "8090"; }; }
 					{ Excalidraw = { icon = "excalidraw.svg"; href = grihaHost "5000"; }; }
 					{ "OpenRegex" = { icon = "open-regex.png"; href = grihaHost "8060"; }; }
 					{ "Stirling PDF" = { icon = "stirling-pdf.svg"; href = grihaHost "8020"; }; }
