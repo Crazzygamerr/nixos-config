@@ -24,7 +24,7 @@ in {
   services = {
 
     stirling-pdf = { 
-			enable = true;
+			enable = false;
 			environment = {
 				SERVER_PORT = 8020;
 			};

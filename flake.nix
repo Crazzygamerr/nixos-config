@@ -3,8 +3,8 @@
 
   inputs = {
     # NixOS official package source, using the nixos-24.11 branch here
-		nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
-    nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-25.05-small";
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-25.11-small";
 		nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 		
 		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
@@ -12,7 +12,7 @@
 
     # home-manager, used for managing user configuration
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
+      url = "github:nix-community/home-manager/release-25.11";
       # The `follows` keyword in inputs is used for inheritance.
       # Here, `inputs.nixpkgs` of home-manager is kept consistent with
       # the `inputs.nixpkgs` of the current flake,
@@ -137,7 +137,7 @@
               ];
 
 						  permittedInsecurePackages = [
-                "jitsi-meet-1.0.8043"
+                "jitsi-meet-1.0.8792"
               ];
 						};	
 						nixpkgs.overlays = [add-unstable-packages];
