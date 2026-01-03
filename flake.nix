@@ -40,7 +40,7 @@
 		};
 	in {
     nixosConfigurations = {
-			vikalpa-wsl = nixpkgs-unstable.lib.nixosSystem {
+			vikalpa-wsl = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           nixos-wsl.nixosModules.default
@@ -57,7 +57,7 @@
 						home-manager.useGlobalPkgs = true;
 						home-manager.useUserPackages = true;
 
-						home-manager.users.rishi = import ./nixos/vikalpa-wsl/home.nix;
+						home-manager.users.rishi = import ./misc/tui-home-manager.nix;
 					}
 					
 					sops-nix.nixosModules.sops										

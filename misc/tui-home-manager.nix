@@ -87,9 +87,11 @@
 
   programs.git = {
     enable = true;
-    userName = "mystic-neutron";
-    userEmail = "rishi.securely514@passmail.net";
-    extraConfig = {
+    settings = {
+			user = {
+				name = "mystic-neutron";
+    		email = "rishi.securely514@passmail.net";
+			};
       init.defaultBranch = "main";
 	    push.autoSetupRemote = true;
 			pull.rebase = true;
