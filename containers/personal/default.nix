@@ -2,7 +2,6 @@
 {
 	imports = [
 	  ./convertx.nix
-		./newt.nix
 		./open-regex.nix
 		./pinchflat.nix
 		./silverbullet.nix

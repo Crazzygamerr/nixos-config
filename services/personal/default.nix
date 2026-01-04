@@ -49,6 +49,14 @@ in {
         #"--account-token=${secrets.fah.token}"
       ];
 		};		
+		
+		newt = {
+			enable = true;
+			environmentFile = "/run/secrets/rendered/newt.env";
+			settings = {
+        endpoint = "https://pangolin.public.griha-yantra.com";
+			};
+		};
 
 	  immich = {
 			package = pkgs.unstable.immich;

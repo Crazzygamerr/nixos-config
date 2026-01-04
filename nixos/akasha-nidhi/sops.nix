@@ -1,4 +1,4 @@
-{
+{ config, ... }: {
 	sops = {
     age.keyFile = "/home/rishi/.config/sops/age/keys.txt";
     age.sshKeyPaths = [ "/home/rishi/.ssh/id_ed25519" ];
@@ -26,6 +26,7 @@
 				owner = "rishi";
 				group = "users";
 			};
+			newt-id = {};
 			newt-secret = {};	
 			duckdns_token = {
 				owner = "acme";
@@ -46,5 +47,12 @@
 				group = "users";
 			};
     };
+		
+		templates = {
+			"newt.env".content = ''
+				NEWT_ID=${config.sops.placeholder.newt-id}
+				NEWT_SECRET=${config.sops.placeholder.newt-secret}
+			'';
+		};
   };
 }
