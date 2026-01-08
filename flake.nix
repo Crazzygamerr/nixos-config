@@ -19,6 +19,11 @@
       # to avoid problems caused by different versions of nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+		
+		disko = {
+			url = "github:nix-community/disko";
+  		inputs.nixpkgs.follows = "nixpkgs";
+		};
   };
 
   outputs = { 
@@ -29,6 +34,7 @@
 		nixos-wsl, 
 		home-manager, 
 		sops-nix, 
+		disko,
 		... }@inputs: let 
 		add-unstable-packages = final: _prev: {
 			unstable = import nixpkgs-unstable {
@@ -143,6 +149,16 @@
 						nixpkgs.overlays = [add-unstable-packages];
 					}
 				];					
+			};
+			
+			# nix run nixpkgs#nixos-anywhere -- --flake .#generic --generate-hardware-config nixos-generate-config ./hardware-configuration.nix <hostname>
+			megha-surangam = nixpkgs-small.lib.nixosSystem {
+				system = "x86_64-linux";
+				modules = [
+					disko.nixosModules.disko
+          ./nixos/megha-surangam/configuration.nix
+          ./nixos/megha-surangam/hardware-configuration.nix
+				];
 			};
 			
 			pulsing-supernova = nixpkgs-unstable.lib.nixosSystem {
