@@ -40,12 +40,6 @@
 					ports = [ "${specialArgs.myTailscaleIp}:8110:80" ];
 				};
 				
-				etherpad = {
-					image = "docker.io/etherpad/etherpad:latest";
-					autoStart = true;
-					ports = [ "${specialArgs.myTailscaleIp}:9001:9001" ];
-				};
-				
 			};
 		};
 	};
