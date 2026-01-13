@@ -168,6 +168,7 @@
 				system = "x86_64-linux";
 				modules = [
 					./nixos/pulsing-supernova
+					./misc/common.nix
 					
 					sops-nix.nixosModules.sops
 				];
