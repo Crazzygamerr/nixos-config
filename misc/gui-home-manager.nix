@@ -67,6 +67,8 @@
 		steam
 
   ];
+
+  services.copyq.enable = true;
 	
 	programs.firefox = let
     lock-false = {
@@ -170,20 +172,6 @@
 			jnoortheen.nix-ide
 			christian-kohler.path-intellisense
     ];
-  };
-
-  systemd.user.services.copyq = {
-    Unit = {
-      Description = "CopyQ";
-    };
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
-    };
-    Service = {
-    #   Environment = "PATH=/run/wrappers/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin";
-      ExecStart = "${pkgs.copyq}/bin/copyq";
-      RemainAfterExit = true;
-    };
   };
 
   # This value determines the Home Manager release that your
