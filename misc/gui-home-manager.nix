@@ -26,7 +26,9 @@
 		# Media editing
 		obs-studio
 		audacity
-		openshot-qt
+
+		# Commented due to usage of insecure qtwebengine
+		# openshot-qt
 		
     # Proton Suite
 		proton-pass
@@ -57,7 +59,10 @@
 		signal-desktop
 		
 		zoom-us
-		citrix_workspace
+
+		# Broken due to webkit
+		# https://github.com/NixOS/nixpkgs/commit/899fd8a26cb3974bdd63caed554e47c8858e20f7
+		# citrix_workspace
 
 		steam
 
