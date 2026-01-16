@@ -92,6 +92,7 @@
 				name = "mystic-neutron";
     		email = "rishi.securely514@passmail.net";
 			};
+      safe.directory = "/windows/*";
       init.defaultBranch = "main";
 	    push.autoSetupRemote = true;
 			pull.rebase = true;
