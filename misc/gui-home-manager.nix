@@ -64,7 +64,13 @@
 		# https://github.com/NixOS/nixpkgs/commit/899fd8a26cb3974bdd63caed554e47c8858e20f7
 		# citrix_workspace
 
+		# Gaming
 		steam
+		# TODO: Figure out usage
+		# protonup
+		# lutris
+		# heroic
+		# bottles
 
   ];
 
