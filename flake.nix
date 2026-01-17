@@ -105,6 +105,9 @@
 							"vscode-extension-github-copilot"
 							"vscode-extension-github-copilot-chat"
 							"zoom"
+							"nvidia-x11"
+							"nvidia-settings"
+							"nvidia-persistenced"
             ];
 					}
 

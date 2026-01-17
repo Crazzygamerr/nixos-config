@@ -18,6 +18,19 @@
     enable32Bit = true;
   };
 
+  hardware.nvidia.open = false;
+
+  hardware.nvidia.prime = {
+    sync.enable = true;
+    intelBusId = "PCI:0@0:2:0";
+    nvidiaBusId = "PCI:1@0:0:0";
+  };
+ 
+  services.xserver.videoDrivers = ["nvidia"];
+  # services.xserver.videoDrivers = [“amdgpu”];
+ 
+  hardware.nvidia.modesetting.enable = true;
+
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/d7286435-a5a1-4b16-b319-1d5d9404d58f";
       fsType = "ext4";
