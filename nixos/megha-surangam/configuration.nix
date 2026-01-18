@@ -9,9 +9,11 @@
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disk-config.nix
+		./services.nix
   ];
 	
 	networking.hostName = "megha-surangam";
+	networking.firewall.allowedTCPPorts = [ 80 443 ];
 	
   boot.loader.grub = {
     # no need to set devices, disko will add all devices that have a EF02 partition to the list already
