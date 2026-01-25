@@ -21,6 +21,14 @@
 			  "CF_DNS_API_TOKEN_FILE" = config.sops.secrets.cloudflare_token.path;
 			};	
 		};
+		
+		certs."ts.griha-yantra.com" = {
+      domain = "*.ts.griha-yantra.com";
+      dnsProvider = "cloudflare";
+      credentialFiles = {
+			  "CF_DNS_API_TOKEN_FILE" = config.sops.secrets.cloudflare_token.path;
+			};	
+		};
 
   };
 

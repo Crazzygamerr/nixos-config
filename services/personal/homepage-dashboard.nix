@@ -1,5 +1,5 @@
 { config, lib, pkgs, specialArgs, ... }: let
-	grihaUrl = "griha-yantra.com";
+	grihaUrl = "ts.griha-yantra.com";
 	grihaSubdomain = subdomain: "https://${subdomain}.${grihaUrl}";
 	grihaHost = port: "http://${specialArgs.myTailscaleIp}:${port}";
 	
@@ -14,7 +14,11 @@
 	in {
 	services.homepage-dashboard = {
     enable = true;
-		allowedHosts = lib.strings.concatStringsSep "," [ "${specialArgs.myTailscaleIp}:8082" ("homepage.${grihaUrl}") ("homepage.public.${grihaUrl}") ];
+		allowedHosts = lib.strings.concatStringsSep "," [ 
+			"${specialArgs.myTailscaleIp}:8082" 
+			("homepage.${grihaUrl}") 
+			("homepage.public.${grihaUrl}") 
+		];
 
 		widgets = [
       { greeting = { text_size = "md"; text = "Welcome back, Rishi"; }; }
@@ -41,8 +45,7 @@
 					Tools = { header = true; style = "row"; columns = 1; };
 					Admin = { header = true; style = "row"; columns = 1; };
 				}; }
-				{ "Plain Service URLs" = { header = true; style = "row"; columns = 4; 
-						initiallyCollapsed = true; }; }
+				{ "Plain Service URLs" = { header = true; style = "row"; columns = 4; initiallyCollapsed = true; }; }
         { "Syncthing URLs" = { header = true; style = "row"; columns = 2; initiallyCollapsed = true; }; }
       ];
     };
