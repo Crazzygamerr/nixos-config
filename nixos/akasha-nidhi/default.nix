@@ -30,6 +30,7 @@
     wget
     jq
     git
+		restic
   ];
 
   # Copy the NixOS configuration file and link it from the resulting system

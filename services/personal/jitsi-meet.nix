@@ -7,7 +7,7 @@
 
     jitsi-meet = {
 	    enable = true;
-		  hostName = "jitsi.griha-yantra.com";
+		  hostName = "jitsi.ts.griha-yantra.com";
 		  jicofo.enable = true;
 			prosody = {
 			  enable = true;

@@ -19,21 +19,9 @@ in {
   '';
 
   services.nginx.virtualHosts = {
-
-	  ## Need to force the duck domain to use the same config as the main domain
-    #"nextcloud.griha-yantra.duckdns.org" = let 
-		  #mainConfig = config.services.nginx.virtualHosts."nextcloud.griha-yantra.com";
-		#in {
-      #forceSSL = true;
-      #useACMEHost = "griha-yantra.duckdns.org";
-			#root = mainConfig.root;
-			#locations = mainConfig.locations;
-			#extraConfig = mainConfig.extraConfig;	
-    #};
-
-    "nextcloud.griha-yantra.com" = {
+    "nextcloud.ts.griha-yantra.com" = {
       forceSSL = true;
-      useACMEHost = "griha-yantra.com";
+      useACMEHost = "ts.griha-yantra.com";
     };
   };
 
@@ -41,13 +29,11 @@ in {
     enable = true;
     package = pkgs.nextcloud32;
 
-    hostName = "nextcloud.griha-yantra.com";
+    hostName = "nextcloud.ts.griha-yantra.com";
 		https = true;
 		settings = {
 		  overwriteprotocol = "https";
 			trusted_domains = [
-        "nextcloud.public.griha-yantra.com" 
-        "nextcloud.griha-yantra.duckdns.org" 
         "akasha-nidhi.rove-adhara.ts.net"
       ];
     };
