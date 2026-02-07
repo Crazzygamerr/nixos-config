@@ -104,6 +104,7 @@ in {
 			meilisearch.enable = true;
 			browser.enable = true;
 			extraEnvironment = {
+				DISABLE_SIGNUPS = "true";
 				CRAWLER_VIDEO_DOWNLOAD = "true";
 				CRAWLER_FULL_PAGE_ARCHIVE = "true";
 			};
