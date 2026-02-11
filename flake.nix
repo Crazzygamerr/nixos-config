@@ -56,7 +56,7 @@
 						wsl.defaultUser = "rishi";
           }
 					
-					./nixos/vikalpa-wsl
+					./hosts/vikalpa-wsl
 					
 					home-manager.nixosModules.home-manager
 					{
@@ -76,7 +76,7 @@
 					myTailscaleIp = "100.102.114.43";
 				};
 				modules = [
-					./nixos/vikshepa-shakti
+					./hosts/vikshepa-shakti
 					
 					{
 					  users.users.rishi = {
@@ -120,7 +120,7 @@
 					myTailscaleIp = "100.112.12.55";
 				};
 				modules = [
-					./nixos/akasha-nidhi
+					./hosts/akasha-nidhi
 					
 					{
 					  users.users.rishi = {
@@ -159,15 +159,15 @@
 				system = "x86_64-linux";
 				modules = [
 					disko.nixosModules.disko
-          ./nixos/megha-surangam/configuration.nix
-          ./nixos/megha-surangam/hardware-configuration.nix
+          ./hosts/megha-surangam/configuration.nix
+          ./hosts/megha-surangam/hardware-configuration.nix
 				];
 			};
 			
 			pulsing-supernova = nixpkgs-unstable.lib.nixosSystem {
 				system = "x86_64-linux";
 				modules = [
-					./nixos/pulsing-supernova
+					./hosts/pulsing-supernova
 					./misc/common.nix
 					
 					sops-nix.nixosModules.sops
@@ -182,7 +182,7 @@
 				modules = [
 					# Import the previous configuration.nix we used,
 					# so the old configuration file still takes effect
-					./nixos/arcane-nebula
+					./hosts/arcane-nebula
 
 					{
 						users.users.rishi = {
