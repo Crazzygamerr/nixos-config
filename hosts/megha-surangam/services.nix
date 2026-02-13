@@ -16,4 +16,12 @@
 			PORT = "4000";
 		};
 	};
+	
+	services.postfix = {
+		enable = true;
+		settings.main = {
+			inet_interfaces = "loopback-only";
+			masquerade_domains = "griha-yantra.com";
+		};
+	};
 }
