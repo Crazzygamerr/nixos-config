@@ -46,6 +46,7 @@
 				owner = "rishi";
 				group = "users";
 			};
+			resend-api-key = {};
     };
 		
 		templates = {
