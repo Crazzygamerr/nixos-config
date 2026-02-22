@@ -33,10 +33,18 @@ in {
 		https = true;
 		settings = {
 		  overwriteprotocol = "https";
-			trusted_domains = [
-        "akasha-nidhi.rove-adhara.ts.net"
-      ];
+			trusted_domains = [ "akasha-nidhi.rove-adhara.ts.net" ];
+			
+			mail_domain = "mail.griha-yantra.com";
+			mail_from_address = "no-reply-nextcloud";
+			mail_smtphost = "smtp.resend.com";
+			mail_smtpport = 587;
+			mail_smtpauth = true;
+			mail_smtpname = "resend";
     };
+		secrets = {
+			mail_smtppassword = config.sops.secrets.resend-api-key.path;
+		};
 
     maxUploadSize = "5G";
 		database.createLocally = true;
