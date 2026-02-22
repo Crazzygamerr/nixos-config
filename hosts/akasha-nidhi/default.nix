@@ -20,6 +20,9 @@
 	boot.supportedFilesystems = [ "ntfs" ];
 
   networking.hostName = "akasha-nidhi";
+	
+	# Allow incoming traffic for nginx, since it will be filtering out the listen addresses
+	# networking.firewall.allowedTCPPorts = [ 80 443 ]; 
 
   time.timeZone = "America/New_York";
 

@@ -54,6 +54,9 @@
 	}) {} (builtins.attrNames subdomainPortMapping);
 	
 	jellyfinCommonConfig = {
+		# Allow jellyfin to listen on ethernet as well (for future port forwarding)
+		listenAddresses = [ specialArgs.myTailscaleIp "10.0.0.216" ];
+		
 		locations."/" = { 
 			proxyPass = "http://${specialArgs.myTailscaleIp}:8096/";
 			extraConfig = "proxy_buffering off;";
@@ -66,6 +69,9 @@
 in {
   services.nginx = {
     enable = true;
+		
+		# Restrict all services to only listen on the Tailscale
+		defaultListenAddresses = [ specialArgs.myTailscaleIp ];
 
     # Use recommended settings
     recommendedGzipSettings = true;
