@@ -40,6 +40,14 @@
 		};	
 	};
 	
+	/* 
+	* foldl' is a binary function op between successive elements of list
+	* params: operation, starting value and list
+	* operation: the function that adds each hostConfig
+	* starting value of acc: {}
+	* list: builtins.attrNames subdomainPortMapping 
+	* foldl op acc [x_1 x_2 ... x_n] == op (... (op (op acc x_1) x_2) ... x_n)
+	*/
 	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
 		"${key}.${baseUrl}" = reverseProxyCommon baseUrl subdomainPortMapping."${key}";
 		"${key}.${tsUrl}" = reverseProxyCommon tsUrl subdomainPortMapping."${key}";
