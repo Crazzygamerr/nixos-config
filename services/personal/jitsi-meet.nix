@@ -1,8 +1,8 @@
 { lib, ... }: {
   services = {
-		nginx.virtualHosts."jitsi.griha-yantra.com" = {		
+		nginx.virtualHosts."jitsi.ts.griha-yantra.com" = {		
 		  enableACME = lib.mkForce false;
-      useACMEHost = "griha-yantra.com";
+      useACMEHost = "ts.griha-yantra.com";
 		};	
 
     jitsi-meet = {
