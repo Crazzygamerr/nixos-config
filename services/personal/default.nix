@@ -78,6 +78,8 @@ in {
 		  daemon.enable = true;
 			updater.enable = true;
 		};	
+		
+		teamspeak3.enable = true;
 
 		komga = {
 			enable = true;
