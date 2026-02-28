@@ -9,6 +9,7 @@
 		
 		nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 		sops-nix.url = "github:Mic92/sops-nix";
+		nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
     # home-manager, used for managing user configuration
     home-manager = {
@@ -34,6 +35,7 @@
 		nixos-wsl, 
 		home-manager, 
 		sops-nix, 
+		nix-minecraft,
 		disko,
 		... }@inputs: let 
 		add-unstable-packages = final: _prev: {
@@ -138,6 +140,7 @@
 					}
 					
 					sops-nix.nixosModules.sops
+					nix-minecraft.nixosModules.minecraft-servers
 				  
 				  {
 					  nixpkgs.config = {
@@ -149,7 +152,10 @@
                 "jitsi-meet-1.0.8792"
               ];
 						};	
-						nixpkgs.overlays = [add-unstable-packages];
+						nixpkgs.overlays = [
+							add-unstable-packages
+							inputs.nix-minecraft.overlay
+						];
 					}
 				];					
 			};
