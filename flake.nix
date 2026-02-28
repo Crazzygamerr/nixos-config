@@ -143,6 +143,7 @@
 					  nixpkgs.config = {
 						  allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
                 "minecraft-server"
+								"teamspeak-server"
               ];
 
 						  permittedInsecurePackages = [
