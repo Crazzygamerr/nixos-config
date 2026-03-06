@@ -63,6 +63,13 @@ in {
 	    enable = true;
 		  host = specialArgs.myTailscaleIp;
     };
+		
+		libretranslate = {
+			enable = true;
+			updateModels = true;
+			port = 5010;
+			host = specialArgs.myTailscaleIp;
+		};
    
     glances = {
       enable = true;
@@ -71,7 +78,7 @@ in {
 
     ollama = {
 		  enable = true;
-			host = "100.112.12.55";
+			host = specialArgs.myTailscaleIp;
 		};
 
 		clamav = {

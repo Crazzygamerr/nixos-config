@@ -92,6 +92,7 @@
           { CyberChef = { icon = "cyberchef.png"; } // subdomainUrl "cyberchef"; }
           { "IT Tools" = { icon = "it-tools-light.png"; } // subdomainUrl "it-tools"; }
           { ConvertX = { icon = "sh-convertx.png"; } // subdomainUrl "convertx"; }
+					{ "LibreTranslate" = { icon = "libretranslate.svg"; } // subdomainUrl "libretranslate"; }
         ];
       }
       {
@@ -124,6 +125,7 @@
 					{ CyberChef = { icon = "cyberchef.png"; href = grihaHost "8100"; }; }
 					{ "IT Tools" = { icon = "it-tools-light.png"; href = grihaHost "8110"; }; }
 					{ ConvertX = { icon = "sh-convertx.png"; href = grihaHost "8130"; }; }
+					{ "LibreTranslate" = { icon = "libretranslate.svg"; href = grihaHost "5010"; }; }
 					{ Scrutiny = { icon = "scrutiny-light.png"; href = grihaHost "8120"; }; }
 					{ Yacht = { icon = "sh-yacht.png"; href = grihaHost "8001"; }; }   
 					{ Glances = { icon = "glances-light.png"; href = grihaHost "61208"; }; }

@@ -8,6 +8,7 @@
 		silverbullet = 3050;
 		navidrome = 4533;
 		excalidraw = 5000;
+		libretranslate = 5010;
 		grafana = 7000;
 		prometheus = 7100;
 		komga = 7900;
