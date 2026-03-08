@@ -57,6 +57,22 @@
         "type": "github"
       }
     },
+    "nixos-hardware": {
+      "locked": {
+        "lastModified": 1773531221,
+        "narHash": "sha256-TB79qBTvYgH1Iox2cWtD7CnkUpfZQ5O4IKuc7g7rPXE=",
+        "owner": "Crazzygamerr",
+        "repo": "nixos-hardware",
+        "rev": "d593602e66f074beaeb94711f7ccfeed5bda985e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Crazzygamerr",
+        "ref": "acer-predator-helios",
+        "repo": "nixos-hardware",
+        "type": "github"
+      }
+    },
     "nixos-wsl": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -161,6 +177,7 @@
       "inputs": {
         "disko": "disko",
         "home-manager": "home-manager",
+        "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-small": "nixpkgs-small",

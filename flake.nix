@@ -2,13 +2,13 @@
   description = "A simple NixOS flake";
 
   inputs = {
-    # NixOS official package source, using the nixos-24.11 branch here
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-25.11-small";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     sops-nix.url = "github:Mic92/sops-nix";
+    nixos-hardware.url = "github:Crazzygamerr/nixos-hardware/acer-predator-helios";
 
     # home-manager, used for managing user configuration
     home-manager = {
@@ -34,6 +34,7 @@
     nixos-wsl, 
     home-manager, 
     sops-nix, 
+    nixos-hardware,
     disko,
     ... }@inputs: let 
     add-unstable-packages = final: _prev: {
@@ -95,6 +96,7 @@
           }
           
           sops-nix.nixosModules.sops
+          nixos-hardware.nixosModules.acer-predator-helios-300-ph315-51
           
           {
             nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
