@@ -1,5 +1,4 @@
 { pkgs, specialArgs, ... }: let
-  baseUrl = "griha-yantra.com";
 	tsUrl = "ts.griha-yantra.com";
 	
 	subdomainPortMapping = {
@@ -30,8 +29,6 @@
 		glances = 61208;
 	};
 	
-	subdomainToUrl = subdomain: "${subdomain}.${baseUrl}";
-	
 	reverseProxyCommon = url: port: {
 		forceSSL = true;
 		useACMEHost = url;
@@ -50,7 +47,6 @@
 	* foldl op acc [x_1 x_2 ... x_n] == op (... (op (op acc x_1) x_2) ... x_n)
 	*/
 	virtualHostsConfig = builtins.foldl' (acc: key: acc // {
-		"${key}.${baseUrl}" = reverseProxyCommon baseUrl subdomainPortMapping."${key}";
 		"${key}.${tsUrl}" = reverseProxyCommon tsUrl subdomainPortMapping."${key}";
 	}) {} (builtins.attrNames subdomainPortMapping);
 	
@@ -111,21 +107,14 @@ in {
 
     # Add any further config to match your needs, e.g.:
     virtualHosts = pkgs.lib.recursiveUpdate virtualHostsConfig {
-		
-			# Since griha-yantra.com points to the website, the dash is moved to a subdomain
-
-			# Set homepage-dashboard as the default handler if none of the servers match 
-			"homepage.${baseUrl}" = { default = true; };
 
 			# Let the tsUrl point to homepage-dashboard
-			"${tsUrl}" =  reverseProxyCommon baseUrl 8082;
+			"${tsUrl}" =  reverseProxyCommon tsUrl 8082;
 
 			# Home assistant needs the websocket proxy to work properly	
-			"home-assistant.${baseUrl}".locations."/".proxyWebsockets = true;
 			"home-assistant.${tsUrl}".locations."/".proxyWebsockets = true;
 			
 			# Additional config for jellyfin stats to work
-			"jellyfin.${baseUrl}" =  reverseProxyCommon baseUrl 8096 // jellyfinCommonConfig;
 			"jellyfin.${tsUrl}" =  reverseProxyCommon tsUrl 8096 // jellyfinCommonConfig;
 
 		};
