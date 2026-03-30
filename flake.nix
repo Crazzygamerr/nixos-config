@@ -157,11 +157,11 @@
         ];					
       };
       
-      # nix run nixpkgs#nixos-anywhere -- --flake .#generic --generate-hardware-config nixos-generate-config ./hardware-configuration.nix <hostname>
-      megha-surangam = nixpkgs-small.lib.nixosSystem {
+			# wget -O- https://raw.githubusercontent.com/elitak/nixos-infect/master/nixos-infect | bash -x
+      # nix run nixpkgs#nixos-anywhere -- --flake .#generic --generate-hardware-config nixos-generate-config ./hardware-configuration.nix root@<ip addr>
+      megha-surangam = nixpkgs-unstable.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          disko.nixosModules.disko
           ./hosts/megha-surangam/configuration.nix
           ./hosts/megha-surangam/hardware-configuration.nix
         ];
