@@ -162,6 +162,7 @@
       megha-surangam = nixpkgs-unstable.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
+					disko.nixosModules.disko
           ./hosts/megha-surangam/configuration.nix
           ./hosts/megha-surangam/hardware-configuration.nix
         ];
