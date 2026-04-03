@@ -22,6 +22,8 @@
     efiInstallAsRemovable = true;
   };
 	
+	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+	
   services.openssh.enable = true;
 
   environment.systemPackages = map lib.lowPrio [
@@ -32,7 +34,6 @@
 
   users.users.root.openssh.authorizedKeys.keys =
   [
-    # change this to your ssh key
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC7QdCdt8WlFWxd8kIjHeNGbuXbRkAmXkLRb1mldOQin rishi@vikalpa-wsl"
   ] ++ (args.extraPublicKeys or []); # this is used for unit-testing this module and can be removed if not needed
 
