@@ -43,7 +43,7 @@ in {
 			enable = true;
 			environmentFile = "/run/secrets/rendered/newt.env";
 			settings = {
-        endpoint = "https://pangolin.public.griha-yantra.com";
+        endpoint = "https://pangolin.griha-yantra.com";
 			};
 		};
 

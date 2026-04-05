@@ -1,11 +1,12 @@
 { config, lib, pkgs, specialArgs, ... }: let
-	grihaUrl = "ts.griha-yantra.com";
-	grihaSubdomain = subdomain: "https://${subdomain}.${grihaUrl}";
+	grihaUrl = "griha-yantra.com";
+	tsUrl = "ts.griha-yantra.com";
+	grihaSubdomain = subdomain: "https://${subdomain}.${tsUrl}";
 	grihaHost = port: "http://${specialArgs.myTailscaleIp}:${port}";
 	
 	subdomainUrl = subdomain: {
-		href = "https://${subdomain}.${grihaUrl}";
-		siteMonitor = "https://${subdomain}.${grihaUrl}";
+		href = "https://${subdomain}.${tsUrl}";
+		siteMonitor = "https://${subdomain}.${tsUrl}";
 	};
 		
 	secrets = config.sops.secrets;
@@ -17,7 +18,8 @@
 		allowedHosts = lib.strings.concatStringsSep "," [ 
 			"${specialArgs.myTailscaleIp}:8082" 
 			("homepage.${grihaUrl}") 
-			("homepage.public.${grihaUrl}") 
+			("homepage.${tsUrl}")
+			("homepage.public.${grihaUrl}")
 		];
 
 		widgets = [
